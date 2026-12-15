@@ -1,3 +1,35 @@
-/* study.css: placeholder.
-   Will hold the shared styles for summary, solves and deep-dive pages
-   (consolidated from the per-page styles in a later pass). */
+/* study.css
+   Shared styles for study pages (guides, summaries, solves, deep dives).
+   Pages still carry their own CSS; it gets folded in here in the CSS pass.
+   Everything below is namespaced so it can sit on top of any page's own styles. */
+
+/* Site navigation bar: Home link plus the other pages of the same course.
+   Uses the host page's theme variables when present, with dark-theme fallbacks. */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  box-sizing: border-box;
+  padding: 8px 14px;
+  background: var(--surface, #161b22);
+  border-bottom: 1px solid var(--border, #30363d);
+  font: 600 13px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.site-nav .sp { flex: 1 1 auto; }
+.site-nav a,
+.site-nav [aria-current] {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid var(--border, #30363d);
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-nav a { color: var(--accent, #58a6ff); }
+.site-nav a:hover { background: rgba(88, 166, 255, 0.12); }
+.site-nav a:focus-visible { outline: 2px solid var(--accent, #58a6ff); outline-offset: 2px; }
+.site-nav [aria-current] {
+  color: var(--text, #e6edf3);
+  background: rgba(255, 255, 255, 0.08);
+}
