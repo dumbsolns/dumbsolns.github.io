@@ -1,6 +1,6 @@
 # Supply Chain Management & Engineering Economy: A Comprehensive Overview
 
-Claude Link: dumbsolns.github.io/pages/reader/IM_quiz_claude.html
+Claude Link: dumbsolns.github.io/extra/shifted/IM_quiz_claude.html
 
 ## PART 1: SUPPLY CHAIN MANAGEMENT FOUNDATIONS
 

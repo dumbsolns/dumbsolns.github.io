@@ -72,3 +72,23 @@ a:active {
     font-size: 36px;
     color: white;
 }
+
+/* Markdown index (extra/md-index.html) */
+
+.mdlist {
+    list-style: none;
+    padding: 0;
+}
+
+.mdlist li {
+    margin: 14px 0;
+}
+
+.mdlist .alt {
+    font-size: 16px;
+}
+
+.mdnote {
+    font-size: 16px;
+    color: rgb(177,231,231);
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Markdown files</title>
+    <link rel="stylesheet" href="../assets/css/main.css" />
+  </head>
+
+  <body>
+    <div class="gap"><br /></div>
+    <div class="headTitle">Markdown files</div>
+    <div class="gap"><br /></div>
+
+    <div class="contents">
+      <p class="mdnote" id="status">
+        Built-in list (the live list from GitHub loads below if available).
+      </p>
+      <br />
+      <!-- Fallback list. The script below replaces it with the live list of
+           every .md file on the main branch, fetched from the GitHub API. -->
+      <ul class="mdlist" id="list">
+        <li>
+          <a href="https://github.com/dumbsolns/dumbsolns.github.io/blob/main/README.md">README.md</a>
+          <span class="alt">· <a href="/README.md">raw</a></span>
+        </li>
+        <li>
+          <a href="https://github.com/dumbsolns/dumbsolns.github.io/blob/main/extra/md/IM_quiz_ds.md">extra/md/IM_quiz_ds.md</a>
+          <span class="alt">· <a href="/extra/md/IM_quiz_ds.md">raw</a></span>
+        </li>
+        <li>
+          <a href="https://github.com/dumbsolns/dumbsolns.github.io/blob/main/extra/md/RL_Details.md">extra/md/RL_Details.md</a>
+          <span class="alt">· <a href="/extra/md/RL_Details.md">raw</a></span>
+        </li>
+      </ul>
+    </div>
+
+    <script>
+      (function () {
+        var REPO = "dumbsolns/dumbsolns.github.io";
+        var BRANCH = "main";
+        var list = document.getElementById("list");
+        var status = document.getElementById("status");
+
+        // Anonymous GitHub API calls are limited (60/hour per IP, often shared
+        // on a campus network), so remember the last good list in this browser.
+        var KEY = "md-index:" + REPO + ":" + BRANCH;
+        function loadCache() {
+          try {
+            var c = JSON.parse(localStorage.getItem(KEY));
+            return Array.isArray(c) && c.length ? c : null;
+          } catch (e) {
+            return null;
+          }
+        }
+        function saveCache(paths) {
+          try {
+            localStorage.setItem(KEY, JSON.stringify(paths));
+          } catch (e) {}
+        }
+
+        function enc(path) {
+          return path.split("/").map(encodeURIComponent).join("/");
+        }
+
+        function render(paths) {
+          list.textContent = "";
+          paths.forEach(function (path) {
+            var li = document.createElement("li");
+            var gh = document.createElement("a");
+            gh.href =
+              "https://github.com/" + REPO + "/blob/" + BRANCH + "/" + enc(path);
+            gh.textContent = path;
+            var alt = document.createElement("span");
+            alt.className = "alt";
+            alt.appendChild(document.createTextNode(" · "));
+            var raw = document.createElement("a");
+            raw.href = "/" + enc(path);
+            raw.textContent = "raw";
+            alt.appendChild(raw);
+            li.appendChild(gh);
+            li.appendChild(alt);
+            list.appendChild(li);
+          });
+        }
+
+        fetch(
+          "https://api.github.com/repos/" + REPO + "/git/trees/" + BRANCH + "?recursive=1"
+        )
+          .then(function (r) {
+            if (!r.ok) throw new Error("GitHub API " + r.status);
+            return r.json();
+          })
+          .then(function (data) {
+            var paths = data.tree
+              .filter(function (n) {
+                return n.type === "blob" && /\.md$/i.test(n.path);
+              })
+              .map(function (n) {
+                return n.path;
+              })
+              .sort();
+            if (!paths.length) throw new Error("no markdown files found");
+            render(paths);
+            saveCache(paths);
+            status.textContent =
+              "Live list from GitHub (" + paths.length + " files on " + BRANCH + ")" +
+              (data.truncated ? ", partial: the repository is too large to list fully." : ".");
+          })
+          .catch(function () {
+            var cached = loadCache();
+            if (cached) {
+              render(cached);
+              status.textContent =
+                "GitHub's API is unavailable right now (anonymous requests are rate-limited). Showing the last list this browser loaded.";
+            } else {
+              status.textContent =
+                "Showing the built-in list (GitHub's API is unavailable or rate-limited).";
+            }
+          });
+      })();
+    </script>
+  </body>
+</html>
