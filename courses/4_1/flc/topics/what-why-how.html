@@ -38,7 +38,7 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 </head>
 <body>
 <header>
-<div class="bar"><a class="back" href="../flc-summary.html" aria-label="Back to the summary page">← Back to summary</a><b>What · Why · How</b></div>
+<div class="bar"><a class="back" href="../summary.html" aria-label="Back to the summary page">← Back to summary</a><b>What · Why · How</b></div>
 <nav aria-label="Topics"><a href="#t1">Compilers</a><a href="#t2">Lexical</a><a href="#t3">RE</a><a href="#t4">Automata</a><a href="#t5">Conversions</a><a href="#t6">CFG</a><a href="#t7">CNF</a><a href="#t8">PDA</a><a href="#t9">Parsing</a><a href="#t10">LL(1)</a><a href="#t11">LR</a><a href="#t12">Errors</a><a href="#t13">SDT</a><a href="#t14">3AC</a><a href="#t15">Optimize</a><a href="#t16">Code gen</a></nav>
 </header>
 <main>
@@ -49,7 +49,7 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 <div class="row what"><b>What</b>The chain that turns source code into a running program: preprocessor (macros, includes) → compiler → assembler (object code) → linker (merges modules, resolves references) → loader (puts the program in memory). A compiler translates the whole program; an interpreter translates and runs one statement at a time.</div>
 <div class="row why"><b>Why</b>Machines run only machine code, people write high-level code. Splitting the job into stages keeps each simple, supports separate compilation (hence relocatable object code), and a front end / back end split gives portability: one front end per language, one back end per machine.</div>
 <div class="row how"><b>How</b>The compiler has an <b>analysis</b> half (lexical, syntax, semantic analysis → intermediate code and symbol table) and a <b>synthesis</b> half (optimization, code generation). The symbol table and error handler are used by every phase.</div>
-<p class="go">Overview: <a href="../flc-summary.html#intro">summary, section 1</a></p></article>
+<p class="go">Overview: <a href="../summary.html#intro">summary, section 1</a></p></article>
 
 <article class="topic" id="t2"><h2>2. Lexical analysis</h2><p class="meta">Slides 25–31, 285–291</p>
 <div class="row what"><b>What</b>The first phase: reads the character stream and groups it into <b>tokens</b>. Token = category (id, keyword, operator), <b>lexeme</b> = the matched text, <b>pattern</b> = the rule (a regular expression) describing the lexemes.</div>
@@ -133,13 +133,13 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 <div class="row what"><b>What</b>Transformations that make code faster or smaller while keeping its meaning. Local (within a basic block), peephole (a small window of target code) and global.</div>
 <div class="row why"><b>Why</b>Naive translation wastes time and memory: repeated computations, dead code, needless jumps. Optimizing reduces CPU and memory use at no cost to the programmer.</div>
 <div class="row how"><b>How</b>Split the code into <b>basic blocks</b> (leaders: first instruction, jump targets, instructions after jumps) and a flow graph. Apply peephole rules (redundant loads, constant folding, unreachable code, flow-of-control, algebraic simplification, strength reduction, machine idioms), <b>common sub-expression elimination</b> and <b>dead-code elimination</b>.</div>
-<p class="go">Overview: <a href="../flc-summary.html#opt">summary, section 9</a></p></article>
+<p class="go">Overview: <a href="../summary.html#opt">summary, section 9</a></p></article>
 
 <article class="topic" id="t16"><h2>16. Code generation</h2><p class="meta">Slides 487–499</p>
 <div class="row what"><b>What</b>The last phase: turns optimized intermediate code plus symbol-table data into target code (absolute machine code, relocatable machine code, or assembly).</div>
 <div class="row why"><b>Why</b>It produces the program the machine actually runs, and its choices (instruction selection, register allocation, evaluation order) decide the speed and size of the result.</div>
 <div class="row how"><b>How</b>Using a target model (registers, two-address instructions, addressing modes), pick instructions for each IR statement, keep values in registers to avoid loads and stores, and reorder independent computations. Compare options by cost: instruction cost = 1 + operand costs (register 0, memory or constant 1); <code>MOV b,R0; ADD c,R0; MOV R0,a</code> costs 6, but with addresses in registers two instructions cost 2.</div>
-<p class="go">Overview: <a href="../flc-summary.html#gen">summary, section 10</a></p></article>
+<p class="go">Overview: <a href="../summary.html#gen">summary, section 10</a></p></article>
 
 <footer>Slide ranges are the lecture slides of your merged PDF. Three-address code and LR parsing details come from the Dragon Book (Aho, Lam, Sethi, Ullman), Ch. 6 and Ch. 4 §4.5–4.6, since the slides only introduce them.</footer>
 </main>
