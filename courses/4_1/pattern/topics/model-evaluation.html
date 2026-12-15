@@ -52,7 +52,7 @@ svg text{fill:var(--ink);font:12px system-ui,sans-serif}
 </head>
 <body>
 <header>
- <div class="bar"><a class="back" href="/">← Home</a><a class="back" href="../pattern-summary.html#c10">← Summary (ch. 10)</a></div>
+ <div class="bar"><a class="back" href="/">← Home</a><a class="back" href="../summary.html#c10">← Summary (ch. 10)</a></div>
  <nav aria-label="Sections"><a href="#why">Why</a><a href="#split">Splits</a><a href="#cv">Cross-validation</a><a href="#cm">Confusion matrix</a><a href="#roc">ROC &amp; PR</a><a href="#demo">Widget</a><a href="#ci">Confidence</a><a href="#cmp">Comparing</a><a href="#pit">Pitfalls</a><a href="#ex">Exam kit</a></nav>
 </header>
 <main>
@@ -263,7 +263,7 @@ error_S(h) ± z_N · √( error_S(h)(1 − error_S(h)) / n )</div>
 <details><summary>4. TPR = 0.8, FPR = 0.05, π = 0.02. Precision?</summary><div>0.8·0.02 / (0.8·0.02 + 0.05·0.98) = 0.016/(0.016 + 0.049) = 0.246: three out of four alarms are false.</div></details>
 <details><summary>5. Why must feature selection be repeated inside each cross-validation fold?</summary><div>Otherwise the selection has seen the test fold's labels, so the chosen features are tuned to the test data and the CV accuracy is optimistically biased (up to 95% on pure noise in the simulation above).</div></details>
 <details><summary>6. Two systems differ by about +1 point on every fold. Which test, and why?</summary><div>The paired t-test (n − 1 degrees of freedom, two-tailed) on the per-fold differences: it exploits the consistent sign, while an unpaired test would be swamped by the large fold-to-fold variation shared by both systems.</div></details>
-<div class="links"><a href="/">← Home</a><a href="../pattern-summary.html#c10">← Back to summary</a></div>
+<div class="links"><a href="/">← Home</a><a href="../summary.html#c10">← Back to summary</a></div>
 </main>
 <script>
 (function(){

@@ -49,7 +49,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var
 </head>
 <body>
 <header>
- <div class="bar"><a class="back" href="/">← Home</a><a class="back" href="../pattern-summary.html#c2">← Summary (ch. 2)</a></div>
+ <div class="bar"><a class="back" href="/">← Home</a><a class="back" href="../summary.html#c2">← Summary (ch. 2)</a></div>
  <nav aria-label="Sections"><a href="#geo">Geometry</a><a href="#multi">Multi-class</a><a href="#ls">Least squares</a><a href="#perc">Perceptron</a><a href="#demo">Step-through</a><a href="#conv">Convergence</a><a href="#lim">Limits</a><a href="#cmp">Compare</a><a href="#ex">Exam kit</a></nav>
 </header>
 <main>
@@ -211,7 +211,7 @@ Method every time: write each φ with its label, compute every score wᵀφ·t, 
 <details><summary>4. Starting from w = 0, does changing η from 1 to 5 change the final boundary?</summary><div>No. w is scaled by 5 but the sign of every score and the sequence of mistakes are unchanged.</div></details>
 <details><summary>5. Why is the number of misclassified points not used as the error function?</summary><div>It is piecewise constant, so its gradient is zero almost everywhere and gradient descent cannot move. The perceptron criterion is piecewise linear in w and has a useful gradient.</div></details>
 <details><summary>6. State the convergence bound and what makes it small.</summary><div>Updates k ≤ R²/γ², with R the largest ‖φ‖ and γ the margin of the best separator. A larger margin or smaller data radius means fewer updates.</div></details>
-<div class="links"><a href="/">← Home</a><a href="../pattern-summary.html#c2">← Back to summary</a></div>
+<div class="links"><a href="/">← Home</a><a href="../summary.html#c2">← Back to summary</a></div>
 </main>
 <script>
 (function(){

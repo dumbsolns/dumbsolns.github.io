@@ -52,7 +52,7 @@ a:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible{o
 </head>
 <body>
 <header>
- <div class="bar"><a class="back" href="/">← Home</a><a class="back" href="../pattern-summary.html#c7">← Summary (ch. 7)</a></div>
+ <div class="bar"><a class="back" href="/">← Home</a><a class="back" href="../summary.html#c7">← Summary (ch. 7)</a></div>
  <nav aria-label="Sections"><a href="#obj">Objective</a><a href="#fisher">Fisher criterion</a><a href="#solve">Solving</a><a href="#eg">Worked example</a><a href="#demo">Widget</a><a href="#multi">C classes</a><a href="#pca">PCA vs LDA</a><a href="#lim">Limits</a><a href="#ex">Exam kit</a></nav>
 </header>
 <main>
@@ -214,7 +214,7 @@ projections: class 0 → 2.23, 2.42; class 1 → 7.40, 10.15</div>
 <details><summary>4. Why does S_W⁻¹S_B have only one nonzero eigenvalue for two classes?</summary><div>S_B is an outer product, rank 1, so the product has rank at most 1; the nonzero eigenvalue equals trace(S_W⁻¹S_B) = J_max.</div></details>
 <details><summary>5. Two classes share the same mean but differ in variance. What does LDA do?</summary><div>μ₁ = μ₂ gives S_B = 0 and J = 0 for every w; LDA finds no useful direction.</div></details>
 <details><summary>6. Why is maximising the distance between projected means alone a bad criterion?</summary><div>It ignores within-class spread: a direction with a bigger distance can have overlapping classes, and scaling w makes the distance arbitrarily large. Fisher normalises by the within-class scatter.</div></details>
-<div class="links"><a href="/">← Home</a><a href="../pattern-summary.html#c7">← Back to summary</a></div>
+<div class="links"><a href="/">← Home</a><a href="../summary.html#c7">← Back to summary</a></div>
 </main>
 <script>
 (function(){

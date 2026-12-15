@@ -51,7 +51,7 @@ svg text{fill:var(--ink);font:12px system-ui,sans-serif}
 </head>
 <body>
 <header>
- <div class="bar"><a class="back" href="/">← Home</a><a class="back" href="../pattern-summary.html#c8">← Summary (ch. 8)</a></div>
+ <div class="bar"><a class="back" href="/">← Home</a><a class="back" href="../summary.html#c8">← Summary (ch. 8)</a></div>
  <nav aria-label="Sections"><a href="#what">What</a><a href="#prox">Proximity</a><a href="#crit">Criterion</a><a href="#km">k-means</a><a href="#kex">Worked example</a><a href="#demo">Stepper</a><a href="#hc">Hierarchical</a><a href="#hex">Hier. examples</a><a href="#cmp">Compare</a><a href="#ex">Exam kit</a></nav>
 </header>
 <main>
@@ -259,7 +259,7 @@ Minkowski (Lh norm):     d(x,y) = ( Σ_k |x_k − y_k|^h )^(1/h),  h ≥ 1     h
 <details><summary>4. Why does k-means never increase J, yet may not find the best clustering?</summary><div>Both the assignment step and the update step lower or keep J, so it converges; but it is a greedy local search, so different seeds can end in different local optima (e.g. J = 36 versus 4 on the rectangle).</div></details>
 <details><summary>5. Name two ways to choose or avoid choosing the number of clusters.</summary><div>Fix k and compare SSE for several k (elbow); or use hierarchical clustering and cut the dendrogram at a chosen height.</div></details>
 <details><summary>6. Which linkage can chain two groups together through one noise point, and which resists it?</summary><div>Single link (MIN) chains; complete link (MAX), group average and Ward are more robust.</div></details>
-<div class="links"><a href="/">← Home</a><a href="../pattern-summary.html#c8">← Back to summary</a></div>
+<div class="links"><a href="/">← Home</a><a href="../summary.html#c8">← Back to summary</a></div>
 </main>
 <script>
 (function(){

@@ -41,7 +41,7 @@ a:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible{o
 </head>
 <body>
 <header>
- <div class="bar"><a class="back" href="/">← Home</a><a class="back" href="../pattern-summary.html">← Pattern summary</a></div>
+ <div class="bar"><a class="back" href="/">← Home</a><a class="back" href="../summary.html">← Pattern summary</a></div>
  <div class="tools"><input id="q" type="search" placeholder="Search derivations (e.g. dual, Bellman, eigen)" aria-label="Search derivations"><button id="eo">Expand all</button><button id="co">Collapse all</button><span id="cnt"></span></div>
  <nav aria-label="Chapters"><a href="#ch1">1 Intro and overfitting</a><a href="#ch2">2 Linear discriminants and the perceptron</a><a href="#ch3">3 Support vector machines</a><a href="#ch4">4 Bayesian decision theory</a><a href="#ch5">5 Parameter estimation</a><a href="#ch6">6 PCA</a><a href="#ch7">7 LDA</a><a href="#ch8">8 Clustering</a><a href="#ch9">9 Reinforcement learning</a><a href="#ch10">10 Model evaluation</a><a href="#ch11">11 Other exam topics</a></nav>
 </header>
@@ -629,7 +629,7 @@ AUC = ∫ TPR d(FPR) = ∫ P(S₊ &gt; t) f₋(t) dt = P(S₊ &gt; S₋)</div>
 <div class="f">P(x_i | x1,…,x_{i−1}) = P(x_i | parents(x_i))   ⇒   P(x1,…,xn) = Π_i P(x_i | parents(x_i))</div>
 <p class="s">Example (E → S ← M → B): P(−e,−s,−m,−b) = P(−e)P(−m)P(−s|−e,−m)P(−b|−m) = 0.6·0.9·0.9·0.9 = 0.4374</p>
 <p class="s">P(+b) = Σ_m P(m)P(+b|m) = 0.1·1 + 0.9·0.1 = 0.19;   P(+m|+b) = 0.1/0.19 = 0.526.</p>
-<p class="ctx">Context: <a href="../pattern-solves.html">Solved question A10</a><a href="#d-11-1">Link to this derivation</a></p></div></details>
+<p class="ctx">Context: <a href="../solves.html">Solved question A10</a><a href="#d-11-1">Link to this derivation</a></p></div></details>
 <details class="d" id="d-11-2"><summary>11.2  AdaBoost classifier weight α_t<small>α_t = ½ ln((1 − ε_t)/ε_t)</small></summary><div class="b">
 <div class="res">α_t = ½ ln((1 − ε_t)/ε_t)</div>
 <p class="s">Normalised sample weights w_i, weighted error ε of the weak classifier h (h(x_i), y_i ∈ ±1).</p>
@@ -639,7 +639,7 @@ Z_min = (1 − ε)√(ε/(1 − ε)) + ε√((1 − ε)/ε) = 2√(ε(1 − ε))
 <p class="s">Training error of H = sgn(Σα_t h_t) ≤ Π_t Z_t, so each weak learner better than chance (ε &lt; ½) shrinks the bound.</p>
 <p class="s">Example ε = 0.2: α = ½ ln 4 = 0.693; correct points × e^{−α} = 0.5, wrong × e^{α} = 2; Z = 0.8;</p>
 <p class="s">after renormalising, the wrong points carry 0.2·2/0.8 = 0.5 of the total weight (half the attention).</p>
-<p class="ctx">Context: <a href="../pattern-solves.html">Short answers C2</a><a href="#d-11-2">Link to this derivation</a></p></div></details>
+<p class="ctx">Context: <a href="../solves.html">Short answers C2</a><a href="#d-11-2">Link to this derivation</a></p></div></details>
 <details class="d" id="d-11-3"><summary>11.3  Backpropagation (three-layer network)<small>Δw_kj = ηδ_k y_j with δ_k = (t_k − z_k)f′(net_k); Δw_ji = ηδ_j x_i with δ_j = f′(net_j)Σ_k w_kj δ_k.</small></summary><div class="b">
 <div class="res">Δw_kj = ηδ_k y_j with δ_k = (t_k − z_k)f′(net_k); Δw_ji = ηδ_j x_i with δ_j = f′(net_j)Σ_k w_kj δ_k.</div>
 <p class="s">J = ½ Σ_k (t_k − z_k)²,  z_k = f(net_k),  net_k = Σ_j w_kj y_j,  y_j = f(net_j),  net_j = Σ_i w_ji x_i</p>
@@ -649,7 +649,7 @@ Z_min = (1 − ε)√(ε/(1 − ε)) + ε√((1 − ε)/ε) = 2√(ε(1 − ε))
 <div class="f">∂J/∂y_j = −Σ_k (t_k − z_k) f′(net_k) w_kj = −Σ_k δ_k w_kj
 δ_j = −∂J/∂net_j = f′(net_j) Σ_k w_kj δ_k             Δw_ji = η δ_j x_i</div>
 <p class="s">The hidden sensitivity is the weighted sum of the output sensitivities: the error is propagated backwards. Sigmoid: f′ = f(1 − f).</p>
-<p class="ctx">Context: <a href="../pattern-solves.html">Solved question B11</a><a href="#d-11-3">Link to this derivation</a></p></div></details>
+<p class="ctx">Context: <a href="../solves.html">Solved question B11</a><a href="#d-11-3">Link to this derivation</a></p></div></details>
 <details class="d" id="d-11-4"><summary>11.4  Edit-distance recurrence (Bellman's principle)<small>D(i,j) = min{D(i−1,j) + 1, D(i,j−1) + 1, D(i−1,j−1) + [s_i ≠ t_j]}</small></summary><div class="b">
 <div class="res">D(i,j) = min{D(i−1,j) + 1, D(i,j−1) + 1, D(i−1,j−1) + [s_i ≠ t_j]}</div>
 <p class="s">Optimal alignment of s[1..i] with t[1..j]: its last step is one of three operations, and the part before it must itself be optimal (Bellman):</p>
@@ -658,7 +658,7 @@ insert t_j:           D(i, j−1) + 1
 match / substitute:   D(i−1, j−1) + (0 if s_i = t_j else 1)
 D(i,j) = min of the three,   D(i,0) = i,   D(0,j) = j</div>
 <p class="s">google → doodle: positions 1 and 4 differ (g → d), D(6,6) = 2. pattern → petern: substitute a → e, delete one t: D = 2.</p>
-<p class="ctx">Context: <a href="../pattern-solves.html">Solved question A14</a><a href="#d-11-4">Link to this derivation</a></p></div></details>
+<p class="ctx">Context: <a href="../solves.html">Solved question A14</a><a href="#d-11-4">Link to this derivation</a></p></div></details>
 </section>
 </main>
 <script>

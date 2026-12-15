@@ -47,7 +47,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--ac2);outline-offse
 </head>
 <body>
 <header>
- <div class="bar"><a class="back" href="/">← Home</a><a class="back" href="../pattern-summary.html#c9">← Summary (ch. 9)</a></div>
+ <div class="bar"><a class="back" href="/">← Home</a><a class="back" href="../summary.html#c9">← Summary (ch. 9)</a></div>
  <nav aria-label="Sections"><a href="#why">Why RL</a><a href="#mdp">MDP</a><a href="#ret">Return</a><a href="#val">Value functions</a><a href="#plan">Known model</a><a href="#ql">Q-learning</a><a href="#dqn">Deep RL</a><a href="#ex">Exam kit</a></nav>
 </header>
 <main>
@@ -228,7 +228,7 @@ L(θ) = E[ ( y − Q(s,a;θ) )² ]               minimise by gradient descent on
 <details><summary>4. What does the TD error measure?</summary><div>The gap between the sample target r + γ max Q(s′,a′) and the current estimate Q(s,a). Zero means the estimate is consistent with what was just observed.</div></details>
 <details><summary>5. Why do DQN's two networks and replay buffer exist?</summary><div>The target network keeps the label y fixed for C steps (stable regression). The replay buffer decorrelates samples and reuses experience.</div></details>
 <details><summary>6. Compute: Q(s,a)=2, r=1, γ=0.9, α=0.1, max Q(s′,·)=4. New Q?</summary><div>Target = 1 + 0.9·4 = 4.6; TD error = 4.6 − 2 = 2.6; Q = 2 + 0.1·2.6 = <b>2.26</b>.</div></details>
-<div class="links"><a href="/">← Home</a><a href="../pattern-summary.html#c9">← Back to summary</a></div>
+<div class="links"><a href="/">← Home</a><a href="../summary.html#c9">← Back to summary</a></div>
 </main>
 </body>
 </html>
