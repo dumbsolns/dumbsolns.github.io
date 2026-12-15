@@ -1,45 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-course="flc" data-page="automata-conversions">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deep Dive: Automata Conversions</title>
-<style>
-:root{--bg:#fafaf7;--card:#fff;--tx:#1d2330;--mut:#5b6475;--ac:#2f5bd8;--acbg:#e9efff;--bd:#dfe3ea;--tip:#fff6dc;--tipbd:#e8c766;--code:#f1f3f7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--card:#1c2029;--tx:#e8eaf0;--mut:#9aa3b5;--ac:#8fb0ff;--acbg:#26304a;--bd:#2c3240;--tip:#2e2a18;--tipbd:#8a7430;--code:#252a35;color-scheme:dark}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:110px}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding:8px 12px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-.bar{display:flex;align-items:center;gap:10px;max-width:860px;margin:auto}
-.back{display:inline-flex;padding:8px 14px;border-radius:999px;background:var(--ac);color:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
-.bar b{font-size:14px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-nav{display:flex;gap:6px;overflow-x:auto;max-width:860px;margin:8px auto 0;padding-bottom:4px}
-nav a{flex:none;padding:4px 11px;border-radius:999px;background:var(--acbg);color:var(--ac);text-decoration:none;font-size:13px;font-weight:600}
-main{max-width:860px;margin:auto;padding:16px 14px 60px}
-h1{font-size:1.7rem;line-height:1.25;margin:8px 0}
-.lead{color:var(--mut);margin:0 0 14px}
-section{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 16px 6px;margin:16px 0}
-h2{font-size:1.25rem;margin:0 0 8px}
-h3{font-size:1rem;margin:14px 0 4px;color:var(--ac)}
-.w{font-size:12px;font-weight:600;color:var(--mut);margin-left:6px}
-ul,ol{padding-left:20px;margin:6px 0 12px}
-li{margin:3px 0}
-code{background:var(--code);padding:1px 6px;border-radius:5px;font:0.92em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
-pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:8px 0 12px}
-.tip{background:var(--tip);border-left:4px solid var(--tipbd);padding:8px 12px;border-radius:8px;margin:10px 0 14px;font-size:15px}
-.scroll{overflow-x:auto;margin:8px 0 14px}
-table{border-collapse:collapse;font-size:14px;min-width:100%}
-th,td{border:1px solid var(--bd);padding:5px 9px;text-align:left;vertical-align:top}
-th{background:var(--acbg)}
-details{border:1px solid var(--bd);border-radius:8px;padding:6px 12px;margin:8px 0 12px}
-summary{cursor:pointer;font-weight:600}
-.refs{border-top:1px dashed var(--bd);margin-top:10px;padding:8px 0;font-size:13.5px;color:var(--mut)}
-footer{font-size:13px;color:var(--mut);padding:10px 0}
-@media (min-width:700px){main{padding:24px 20px 80px}h1{font-size:2.1rem}}
-</style>
-</head>
+<link rel="stylesheet" href="../../../../assets/css/study-4.1.css"></head>
 <body>
 <header>
 <div class="bar"><a class="back" href="../summary.html" aria-label="Back to the summary page">← Back to summary</a><b>Deep dive · automata conversions</b></div>

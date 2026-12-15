@@ -1,42 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-course="soft-computing" data-page="summary">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Soft Computing – Exam Overview</title>
-<style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#f6f7fb;--card:#fff;--tx:#1d2330;--mu:#5b6478;--ac:#4b3fd6;--ac2:#e8e6ff;--bd:#dfe3ee;--ref:#fff7e0;--refb:#f0d98a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--card:#1b1f2b;--tx:#e8eaf2;--mu:#9aa3b8;--ac:#9d95ff;--ac2:#2a2850;--bd:#2c3244;--ref:#2b2616;--refb:#6b5a22}}
-:root[data-theme="dark"]{--bg:#12141c;--card:#1b1f2b;--tx:#e8eaf2;--mu:#9aa3b8;--ac:#9d95ff;--ac2:#2a2850;--bd:#2c3244;--ref:#2b2616;--refb:#6b5a22}
-html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
-*,*:before,*:after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd);display:flex;gap:8px;align-items:center;padding:8px 12px}
-.back{flex:none;text-decoration:none;color:#fff;background:var(--ac);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px}
-.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
-.nav a{flex:none;text-decoration:none;color:var(--ac);background:var(--ac2);padding:5px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
-main{max-width:860px;margin:0 auto;padding:16px 14px 48px}
-h1{font-size:1.7rem;line-height:1.2;margin:.4em 0 .2em}
-.sub{color:var(--mu);margin:0 0 16px}
-section{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}
-h2{font-size:1.2rem;margin:0 0 4px;color:var(--ac)}
-.pg{font-size:12px;color:var(--mu);margin:0 0 8px}
-h3{font-size:.95rem;margin:12px 0 2px}
-ul{margin:4px 0;padding-left:20px}li{margin:3px 0}
-code,.f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--ac2);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
-.ref{background:var(--ref);border:1px solid var(--refb);border-radius:10px;padding:8px 12px;margin-top:12px;font-size:.88rem}
-.ref b{display:block;margin-bottom:2px}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:420px;font-size:.9rem}
-th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--ac2)}
-.note{font-size:.85rem;color:var(--mu)}
-@media (min-width:700px){main{padding:24px 20px 64px}section{padding:20px 24px}}
-.dd{margin:2px 0 8px}.dd a{display:inline-block;margin:2px 6px 4px 0;padding:6px 12px;border-radius:999px;background:var(--ac);color:#fff;text-decoration:none;font-weight:600;font-size:13px}
-.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:10px 0}.lib a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--bg)}.lib a:hover,.lib a:focus{border-color:var(--ac)}.lib b{color:var(--ac)}.lib span{font-size:.85rem}.lib small{color:var(--mu)}
-details{border:1px solid var(--bd);border-radius:10px;padding:6px 12px;margin:8px 0;background:var(--bg)}summary{cursor:pointer;font-weight:600}details a{color:var(--ac)}
-</style>
-</head>
+<link rel="stylesheet" href="../../../assets/css/study-4.1.css"></head>
 <body>
 <div class="top"><a class="back" href="/">← Back</a>
 <nav class="nav"><a href="#library">Deep dives</a><a href="#intro">Intro</a><a href="#nn">Neural nets</a><a href="#loss">Loss</a><a href="#opt">Optimizers</a><a href="#reg">Generalization</a><a href="#cnn">CNN</a><a href="#rnn">RNN/LSTM</a><a href="#trf">Transformer</a><a href="#nlp">NLP</a><a href="#fuzzy">Fuzzy</a><a href="#fis">Inference</a><a href="#anfis">ANFIS</a><a href="#ec">ACO/EC</a><a href="#hmm">HMM</a></nav></div>

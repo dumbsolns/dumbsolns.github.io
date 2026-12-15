@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>PDF Library | Dumb Solutions</title>
+    <meta name="description" content="Read the class note PDFs in the browser." />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/reader.css" />
+    <!-- PDF.js 4.10.38 from the jsDelivr CDN. It sets window.pdfjsLib. -->
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs"
+      integrity="sha384-+0ti2moQlmLN7WZHE2RHIf5lV8hHxhxEalN0il3YZceG26fUPyOkR0hp9daxk1i7"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body class="reader">
+    <header class="rd-bar">
+      <button class="rd-btn" id="toggle" type="button" aria-controls="side" aria-expanded="true">&#9776; Library</button>
+      <a class="rd-btn" href="/" aria-label="Back to the home page">Home</a>
+      <span class="rd-title" id="title">PDF Library</span>
+      <span class="rd-info" id="info" aria-live="polite"></span>
+      <span class="rd-zoom" role="group" aria-label="Zoom">
+        <button class="rd-btn" id="zout" type="button" aria-label="Zoom out" disabled>&minus;</button>
+        <button class="rd-btn" id="zfit" type="button" aria-label="Fit to width" disabled>Fit</button>
+        <button class="rd-btn" id="zin" type="button" aria-label="Zoom in" disabled>+</button>
+      </span>
+      <a class="rd-btn" id="download" href="#" aria-disabled="true">Download</a>
+    </header>
+
+    <div class="rd-body">
+      <aside class="rd-side" id="side" aria-label="PDF list"></aside>
+      <div class="rd-backdrop" id="backdrop"></div>
+      <main class="rd-view" id="view" tabindex="-1">
+        <div class="rd-pages" id="pages"></div>
+        <p class="rd-status" id="status">Loading the library&hellip;</p>
+      </main>
+    </div>
+
+    <script type="module">
+      const $ = (id) => document.getElementById(id);
+      const side = $("side"), view = $("view"), pagesEl = $("pages"), statusEl = $("status");
+      const toggleBtn = $("toggle"), backdrop = $("backdrop");
+      const mobile = window.matchMedia("(max-width: 720px)");
+      const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2, 3];
+      const MAX_FIT_WIDTH = 980; // css px: 100% zoom never gets wider than this
+
+      let manifest = [], current = null, pdf = null, task = null;
+      let zoomIndex = 2, pageEls = [], baseRatio = 1.414, gen = 0, queue = [], busy = false;
+      let nearObs = null, farObs = null;
+
+      /* --- sidebar ------------------------------------------------------ */
+      function setSide(open) {
+        if (mobile.matches) {
+          side.classList.toggle("open", open);
+          backdrop.classList.toggle("open", open);
+          side.classList.remove("collapsed");
+        } else {
+          side.classList.toggle("collapsed", !open);
+          side.classList.remove("open");
+          backdrop.classList.remove("open");
+        }
+        toggleBtn.setAttribute("aria-expanded", String(open));
+      }
+      const sideOpen = () => (mobile.matches ? side.classList.contains("open") : !side.classList.contains("collapsed"));
+      toggleBtn.addEventListener("click", () => setSide(!sideOpen()));
+      backdrop.addEventListener("click", () => setSide(false));
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mobile.matches) setSide(false); });
+
+      function buildList() {
+        const groups = new Map();
+        for (const e of manifest) {
+          if (!groups.has(e.semester)) groups.set(e.semester, []);
+          groups.get(e.semester).push(e);
+        }
+        side.textContent = "";
+        for (const [sem, items] of groups) {
+          const h = document.createElement("h2");
+          h.textContent = "Semester " + sem;
+          const ul = document.createElement("ul");
+          for (const e of items) {
+            const li = document.createElement("li");
+            const a = document.createElement("a");
+            a.href = "reader.html?file=" + encodeURIComponent(e.file).replace(/%2F/g, "/");
+            a.dataset.file = e.file;
+            a.textContent = e.title;
+            if (e.course && e.course !== e.title) {
+              const s = document.createElement("small");
+              s.textContent = e.course;
+              a.appendChild(s);
+            }
+            a.addEventListener("click", (ev) => {
+              ev.preventDefault();
+              history.pushState(null, "", a.href);
+              openFile(e.file);
+              if (mobile.matches) setSide(false);
+            });
+            li.appendChild(a);
+            ul.appendChild(li);
+          }
+          side.append(h, ul);
+        }
+      }
+
+      function markCurrent() {
+        for (const a of side.querySelectorAll("a")) {
+          if (current && a.dataset.file === current.file) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        }
+      }
+
+      /* --- page geometry ------------------------------------------------ */
+      function pageWidth() {
+        const pad = mobile.matches ? 12 : 24;
+        const avail = Math.max(200, view.clientWidth - pad);
+        return Math.floor(Math.min(avail, MAX_FIT_WIDTH) * ZOOMS[zoomIndex]);
+      }
+
+      function layout() {
+        const w = pageWidth();
+        for (const el of pageEls) {
+          const r = el._ratio || baseRatio;
+          el.style.width = w + "px";
+          el.style.height = Math.round(w * r) + "px";
+        }
+      }
+
+      function updateZoomButtons() {
+        $("zout").disabled = !pdf || zoomIndex === 0;
+        $("zin").disabled = !pdf || zoomIndex === ZOOMS.length - 1;
+        $("zfit").disabled = !pdf || zoomIndex === 2;
+      }
+
+      function setZoom(i) {
+        i = Math.max(0, Math.min(ZOOMS.length - 1, i));
+        if (i === zoomIndex || !pdf) return;
+        const frac = view.scrollTop / Math.max(1, view.scrollHeight);
+        zoomIndex = i;
+        layout();
+        view.scrollTop = frac * view.scrollHeight;
+        resetRender();
+        updateZoomButtons();
+      }
+      $("zin").addEventListener("click", () => setZoom(zoomIndex + 1));
+      $("zout").addEventListener("click", () => setZoom(zoomIndex - 1));
+      $("zfit").addEventListener("click", () => setZoom(2));
+
+      /* --- rendering (lazy: only pages near the viewport) ---------------- */
+      function release(el) {
+        const c = el.querySelector("canvas");
+        if (c) { c.width = 0; c.height = 0; c.remove(); }
+        el._state = "idle";
+      }
+
+      function resetRender() {
+        gen++; queue = [];
+        for (const el of pageEls) release(el);
+        if (nearObs) {
+          for (const el of pageEls) { nearObs.unobserve(el); nearObs.observe(el); }
+        }
+      }
+
+      async function pump() {
+        if (busy) return;
+        busy = true;
+        const g = gen;
+        while (queue.length && g === gen) {
+          const el = queue.shift();
+          if (el._state !== "queued") continue;
+          try {
+            const page = await pdf.getPage(el._n);
+            if (g !== gen) break;
+            const w = pageWidth();
+            const vp1 = page.getViewport({ scale: 1 });
+            el._ratio = vp1.height / vp1.width;
+            el.style.width = w + "px";
+            el.style.height = Math.round(w * el._ratio) + "px";
+            let s = (w / vp1.width) * Math.min(window.devicePixelRatio || 1, 2);
+            const maxPx = mobile.matches ? 7e6 : 16e6; // keep canvases small enough for phones
+            const px = vp1.width * s * vp1.height * s;
+            if (px > maxPx) s *= Math.sqrt(maxPx / px);
+            const vp = page.getViewport({ scale: s });
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.floor(vp.width);
+            canvas.height = Math.floor(vp.height);
+            const rt = page.render({ canvasContext: canvas.getContext("2d"), viewport: vp });
+            await rt.promise;
+            if (g !== gen || el._state !== "queued") { canvas.width = canvas.height = 0; continue; }
+            el.appendChild(canvas);
+            el._state = "done";
+          } catch (err) {
+            if (g !== gen) break;
+            el._state = "idle";
+            console.warn("page render failed", el._n, err);
+          }
+        }
+        busy = false;
+        if (queue.length && g === gen) pump();
+      }
+
+      function enqueue(el) {
+        if (el._state === "queued" || el._state === "done") return;
+        el._state = "queued";
+        queue.push(el);
+        pump();
+      }
+
+      function setupObservers() {
+        if (nearObs) nearObs.disconnect();
+        if (farObs) farObs.disconnect();
+        nearObs = new IntersectionObserver((entries) => {
+          for (const en of entries) if (en.isIntersecting) enqueue(en.target);
+        }, { root: view, rootMargin: "100% 0px 100% 0px" });
+        farObs = new IntersectionObserver((entries) => {
+          for (const en of entries) if (!en.isIntersecting && en.target._state === "done") release(en.target);
+        }, { root: view, rootMargin: "300% 0px 300% 0px" });
+        for (const el of pageEls) { nearObs.observe(el); farObs.observe(el); }
+      }
+
+      /* --- current page indicator --------------------------------------- */
+      let tick = false;
+      function updateInfo() {
+        tick = false;
+        if (!pdf) { $("info").textContent = ""; return; }
+        const top = view.scrollTop + view.clientHeight * 0.3 - pagesEl.offsetTop;
+        let lo = 0, hi = pageEls.length - 1;
+        while (lo < hi) {
+          const mid = (lo + hi + 1) >> 1;
+          if (pageEls[mid].offsetTop <= top) lo = mid; else hi = mid - 1;
+        }
+        $("info").textContent = (lo + 1) + " / " + pageEls.length;
+      }
+      view.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(updateInfo); } }, { passive: true });
+
+      /* --- opening a file ------------------------------------------------ */
+      function showStatus(html) { statusEl.innerHTML = html; statusEl.hidden = !html; }
+
+      async function closeCurrent() {
+        gen++; queue = [];
+        if (nearObs) nearObs.disconnect();
+        if (farObs) farObs.disconnect();
+        pagesEl.textContent = "";
+        pageEls = [];
+        const t = task, p = pdf;
+        task = null; pdf = null;
+        try { if (t) await t.destroy(); else if (p) await p.destroy(); } catch (e) { /* ignore */ }
+        updateZoomButtons();
+        updateInfo();
+      }
+
+      async function openFile(file) {
+        const entry = manifest.find((e) => e.file === file);
+        await closeCurrent();
+        if (!entry) {
+          current = null;
+          $("title").textContent = "PDF Library";
+          document.title = "PDF Library | Dumb Solutions";
+          setDownload(null);
+          markCurrent();
+          showStatus(file ? "That file is not in the library. Pick one from the list." : "Pick a PDF from the list.");
+          if (!sideOpen()) setSide(true);
+          return;
+        }
+        current = entry;
+        $("title").textContent = entry.title;
+        document.title = entry.title + " | PDF Library";
+        setDownload(entry);
+        markCurrent();
+        zoomIndex = 2;
+        const url = "notes/" + entry.file;
+        showStatus("Loading&hellip;");
+        const myTask = pdfjsLib.getDocument({ url });
+        task = myTask;
+        myTask.onProgress = (p) => {
+          if (task !== myTask) return;
+          showStatus(p.total ? "Loading&hellip; " + Math.round((p.loaded / p.total) * 100) + "%" : "Loading&hellip;");
+        };
+        try {
+          const doc = await myTask.promise;
+          if (task !== myTask) { doc.destroy(); return; }
+          pdf = doc;
+          const first = await doc.getPage(1);
+          const vp = first.getViewport({ scale: 1 });
+          baseRatio = vp.height / vp.width;
+          for (let n = 1; n <= doc.numPages; n++) {
+            const el = document.createElement("div");
+            el.className = "rd-page";
+            el._n = n; el._state = "idle"; el._ratio = baseRatio;
+            const label = document.createElement("span");
+            label.textContent = n;
+            el.appendChild(label);
+            pagesEl.appendChild(el);
+            pageEls.push(el);
+          }
+          layout();
+          view.scrollTop = 0;
+          showStatus("");
+          setupObservers();
+          updateZoomButtons();
+          updateInfo();
+        } catch (err) {
+          if (task !== myTask) return;
+          console.error(err);
+          showStatus("Could not open this PDF. <a href=\"" + url + "\">Open it directly</a> or try again.");
+        }
+      }
+
+      function setDownload(entry) {
+        const a = $("download");
+        if (!entry) { a.removeAttribute("download"); a.setAttribute("href", "#"); a.setAttribute("aria-disabled", "true"); return; }
+        a.href = "notes/" + entry.file;
+        a.setAttribute("download", entry.file.split("/").pop());
+        a.removeAttribute("aria-disabled");
+      }
+      $("download").addEventListener("click", (e) => { if ($("download").getAttribute("aria-disabled") === "true") e.preventDefault(); });
+
+      /* --- start --------------------------------------------------------- */
+      let resizeTimer;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => { if (pdf) { layout(); resetRender(); } }, 150);
+      });
+      mobile.addEventListener("change", () => setSide(!mobile.matches));
+      window.addEventListener("popstate", () => openFile(new URLSearchParams(location.search).get("file")));
+
+      try {
+        if (typeof pdfjsLib === "undefined") throw new Error("PDF.js did not load");
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+        const res = await fetch("assets/data/pdfs.json");
+        if (!res.ok) throw new Error("manifest " + res.status);
+        manifest = await res.json();
+        buildList();
+        setSide(!mobile.matches);
+        const wanted = new URLSearchParams(location.search).get("file");
+        await openFile(wanted);
+      } catch (err) {
+        console.error(err);
+        showStatus("The PDF viewer could not start (" + err.message + "). Check your connection and reload.");
+      }
+    </script>
+  </body>
+</html>
