@@ -47,7 +47,8 @@ th{background:var(--soft)}
 </head>
 <body>
 <div class="bar">
-  <a class="btn" href="dwm-summary.html" aria-label="Back to the summary">&larr; Summary</a>
+  <a class="btn" href="summary.html" aria-label="Back to the summary">&larr; Summary</a>
+  <a class="btn" href="theory.html" aria-label="Theory question answers">Theory answers</a>
   <a class="btn" href="/" aria-label="Home page">Home</a>
   <span class="sp"></span>
   <button class="btn" id="all" type="button">Expand all</button>
@@ -90,7 +91,7 @@ th{background:var(--soft)}
 <p>χ² = 2.105 + 1.193 + 1.559 + 0.884 = <b>5.741</b>. Degrees of freedom = (2−1)(2−1) = 1. From Appendix A, the critical value at 0.05 with d = 1 is 3.841.</p>
 <p class="ans">5.741 &gt; 3.841, so reject H₀: animal type and vaccination status are not independent (they are correlated).</p>
 <p>Check: at 0.01 the critical value is 6.635, and 5.741 &lt; 6.635, so the evidence is significant at 5% but not at 1%.</p>
-<p class="ref">Han et al., Ch. 3 “Data Preprocessing”, §3.3.2 “Redundancy and Correlation Analysis” (χ² correlation test). Notes: 22/07/26.</p><p class="deep">Go deeper: <a href="dwm/ch3.html#d3-3-2">§3.3.2 χ² test &rarr;</a></p>
+<p class="ref">Han et al., Ch. 3 “Data Preprocessing”, §3.3.2 “Redundancy and Correlation Analysis” (χ² correlation test). Notes: 22/07/26.</p><p class="deep">Go deeper: <a href="topics/ch3.html#d3-3-2">§3.3.2 χ² test &rarr;</a></p>
 </div></details>
 
 <details id="a2"><summary>A2. Dissimilarity matrix for an ordinal attribute (S25 1f, F24 1a)</summary><div class="in">
@@ -108,7 +109,7 @@ th{background:var(--soft)}
 3   1.0  0.5   0
 4   0.5   0   0.5   0</div>
 <p>The matrix is symmetric with zeros on the diagonal, so only the lower triangle is shown.</p>
-<p class="ref">Han et al., Ch. 2 “Getting to Know Your Data”, §2.4.1 “Data Matrix versus Dissimilarity Matrix”, §2.4.5 “Proximity Measures for Ordinal Attributes”. Notes: 09/07/26, 15/07/26.</p><p class="deep">Go deeper: <a href="dwm/ch2.html#d2-4-5">§2.4.5 Ordinal &rarr;</a></p>
+<p class="ref">Han et al., Ch. 2 “Getting to Know Your Data”, §2.4.1 “Data Matrix versus Dissimilarity Matrix”, §2.4.5 “Proximity Measures for Ordinal Attributes”. Notes: 09/07/26, 15/07/26.</p><p class="deep">Go deeper: <a href="topics/ch2.html#d2-4-5">§2.4.5 Ordinal &rarr;</a></p>
 </div></details>
 
 <details id="a3"><summary>A3. IQR outliers and boxplot (S25 1g, S24 1a)</summary><div class="in">
@@ -132,8 +133,8 @@ Fences: 1.5 − 96 = −94.5   and   65.5 + 96 = 161.5</div>
 whiskers:        |-----[ 1.5 | 9 | 65.5 ]-----|
                  −50                          115
 (five numbers: −50, 1.5, 9, 65.5, 115)</div>
-<div class="tip">Quartile methods differ, and for 12 values the outlier list changes. Your notes use the median of the two halves, so these answers use it. The book’s own style (3rd, 6th, 9th values) would give S25 1g outliers −95, −40, 120, 255, 590. State your method in the exam; the <a href="dwm/ch2.html#d2-2-2">Chapter 2 deep dive</a> compares four methods.</div>
-<p class="ref">Han et al., Ch. 2, §2.2.2 “Measuring the Dispersion of Data: Range, Quartiles, Variance, Standard Deviation, and Interquartile Range”, §2.2.3 “Graphic Displays of Basic Statistical Descriptions of Data” (boxplots). Notes: 08/07/26.</p><p class="deep">Go deeper: <a href="dwm/ch2.html#d2-2-2">§2.2.2 Quartiles and boxplot &rarr;</a></p>
+<div class="tip">Quartile methods differ, and for 12 values the outlier list changes. Your notes use the median of the two halves, so these answers use it. The book’s own style (3rd, 6th, 9th values) would give S25 1g outliers −95, −40, 120, 255, 590. State your method in the exam; the <a href="topics/ch2.html#d2-2-2">Chapter 2 deep dive</a> compares four methods.</div>
+<p class="ref">Han et al., Ch. 2, §2.2.2 “Measuring the Dispersion of Data: Range, Quartiles, Variance, Standard Deviation, and Interquartile Range”, §2.2.3 “Graphic Displays of Basic Statistical Descriptions of Data” (boxplots). Notes: 08/07/26.</p><p class="deep">Go deeper: <a href="topics/ch2.html#d2-2-2">§2.2.2 Quartiles and boxplot &rarr;</a></p>
 </div></details>
 
 <details id="a4"><summary>A4. Binary contingency table and proximity (S24 1b)</summary><div class="in">
@@ -146,7 +147,7 @@ whiskers:        |-----[ 1.5 | 9 | 65.5 ]-----|
 </table></div>
 <p>Symmetric binary: d(1,2) = (r + s)/(q + r + s + t) = (2 + 0)/5 = <span class="ans">0.4</span>.</p>
 <p>For comparison, if the attributes were asymmetric (0-0 ignored): d = (r + s)/(q + r + s) = 2/4 = 0.5.</p>
-<p class="ref">Han et al., Ch. 2, §2.4.3 “Proximity Measures for Binary Attributes”. Notes: 09/07/26.</p><p class="deep">Go deeper: <a href="dwm/ch2.html#d2-4-3">§2.4.3 Binary &rarr;</a></p>
+<p class="ref">Han et al., Ch. 2, §2.4.3 “Proximity Measures for Binary Attributes”. Notes: 09/07/26.</p><p class="deep">Go deeper: <a href="topics/ch2.html#d2-4-3">§2.4.3 Binary &rarr;</a></p>
 </div></details>
 
 <details id="a5"><summary>A5. Covariance matrix and eigenvalues (F24 1b)</summary><div class="in">
@@ -163,7 +164,7 @@ s_x = √(104/3) = 5.888   s_y = √(125/3) = 6.455</div>
 <p class="ans">λ₁ = 1.965 (PC1), λ₂ = 0.035 (PC2).</p>
 <p>Eigenvectors: for λ₁, (1/√2)[1, 1]; for λ₂, (1/√2)[1, −1]. PC1 explains 1.965/2 = 98.2% of the variance, so one component almost replaces both attributes.</p>
 <p>Check without normalizing: raw C = [[34.67, 36.67],[36.67, 41.67]], with λ ≈ 75.0 and 1.33.</p>
-<p class="ref">Han et al., Ch. 3, §3.4.3 “Principal Components Analysis”, §3.3.2 (covariance); Zaki &amp; Meira, <em>Data Mining and Analysis</em>, Ch. 7 “Dimensionality Reduction”. Notes: 27/07/26, 29/07/26.</p><p class="deep">Go deeper: <a href="dwm/ch3.html#d3-4-3">§3.4.3 PCA &rarr;</a></p>
+<p class="ref">Han et al., Ch. 3, §3.4.3 “Principal Components Analysis”, §3.3.2 (covariance); Zaki &amp; Meira, <em>Data Mining and Analysis</em>, Ch. 7 “Dimensionality Reduction”. Notes: 27/07/26, 29/07/26.</p><p class="deep">Go deeper: <a href="topics/ch3.html#d3-4-3">§3.4.3 PCA &rarr;</a></p>
 </div></details>
 
 <details id="a6"><summary>A6. Discrete Wavelet Transform (S25 1c, F24 3g, S24 1d)</summary><div class="in">
@@ -186,7 +187,7 @@ Avg₃  = 5.25                Diff₃ = 3.75
 Result: [5.25, 3.75, 2, 1.5, 1, 1, −1, 0]</div>
 <p><b>Low-frequency components</b> are the averages: the coarse value (6.75, 4.875, 5.25) plus the intermediate averages at each level. Keeping only these (dropping small details) gives lossy compression; the full vector reconstructs the data exactly. Check S25: 6.75 + 4.25 = 11 and 6.75 − 4.25 = 2.5, matching Avg₂.</p>
 <div class="tip">The book’s Haar version scales by 1/√2 instead of 1/2. Use the average and half-difference form your instructor taught.</div>
-<p class="ref">Han et al., Ch. 3, §3.4.2 “Wavelet Transforms”. Notes: 06/08/26 (DWT Math).</p><p class="deep">Go deeper: <a href="dwm/ch3.html#d3-4-2">§3.4.2 DWT &rarr;</a></p>
+<p class="ref">Han et al., Ch. 3, §3.4.2 “Wavelet Transforms”. Notes: 06/08/26 (DWT Math).</p><p class="deep">Go deeper: <a href="topics/ch3.html#d3-4-2">§3.4.2 DWT &rarr;</a></p>
 </div></details>
 
 <details id="a7"><summary>A7. Closed and maximal frequent itemsets (S25 1b, F24 1d, S24 1e)</summary><div class="in">
@@ -199,7 +200,7 @@ Result: [5.25, 3.75, 2, 1.5, 1, 1, −1, 0]</div>
 </table></div>
 <p><b>Why:</b> in S25, {P,S,K}:3 has the superset {R,P,S,K}:3 with equal support, so it is not closed. {R,K}:5 is closed because its superset has support 3, not 5, but it is not maximal because that superset is frequent. F24 and S24 follow the same pattern.</p>
 <p><b>F24 1d, which to store with limited storage?</b> Maximal itemsets are the smallest set (1 itemset), but they lose the support counts of the subsets. Closed itemsets (2 itemsets) are lossless: the support of any frequent subset equals the largest support among its closed supersets (e.g. {pen, notebook, eraser} = 4). Choose maximal if only the frequent patterns matter and storage is the priority; choose closed if you need exact supports to generate rules.</p>
-<p class="ref">Han et al., Ch. 6 “Mining Frequent Patterns, Associations, and Correlations: Basic Concepts and Methods”, §6.1.2 “Frequent Itemsets, Closed Itemsets, and Association Rules”; Zaki &amp; Meira, Ch. 9 “Summarizing Itemsets”. Notes: 17/09/26.</p><p class="deep">Go deeper: <a href="dwm/ch6.html#d6-2-6">§6.2.6 Closed and max &rarr;</a> · <a href="dwm/ch6.html#d6-1-2">Why closed and maximal &rarr;</a></p>
+<p class="ref">Han et al., Ch. 6 “Mining Frequent Patterns, Associations, and Correlations: Basic Concepts and Methods”, §6.1.2 “Frequent Itemsets, Closed Itemsets, and Association Rules”; Zaki &amp; Meira, Ch. 9 “Summarizing Itemsets”. Notes: 17/09/26.</p><p class="deep">Go deeper: <a href="topics/ch6.html#d6-2-6">§6.2.6 Closed and max &rarr;</a> · <a href="topics/ch6.html#d6-1-2">Why closed and maximal &rarr;</a></p>
 </div></details>
 
 <details id="a8"><summary>A8. Association rules from a frequent itemset (S25 1d, F24 1e, S24 1f)</summary><div class="in">
@@ -223,7 +224,7 @@ Result: [5.25, 3.75, 2, 1.5, 1, 1, −1, 0]</div>
 <p class="ans">All 6 rules pass in every paper.</p>
 <p>Example, S25 1d: Pen ⇒ Marker, Ruler (50%); Marker ⇒ Pen, Ruler (66.7%); Ruler ⇒ Pen, Marker (100%); Pen, Marker ⇒ Ruler (100%); Pen, Ruler ⇒ Marker (100%); Marker, Ruler ⇒ Pen (100%).</p>
 <div class="tip">F24 1e was blurry. I read the database as 100 {A,B}, 200 {A,C,D,E}, 300 {B,C}, 400 {A}, 500 {A,C,E}. If yours differs, recompute the counts with the same method.</div>
-<p class="ref">Han et al., Ch. 6, §6.1.2 (support and confidence), §6.2.2 “Generating Association Rules from Frequent Itemsets”. Notes: 24/09/26.</p><p class="deep">Go deeper: <a href="dwm/ch6.html#d6-2-2">§6.2.2 Rule generation &rarr;</a></p>
+<p class="ref">Han et al., Ch. 6, §6.1.2 (support and confidence), §6.2.2 “Generating Association Rules from Frequent Itemsets”. Notes: 24/09/26.</p><p class="deep">Go deeper: <a href="topics/ch6.html#d6-2-2">§6.2.2 Rule generation &rarr;</a></p>
 </div></details>
 
 <details id="a9"><summary>A9. Apriori (S25 3c, F24 3e, S24 3d)</summary><div class="in">
@@ -245,7 +246,7 @@ C3: join gives ACE and BCE (all 2-subsets in L2)
     ACE = 2 (T3, T5)   BCE = 2 (T2, T3)  L3: ACE:2, BCE:2
 C4: ACE and BCE share no 2-item prefix, so C4 is empty. Stop.</div>
 <p class="ans">Frequent: A, B, C, E; AC, AE, BC, BE, CE; ACE, BCE.</p>
-<p class="ref">Han et al., Ch. 6, §6.2.1 “Apriori Algorithm: Finding Frequent Itemsets by Confined Candidate Generation”; Tan et al., <em>Introduction to Data Mining</em>, chapter “Association Analysis: Basic Concepts and Algorithms”. Notes: 23/09/26.</p><p class="deep">Go deeper: <a href="dwm/ch6.html#d6-2-1">§6.2.1 Apriori &rarr;</a> · <a href="dwm/ch6.html#d6-2-1w">Worked example &rarr;</a></p>
+<p class="ref">Han et al., Ch. 6, §6.2.1 “Apriori Algorithm: Finding Frequent Itemsets by Confined Candidate Generation”; Tan et al., <em>Introduction to Data Mining</em>, chapter “Association Analysis: Basic Concepts and Algorithms”. Notes: 23/09/26.</p><p class="deep">Go deeper: <a href="topics/ch6.html#d6-2-1">§6.2.1 Apriori &rarr;</a> · <a href="topics/ch6.html#d6-2-1w">Worked example &rarr;</a></p>
 </div></details>
 
 <details id="a10"><summary>A10. Number of cuboids (S25 3e, S24 3g)</summary><div class="in">
@@ -257,7 +258,7 @@ S24 3g: Product (brand &lt; category &lt; department) L = 3
         Region (city &lt; state &lt; country)         L = 3
         T = (3+1)(3+1) = 16</div>
 <p class="ans">S25 3e: 20 cuboids. S24 3g: 16 cuboids.</p>
-<p class="ref">Han et al., Ch. 4 “Data Warehousing and Online Analytical Processing”, §4.4.1 “Efficient Data Cube Computation: An Overview” (number of cuboids). Notes: 14/09/26.</p><p class="deep">Go deeper: <a href="dwm/ch4.html#d4-4-1">§4.4.1 Cuboid counts &rarr;</a></p>
+<p class="ref">Han et al., Ch. 4 “Data Warehousing and Online Analytical Processing”, §4.4.1 “Efficient Data Cube Computation: An Overview” (number of cuboids). Notes: 14/09/26.</p><p class="deep">Go deeper: <a href="topics/ch4.html#d4-4-1">§4.4.1 Cuboid counts &rarr;</a></p>
 </div></details>
 
 <details id="a11"><summary>A11. Lattice of cuboids, apex and base (S25 3f, S24 3b)</summary><div class="in">
@@ -273,7 +274,7 @@ all
 └ item ──┴ (location,item) ──┘</div>
 <p class="ans">Apex cuboid = “all” (the grand total of sales). Base cuboid = (time, location, item), the full detailed data.</p>
 <p>S25 3f dimensions: Time (Q1–Q4), Location (Dhaka, Khulna, Rajshahi), Item (TV, Laptop, AC, Router). S24 3b: Time (Q1–Q4), Location (Los Angeles, Baltimore, London, Manchester), Item (Home Ent, Comp, Phone, Sec). Each cuboid is a GROUP BY on its dimensions; every cuboid is derived from a lower (more detailed) one.</p>
-<p class="ref">Han et al., Ch. 4, §4.2.1 “Data Cube: A Multidimensional Data Model” (lattice of cuboids, Figure 4.5). Notes: 03/09/26.</p><p class="deep">Go deeper: <a href="dwm/ch4.html#d4-2-1">§4.2.1 Lattice &rarr;</a></p>
+<p class="ref">Han et al., Ch. 4, §4.2.1 “Data Cube: A Multidimensional Data Model” (lattice of cuboids, Figure 4.5). Notes: 03/09/26.</p><p class="deep">Go deeper: <a href="topics/ch4.html#d4-2-1">§4.2.1 Lattice &rarr;</a></p>
 </div></details>
 
 <details id="a12"><summary>A12. OLAP operations on a cube (S25 3d, F24 3b, S24 3c)</summary><div class="in">
@@ -289,7 +290,7 @@ Chennai   340  360    20     10</div>
 <p>(iii) <b>Slice</b>, Location = Delhi: gives the 2-D Time × Item table (Q1 to Q4 by Egg, Milk, Bread, Biscuit), shown on the front face of the cube. A slice on Time = Q1 gives the city × item table above.</p>
 <p><b>F24 3b</b> (Location: Mumbai, New Delhi, Gurgaon; Time: Q1–Q4; Item: Mouse, Mobile, Modem). The front face (Gurgaon) as I read it: Mouse 288, 678, 899, 787; Mobile 987, 654, 875, 969; Modem 265, 987, 190, 908. (i) Step down: city → locality or quarter → month. (ii) Rotate: swap axes so rows are Items and columns are Time, or show Location × Item. (iii) Drill-up: rolling quarters to a year gives Mouse 2652, Mobile 3485, Modem 2350 for Gurgaon; or roll city → country.</p>
 <p><b>S24 3c</b> (Location: Chicago, New York, Toronto; Time: Q1–Q3; Item: Phone, Mouse, Computer; the cell numbers are not readable). (i) Roll-up: location city → country (Chicago and New York → USA, Toronto → Canada), summing sales. (ii) Drill-down: quarter → month. (iii) Slice: Time = Q1, giving a Location × Item face.</p>
-<p class="ref">Han et al., Ch. 4, §4.2.3 “Dimensions: The Role of Concept Hierarchies”, §4.2.5 “Typical OLAP Operations”. Notes: 10/09/26.</p><p class="deep">Go deeper: <a href="dwm/ch4.html#d4-2-5">§4.2.5 OLAP operations &rarr;</a></p>
+<p class="ref">Han et al., Ch. 4, §4.2.3 “Dimensions: The Role of Concept Hierarchies”, §4.2.5 “Typical OLAP Operations”. Notes: 10/09/26.</p><p class="deep">Go deeper: <a href="topics/ch4.html#d4-2-5">§4.2.5 OLAP operations &rarr;</a></p>
 </div></details>
 
 <details id="a13"><summary>A13. Choosing and drawing the schema (S25 3a, F24 3d, S24 3a)</summary><div class="in">
@@ -305,10 +306,11 @@ location(location_key, city_key)            → city(city_key, city_name, countr
 Dim:  time(time_key, quarter, year)
       item(item_key, item_name, type)
       location(location_key, city, country)</div>
-<p class="ref">Han et al., Ch. 4, §4.2.2 “Stars, Snowflakes, and Fact Constellations: Schemas for Multidimensional Data Models”; Kimball &amp; Ross, <em>The Data Warehouse Toolkit</em>, 3rd ed., Ch. 1 “Data Warehousing, Business Intelligence, and Dimensional Modeling Primer”. Notes: 10/09/26.</p><p class="deep">Go deeper: <a href="dwm/ch4.html#d4-2-2">§4.2.2 Schemas &rarr;</a></p>
+<p class="ref">Han et al., Ch. 4, §4.2.2 “Stars, Snowflakes, and Fact Constellations: Schemas for Multidimensional Data Models”; Kimball &amp; Ross, <em>The Data Warehouse Toolkit</em>, 3rd ed., Ch. 1 “Data Warehousing, Business Intelligence, and Dimensional Modeling Primer”. Notes: 10/09/26.</p><p class="deep">Go deeper: <a href="topics/ch4.html#d4-2-2">§4.2.2 Schemas &rarr;</a></p>
 </div></details>
 
 <h2 id="theory">B. Theory questions</h2>
+<p>Longer answers to these questions, plus follow-ups an examiner could ask, are on the <a href="theory.html">theory questions page</a>.</p>
 
 <details id="b1"><summary>B1. Sampling methods and representativeness (S25 1e, F24 1g)</summary><div class="in">
 <p>Sampling selects a subset of s tuples from N to cut cost before mining. Diagram (population T1…T10):</p>
@@ -322,7 +324,7 @@ Stratified  A: T1–T6 (60%)  B: T7–T10 (40%)   → 3 from A + 2 from B</div>
 <li><b>Cluster sampling:</b> tuples are grouped into clusters and whole clusters are drawn. It is cheap, but if clusters differ from each other the sample may miss whole classes, so representativeness is weakest.</li>
 <li><b>Stratified sampling:</b> split into strata (such as customer type or class label) and take an SRS from each in proportion to its size. Best for skewed data: rare groups stay represented, so frequent-pattern and correlation results stay close to the full data.</li>
 </ul>
-<p class="ref">Han et al., Ch. 3, §3.4.8 “Sampling”. Notes: 17/08/26.</p><p class="deep">Go deeper: <a href="dwm/ch3.html#d3-4-8">§3.4.8 Sampling &rarr;</a></p>
+<p class="ref">Han et al., Ch. 3, §3.4.8 “Sampling”. Notes: 17/08/26.</p><p class="deep">Go deeper: <a href="topics/ch3.html#d3-4-8">§3.4.8 Sampling &rarr;</a></p>
 </div></details>
 
 <details id="b2"><summary>B2. Interval-scaled or ratio-scaled? (F24 1f, S24 1g)</summary><div class="in">
@@ -333,7 +335,7 @@ Stratified  A: T1–T6 (60%)  B: T7–T10 (40%)   → 3 from A + 2 from B</div>
 <li>Values are non-negative, ordered, and differences are meaningful, so all numeric operations (mean, median, ratios) apply.</li>
 </ul>
 <p>An interval-scaled attribute has ordered values and equal gaps but no true zero (temperature in °C or dates), so ratios make no sense.</p>
-<p class="ref">Han et al., Ch. 2, §2.1.5 “Numeric Attributes” (interval-scaled vs ratio-scaled). Notes: 25/06/26.</p><p class="deep">Go deeper: <a href="dwm/ch2.html#d2-1-2">§2.1 Attribute types &rarr;</a></p>
+<p class="ref">Han et al., Ch. 2, §2.1.5 “Numeric Attributes” (interval-scaled vs ratio-scaled). Notes: 25/06/26.</p><p class="deep">Go deeper: <a href="topics/ch2.html#d2-1-2">§2.1 Attribute types &rarr;</a></p>
 </div></details>
 
 <details id="b3"><summary>B3. Data reduction for annual sales: data cube aggregation (F24 1c)</summary><div class="in">
@@ -343,7 +345,7 @@ Stratified  A: T1–T6 (60%)  B: T7–T10 (40%)   → 3 from A + 2 from B</div>
 2024: Q1 + Q2 + Q3 + Q4  →  Sales(2024)
 12 quarterly values  →  3 annual values</div>
 <p><b>Why this choice:</b> it uses the concept hierarchy quarter &lt; year; the result is exact for the question being asked (a sum is a distributive measure, so nothing is lost for annual analysis); and it cuts the data by a factor of 4. PCA or DWT would only approximate the totals, attribute subset selection removes no tuples, and sampling would give a wrong total.</p>
-<p class="ref">Han et al., Ch. 3, §3.4.9 “Data Cube Aggregation” (Figure 3.10, sales aggregated from quarters to years); Ch. 4, §4.2.4 (distributive measures).</p><p class="deep">Go deeper: <a href="dwm/ch3.html#d3-4-9">§3.4.9 Cube aggregation &rarr;</a></p>
+<p class="ref">Han et al., Ch. 3, §3.4.9 “Data Cube Aggregation” (Figure 3.10, sales aggregated from quarters to years); Ch. 4, §4.2.4 (distributive measures).</p><p class="deep">Go deeper: <a href="topics/ch3.html#d3-4-9">§3.4.9 Cube aggregation &rarr;</a></p>
 </div></details>
 
 <details id="b4"><summary>B4. Major steps of data preprocessing with an example (S24 1c)</summary><div class="in">
@@ -354,7 +356,7 @@ Stratified  A: T1–T6 (60%)  B: T7–T10 (40%)   → 3 from A + 2 from B</div>
 <li><b>Data transformation and discretization:</b> normalization, aggregation, concept hierarchies. Example: min-max scaling income 73,600 with min 12,000 and max 98,000: (73,600 − 12,000)/(98,000 − 12,000) = 0.716.</li>
 </ol>
 <p>Quality dimensions that drive these steps: accuracy, completeness, consistency, timeliness, believability, interpretability.</p>
-<p class="ref">Han et al., Ch. 3, §3.1 “Data Preprocessing: An Overview”, §3.2 “Data Cleaning”, §3.3 “Data Integration”, §3.4 “Data Reduction”, §3.5 “Data Transformation and Data Discretization”. Notes: 16/07/26.</p><p class="deep">Go deeper: <a href="dwm/ch3.html#d3-1-1">§3.1 Overview &rarr;</a></p>
+<p class="ref">Han et al., Ch. 3, §3.1 “Data Preprocessing: An Overview”, §3.2 “Data Cleaning”, §3.3 “Data Integration”, §3.4 “Data Reduction”, §3.5 “Data Transformation and Data Discretization”. Notes: 16/07/26.</p><p class="deep">Go deeper: <a href="topics/ch3.html#d3-1-1">§3.1 Overview &rarr;</a></p>
 </div></details>
 
 <details id="b5"><summary>B5. Characterization, discrimination and other functionalities (S25 2a, F24 2a, S24 2b)</summary><div class="in">
@@ -362,7 +364,7 @@ Stratified  A: T1–T6 (60%)  B: T7–T10 (40%)   → 3 from A + 2 from B</div>
 <p><b>S25 2a (academic advisors).</b> Use characterization to describe a group, for example students with CGPA ≥ 3.5: “90% attend over 90% of classes and study 15+ hours a week.” Use discrimination to compare them with students on probation (CGPA &lt; 2.0): “attendance 60%, late submissions 40%”. Output: summary rules, charts or tables. The advisor can then target the differences.</p>
 <p><b>F24 2a.</b> Same definitions; example in a shop: characterize customers who buy laptops (age 20–30, high income, online buyers) and discriminate them from customers who buy only accessories.</p>
 <p><b>S24 2b (marketing analyst).</b> Use <b>discrimination</b> to compare loyal and occasional buyers, plus <b>characterization</b> of the loyal segment. Add <b>association mining</b> (loyal customers often buy milk and bread together, with support and confidence) and <b>classification or clustering</b> to predict which customers will become loyal. Example: loyal buyers average 12 visits and a 1,500 basket; occasional buyers purchase only discounted items.</p>
-<p class="ref">Han et al., Ch. 1 “Introduction”, §1.4.1 “Class/Concept Description: Characterization and Discrimination”, §1.4.2–§1.4.4. Notes: 24/06/26.</p><p class="deep">Go deeper: <a href="dwm/ch1.html#d1-4-1">§1.4.1 Characterization and discrimination &rarr;</a></p>
+<p class="ref">Han et al., Ch. 1 “Introduction”, §1.4.1 “Class/Concept Description: Characterization and Discrimination”, §1.4.2–§1.4.4. Notes: 24/06/26.</p><p class="deep">Go deeper: <a href="topics/ch1.html#d1-4-1">§1.4.1 Characterization and discrimination &rarr;</a></p>
 </div></details>
 
 <details id="b6"><summary>B6. Why a separate data warehouse; data warehouse vs database (S25 2b, F24 2c, S24 2a)</summary><div class="in">
@@ -384,7 +386,7 @@ Stratified  A: T1–T6 (60%)  B: T7–T10 (40%)   → 3 from A + 2 from B</div>
 <tr><td>Size</td><td>MBs to GBs</td><td>GBs to TBs</td></tr>
 </table></div>
 <p>Example: a bank database records today’s deposits; its warehouse holds 10 years of monthly totals per branch for trend analysis.</p>
-<p class="ref">Han et al., Ch. 4, §4.1.1 “What Is a Data Warehouse?”, §4.1.2 “Differences between Operational Database Systems and Data Warehouses”, §4.1.3 “But, Why Have a Separate Data Warehouse?”. Notes: 24/08/26, 27/08/26.</p><p class="deep">Go deeper: <a href="dwm/ch4.html#d4-1-2">§4.1.2–4.1.3 OLTP vs OLAP &rarr;</a></p>
+<p class="ref">Han et al., Ch. 4, §4.1.1 “What Is a Data Warehouse?”, §4.1.2 “Differences between Operational Database Systems and Data Warehouses”, §4.1.3 “But, Why Have a Separate Data Warehouse?”. Notes: 24/08/26, 27/08/26.</p><p class="deep">Go deeper: <a href="topics/ch4.html#d4-1-2">§4.1.2–4.1.3 OLTP vs OLAP &rarr;</a></p>
 </div></details>
 
 <details id="b7"><summary>B7. MOLAP vs ROLAP (S25 2c, S24 2c)</summary><div class="in">
@@ -395,7 +397,7 @@ Stratified  A: T1–T6 (60%)  B: T7–T10 (40%)   → 3 from A + 2 from B</div>
 <tr><td>Scalability</td><td>Limited by sparse cubes and size; data explosion</td><td>Scales to very large data</td></tr>
 </table></div>
 <p>Example: a sales cube of 3 quarters × 3 items × 3 cities is stored as a 27-cell array in MOLAP (any cell is a direct lookup). In ROLAP it is rows of sales_fact joined to time, item and location tables, with the total computed by SUM … GROUP BY. <b>HOLAP</b> mixes the two: detail stays relational, summaries stay in arrays.</p>
-<p class="ref">Han et al., Ch. 4, §4.4.4 “OLAP Server Architectures: ROLAP versus MOLAP versus HOLAP”. Notes: 10/09/26.</p><p class="deep">Go deeper: <a href="dwm/ch4.html#d4-4-4">§4.4.4 ROLAP, MOLAP, HOLAP &rarr;</a></p>
+<p class="ref">Han et al., Ch. 4, §4.4.4 “OLAP Server Architectures: ROLAP versus MOLAP versus HOLAP”. Notes: 10/09/26.</p><p class="deep">Go deeper: <a href="topics/ch4.html#d4-4-4">§4.4.4 ROLAP, MOLAP, HOLAP &rarr;</a></p>
 </div></details>
 
 <details id="b8"><summary>B8. Back-end tools and utilities (F24 2b)</summary><div class="in">
@@ -407,7 +409,7 @@ Stratified  A: T1–T6 (60%)  B: T7–T10 (40%)   → 3 from A + 2 from B</div>
 <li><b>Refresh:</b> propagates updates from the sources to the warehouse.</li>
 </ul>
 <p>Together they are called ETL (extract, transform, load); they sit at the bottom tier, between the sources and the warehouse database.</p>
-<p class="ref">Han et al., Ch. 4, §4.1.4 “Data Warehouse: A Multitiered Architecture”, §4.1.6 “Extraction, Transformation, and Loading”. Notes: 27/08/26.</p><p class="deep">Go deeper: <a href="dwm/ch4.html#d4-1-6">§4.1.6 ETL &rarr;</a></p>
+<p class="ref">Han et al., Ch. 4, §4.1.4 “Data Warehouse: A Multitiered Architecture”, §4.1.6 “Extraction, Transformation, and Loading”. Notes: 27/08/26.</p><p class="deep">Go deeper: <a href="topics/ch4.html#d4-1-6">§4.1.6 ETL &rarr;</a></p>
 </div></details>
 
 <details id="b9"><summary>B9. Recommended approach and three-tier architecture (S25 3b, F24 3a, S24 3f)</summary><div class="in">
@@ -426,7 +428,7 @@ Stratified  A: T1–T6 (60%)  B: T7–T10 (40%)   → 3 from A + 2 from B</div>
 <li><b>Top tier:</b> front-end tools: query and reporting, analysis, data mining.</li>
 </ul>
 <p>Implementation: (1) define business process and grain (vehicle sale); (2) design star schema and dimensions (time, model, region, customer); (3) build ETL pipelines; (4) load the warehouse and materialize key cuboids; (5) deploy the OLAP server; (6) connect front-end tools; (7) test, then refresh on a schedule.</p>
-<p class="ref">Han et al., Ch. 4, §4.1.4, §4.1.5 “Data Warehouse Models: Enterprise Warehouse, Data Mart, and Virtual Warehouse” (recommended approach, Figure 4.2), §4.3.2 “Data Warehouse Design Process”. Notes: 27/08/26, 31/08/26.</p><p class="deep">Go deeper: <a href="dwm/ch4.html#d4-1-5">§4.1.5 Recommended approach &rarr;</a> · <a href="dwm/ch4.html#d4-1-4">§4.1.4 Three tiers &rarr;</a></p>
+<p class="ref">Han et al., Ch. 4, §4.1.4, §4.1.5 “Data Warehouse Models: Enterprise Warehouse, Data Mart, and Virtual Warehouse” (recommended approach, Figure 4.2), §4.3.2 “Data Warehouse Design Process”. Notes: 27/08/26, 31/08/26.</p><p class="deep">Go deeper: <a href="topics/ch4.html#d4-1-5">§4.1.5 Recommended approach &rarr;</a> · <a href="topics/ch4.html#d4-1-4">§4.1.4 Three tiers &rarr;</a></p>
 </div></details>
 
 <details id="b10"><summary>B10. Bitmap index (S25 3g, F24 3c)</summary><div class="in">
@@ -437,7 +439,7 @@ Stratified  A: T1–T6 (60%)  B: T7–T10 (40%)   → 3 from A + 2 from B</div>
 <li><b>B-tree or hash indexes:</b> traditional, but less efficient for low-cardinality attributes.</li>
 </ul>
 <p>Bitmaps suit attributes with few distinct values (region, quarter); they cost more for high-cardinality attributes. Both bitmap and join indexes speed up dimensional queries by reducing disk reads and replacing joins with bit operations.</p>
-<p class="ref">Han et al., Ch. 4, §4.4.2 “Indexing OLAP Data: Bitmap Index and Join Index”. Notes: 15/09/26.</p><p class="deep">Go deeper: <a href="dwm/ch4.html#d4-4-2">§4.4.2 Bitmap and join indexes &rarr;</a></p>
+<p class="ref">Han et al., Ch. 4, §4.4.2 “Indexing OLAP Data: Bitmap Index and Join Index”. Notes: 15/09/26.</p><p class="deep">Go deeper: <a href="topics/ch4.html#d4-4-2">§4.4.2 Bitmap and join indexes &rarr;</a></p>
 </div></details>
 
 <details id="b11"><summary>B11. Materialization with examples (S24 3e)</summary><div class="in">
@@ -447,7 +449,7 @@ Stratified  A: T1–T6 (60%)  B: T7–T10 (40%)   → 3 from A + 2 from B</div>
 <li><b>Full materialization:</b> precompute all 8 cuboids. Fastest queries, but storage grows exponentially with dimensions and hierarchy levels (Π(Lᵢ+1) cuboids).</li>
 <li><b>Partial materialization:</b> precompute only selected cuboids, usually the frequently queried ones, for example the base cuboid, (time, item), (item) and the apex. Other queries are answered from the nearest precomputed cuboid. This is the practical choice.</li>
 </ul>
-<p class="ref">Han et al., Ch. 4, §4.4.1 “Efficient Data Cube Computation: An Overview” (full, partial and no materialization). Notes: 15/09/26.</p><p class="deep">Go deeper: <a href="dwm/ch4.html#d4-4-1">§4.4.1 Materialization &rarr;</a></p>
+<p class="ref">Han et al., Ch. 4, §4.4.1 “Efficient Data Cube Computation: An Overview” (full, partial and no materialization). Notes: 15/09/26.</p><p class="deep">Go deeper: <a href="topics/ch4.html#d4-4-1">§4.4.1 Materialization &rarr;</a></p>
 </div></details>
 
 <details id="b12"><summary>B12. Data cube measures (F24 3f)</summary><div class="in">
@@ -458,10 +460,10 @@ Stratified  A: T1–T6 (60%)  B: T7–T10 (40%)   → 3 from A + 2 from B</div>
 <li><b>Holistic:</b> no fixed-size summary is enough. Examples: median, mode, rank. Computing the yearly median needs all quarterly values, so it cannot be built from sub-cuboid medians alone.</li>
 </ul>
 <p>These categories decide how efficiently higher cuboids are computed from lower ones in OLAP roll-up.</p>
-<p class="ref">Han et al., Ch. 4, §4.2.4 “Measures: Their Categorization and Computation”. Notes: 14/09/26.</p><p class="deep">Go deeper: <a href="dwm/ch4.html#d4-2-4">§4.2.4 Measures &rarr;</a></p>
+<p class="ref">Han et al., Ch. 4, §4.2.4 “Measures: Their Categorization and Computation”. Notes: 14/09/26.</p><p class="deep">Go deeper: <a href="topics/ch4.html#d4-2-4">§4.2.4 Measures &rarr;</a></p>
 </div></details>
 
-<div class="pager"><a class="btn" href="dwm-summary.html">&larr; Summary</a><a class="btn" href="dwm/ch1.html">Ch 1</a><a class="btn" href="dwm/ch2.html">Ch 2</a><a class="btn" href="dwm/ch3.html">Ch 3</a><a class="btn" href="dwm/ch4.html">Ch 4</a><a class="btn" href="dwm/ch6.html">Ch 6</a></div>
+<div class="pager"><a class="btn" href="summary.html">&larr; Summary</a><a class="btn" href="topics/ch1.html">Ch 1</a><a class="btn" href="topics/ch2.html">Ch 2</a><a class="btn" href="topics/ch3.html">Ch 3</a><a class="btn" href="topics/ch4.html">Ch 4</a><a class="btn" href="topics/ch6.html">Ch 6</a></div>
 </main>
 <script>
 (function(){

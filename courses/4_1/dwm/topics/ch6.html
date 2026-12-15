@@ -46,7 +46,7 @@ th{background:var(--soft)}
 </head>
 <body>
 <div class="bar">
-  <a class="btn" href="../dwm-summary.html" aria-label="Back to the summary">&larr; Summary</a>
+  <a class="btn" href="../summary.html" aria-label="Back to the summary">&larr; Summary</a>
   <a class="btn" href="/" aria-label="Home page">Home</a>
   <span class="sp"></span>
   <button class="btn" id="all" type="button">Expand all</button>
@@ -54,7 +54,7 @@ th{background:var(--soft)}
 <main>
 <h1>Chapter 6 Deep Dive</h1>
 <p class="lead">Mining Frequent Patterns, Associations, and Correlations: Basic Concepts and Methods. Built from the chapter in your copy of Han, Kamber &amp; Pei, <em>Data Mining: Concepts and Techniques</em>, 3rd ed. (pp. 243–273), with Zaki &amp; Meira and Tan et al. as second and third sources. Every worked example below uses the book’s own data (Table 6.1) unless stated.</p>
-<nav aria-label="Sections"><a href="#map">Map</a><a href="#s61">6.1 Basics</a><a href="#s62">6.2 Methods</a><a href="#s63">6.3 Interesting?</a><a href="#prac">Practice</a><a href="#refs">References</a><a href="../dwm-solves.html">Solved papers</a></nav>
+<nav aria-label="Sections"><a href="#map">Map</a><a href="#s61">6.1 Basics</a><a href="#s62">6.2 Methods</a><a href="#s63">6.3 Interesting?</a><a href="#prac">Practice</a><a href="#refs">References</a><a href="../solves.html">Solved papers</a></nav>
 
 <h2 id="map">The big picture</h2>
 <div class="f">transactions → [1] find frequent itemsets   (expensive: Apriori, FP-growth, Eclat)
@@ -309,7 +309,7 @@ C3: only {K,E,O} survives pruning (KEM needs EM, KMY needs MY, and so on)
 <li>Trusting confidence alone: report lift or Kulc when asked whether a rule is interesting.</li>
 </ul>
 <p><b>Exam routine:</b> (1) convert min_sup percentage to a count; (2) list C₁ and counts, then L₁; (3) join, prune, count for each level, stating why each pruned candidate was removed; (4) stop when C<sub>k</sub> or L<sub>k</sub> is empty; (5) for rules, list every non-empty proper subset and its confidence, then mark the strong ones.</p>
-<p class="deep">Solved past-paper answers: <a href="../dwm-solves.html#a7">Closed and maximal</a> · <a href="../dwm-solves.html#a8">Rules from an itemset</a> · <a href="../dwm-solves.html#a9">Apriori</a>. All of them: <a href="../dwm-solves.html">dwm-solves page</a>.</p></div></details>
+<p class="deep">Solved past-paper answers: <a href="../solves.html#a7">Closed and maximal</a> · <a href="../solves.html#a8">Rules from an itemset</a> · <a href="../solves.html#a9">Apriori</a>. All of them: <a href="../solves.html">dwm-solves page</a>.</p></div></details>
 
 <details id="d-formulas"><summary>Formula sheet</summary><div class="in">
 <div class="f">support(A⇒B) = count(A∪B)/|D|        confidence = count(A∪B)/count(A)
@@ -328,7 +328,7 @@ support from closed sets: max support among closed supersets</div></div></detail
 <li>Tan, P.-N., Steinbach, M., Karpatne, A., &amp; Kumar, V. <em>Introduction to Data Mining</em>, 2nd ed. Chapter “Association Analysis: Basic Concepts and Algorithms” (Ch. 4 in the Global edition, Ch. 5 in the 2021 US edition). Section titles above are from memory of the book; check them against your edition.</li>
 <li>Original papers named in the book: Agrawal &amp; Srikant, 1994 (Apriori); Han, Pei &amp; Yin, 2000 (FP-growth); Zaki, 2000 (Eclat).</li>
 </ul>
-<div class="pager"><a class="btn" href="ch4.html">&larr; Chapter 4</a><a class="btn" href="../dwm-summary.html">Summary</a><a class="btn" href="../dwm-solves.html">Solved past papers</a><span></span></div>
+<div class="pager"><a class="btn" href="ch4.html">&larr; Chapter 4</a><a class="btn" href="../summary.html">Summary</a><a class="btn" href="../solves.html">Solved past papers</a><span></span></div>
 </main>
 <script>
 (function(){

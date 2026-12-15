@@ -66,7 +66,8 @@ td.hl{background:var(--accent);color:var(--bg);font-weight:700}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs></svg>
 <div class="bar">
-  <a class="btn" href="dwm-summary.html" aria-label="Back to the summary">&larr; Summary</a>
+  <a class="btn" href="summary.html" aria-label="Back to the summary">&larr; Summary</a>
+  <a class="btn" href="solves.html" aria-label="Solved past papers">Solved papers</a>
   <a class="btn" href="/" aria-label="Home page">Home</a>
   <span class="sp"></span>
   <button class="btn" id="all" type="button">Expand all</button>
@@ -104,7 +105,7 @@ td.hl{background:var(--accent);color:var(--bg);font-weight:700}
 <li><b>Why is preprocessing needed?</b> Real data are noisy, incomplete and inconsistent, and mining on them gives poor patterns.</li>
 <li><b>Where does a data warehouse fit?</b> Cleaning and integration are often done when the warehouse is built, so mining can start from clean, integrated data.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch1.html#d1-2">Chapter 1, §1.2 KDD</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch1.html#d1-2">Chapter 1, §1.2 KDD</a></p></div></details>
 
 <details id="q12"><summary><span>Describe the seven steps of KDD with an example.<span class="tg">Quiz 1 · S24 1c</span></span></summary><div class="in">
 <p class="short"><b>Short answer.</b> (1) Data cleaning, (2) data integration, (3) data selection, (4) data transformation, (5) data mining, (6) pattern evaluation, (7) knowledge presentation. Steps 1–4 are preprocessing, and the process is iterative.</p>
@@ -124,7 +125,7 @@ td.hl{background:var(--accent);color:var(--bg);font-weight:700}
 <li><b>Which steps are preprocessing?</b> Steps 1 to 4.</li>
 <li><b>Can the order of selection and transformation change?</b> Yes; with a warehouse, transformation may come before selection.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch1.html#d1-2">§1.2 KDD</a> · <a href="dwm/ch3.html#d3-1-1">Chapter 3 overview</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch1.html#d1-2">§1.2 KDD</a> · <a href="topics/ch3.html#d3-1-1">Chapter 3 overview</a></p></div></details>
 
 <details id="q13"><summary><span>Explain data characterization and data discrimination, with examples. Which functionalities should academic advisors use to describe a student group and compare it with another?<span class="tg">S25 2a · F24 2a</span></span></summary><div class="in">
 <p class="short"><b>Short answer.</b> Both are forms of class/concept description. <b>Characterization</b> summarizes the general features of a target class. <b>Discrimination</b> compares the target class with one or more contrasting classes. Advisors use characterization to describe a group of students and discrimination to compare it with another group.</p>
@@ -144,7 +145,7 @@ td.hl{background:var(--accent);color:var(--bg);font-weight:700}
 <li><b>Which is descriptive or predictive?</b> Both are descriptive.</li>
 <li><b>What else could an advisor use?</b> Classification to predict who is at risk, clustering to find student segments, outlier analysis for unusual cases.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch1.html#d1-4-1">§1.4.1 Characterization and discrimination</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch1.html#d1-4-1">§1.4.1 Characterization and discrimination</a></p></div></details>
 
 <details id="q14"><summary><span>Which data mining techniques should a marketing analyst use to compare the purchasing behaviour of loyal customers with occasional buyers?<span class="tg">S24 2b</span></span></summary><div class="in">
 <p class="short"><b>Short answer.</b> <b>Data discrimination</b> (loyal vs occasional buyers) together with <b>characterization</b> of the loyal segment, supported by <b>association mining</b> of what each group buys, and <b>classification or clustering</b> to find and predict loyalty.</p>
@@ -161,7 +162,7 @@ td.hl{background:var(--accent);color:var(--bg);font-weight:700}
 <li><b>What data do you need?</b> Transaction data linked to customers (loyalty card), ideally from a warehouse with a customer dimension.</li>
 <li><b>How would you judge the patterns?</b> Support, confidence, lift, and whether they are actionable.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch1.html#d1-4">§1.4 Patterns</a> · <a href="dwm/ch6.html#d6-1-1">Chapter 6 basics</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch1.html#d1-4">§1.4 Patterns</a> · <a href="topics/ch6.html#d6-1-1">Chapter 6 basics</a></p></div></details>
 
 <details id="q15"><summary><span>List the data mining functionalities, with an example each. Which are descriptive and which predictive?</span></summary><div class="in">
 <p class="short"><b>Short answer.</b> Descriptive: characterization, discrimination, frequent patterns and associations, clustering. Predictive: classification and regression. Outlier analysis can serve either role.</p>
@@ -182,7 +183,7 @@ td.hl{background:var(--accent);color:var(--bg);font-weight:700}
 <li><b>What are training and test data?</b> Training data have the class value and are used to build the model; test data are held back to measure how well it predicts.</li>
 <li><b>Frequent itemset vs subsequence vs substructure?</b> Itemset: items bought together in one transaction. Subsequence: items in a time order across transactions. Substructure: a frequent graph or tree pattern.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch1.html#d1-4">§1.4 Patterns</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch1.html#d1-4">§1.4 Patterns</a></p></div></details>
 
 <details id="q16"><summary><span>What makes a pattern interesting? Distinguish objective and subjective measures.</span></summary><div class="in">
 <p class="short"><b>Short answer.</b> A pattern is interesting if it is (1) easily understood, (2) valid on new data with some certainty, (3) potentially useful and (4) novel. Objective measures use the pattern’s statistics (support, confidence, accuracy, coverage). Subjective measures use the user’s beliefs (unexpected, actionable).</p>
@@ -198,7 +199,7 @@ td.hl{background:var(--accent);color:var(--bg);font-weight:700}
 <li><b>When are the measures applied?</b> After mining, to rank and filter; and, more usefully, <b>during mining</b> to prune the search.</li>
 <li><b>Why is confidence alone not enough?</b> A rule can be strong yet misleading when the consequent is already common; see lift in Chapter 6.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch1.html#d1-4-6">§1.4.6</a> · <a href="dwm/ch6.html#d6-3-1">§6.3 Interestingness</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch1.html#d1-4-6">§1.4.6</a> · <a href="topics/ch6.html#d6-3-1">§6.3 Interestingness</a></p></div></details>
 
 <details id="q17"><summary><span>What are the major issues in data mining, and which technologies does it build on?</span></summary><div class="in">
 <p class="short"><b>Short answer.</b> Five groups of issues: mining methodology, user interaction, efficiency and scalability, diversity of data types, and data mining and society. It builds on statistics, machine learning, database and warehouse systems and information retrieval (plus pattern recognition, visualization, algorithms and high-performance computing).</p>
@@ -216,7 +217,7 @@ td.hl{background:var(--accent);color:var(--bg);font-weight:700}
 <li><b>Information retrieval vs databases?</b> IR searches unstructured documents with keywords; databases query structured data with SQL.</li>
 <li><b>Where is data mining applied?</b> Business intelligence and Web search engines are core applications.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch1.html#d1-5">§1.5 Technologies</a> · <a href="dwm/ch1.html#d1-7">§1.7 Issues</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch1.html#d1-5">§1.5 Technologies</a> · <a href="topics/ch1.html#d1-7">§1.7 Issues</a></p></div></details>
 
 <h2 id="c2">Chapter 2: Getting to Know Your Data</h2>
 
@@ -239,7 +240,7 @@ td.hl{background:var(--accent);color:var(--bg);font-weight:700}
 <li><b>Discrete vs continuous?</b> Discrete: finite or countably infinite values (zip codes, number of items). Continuous: real numbers (height). The two classifications overlap.</li>
 <li><b>Qualitative vs quantitative?</b> Nominal, binary and ordinal are qualitative; interval and ratio are quantitative.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch2.html#d2-1-2">§2.1 Attribute types</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch2.html#d2-1-2">§2.1 Attribute types</a></p></div></details>
 
 <details id="q22"><summary><span>Explain mean, median and mode. How do they show the skew of a distribution?</span></summary><div class="in">
 <p class="short"><b>Short answer.</b> Mean = sum / N (sensitive to outliers); median = middle value of the sorted data (robust); mode = most frequent value. Symmetric data: mean = median = mode. Positively skewed (right tail): mode &lt; median &lt; mean. Negatively skewed (left tail): mean &lt; median &lt; mode.</p>
@@ -262,7 +263,7 @@ td.hl{background:var(--accent);color:var(--bg);font-weight:700}
 <li><b>Why prefer the median for income?</b> A few very high incomes drag the mean up; the median stays representative.</li>
 <li><b>Which measure suits nominal data?</b> Only the mode.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch2.html#d2-2-1">§2.2.1 Central tendency</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch2.html#d2-2-1">§2.2.1 Central tendency</a></p></div></details>
 
 <details id="q23"><summary><span>How are quartiles, the IQR and boxplots used to find outliers? Draw a boxplot.<span class="tg">S25 1g · S24 1a</span></span></summary><div class="in">
 <p class="short"><b>Short answer.</b> Sort the data, find Q1, the median and Q3; IQR = Q3 − Q1. A value is an outlier if it is ≤ Q1 − 1.5·IQR or ≥ Q3 + 1.5·IQR. A boxplot draws the five-number summary (min, Q1, median, Q3, max) with outliers plotted individually.</p>
@@ -287,7 +288,7 @@ td.hl{background:var(--accent);color:var(--bg);font-weight:700}
 <li><b>Variance and standard deviation?</b> σ² = (1/N)Σ(x − x̄)² (use N − 1 for a sample); σ is its square root and measures spread around the mean.</li>
 <li><b>Other plots?</b> Histogram, quantile plot, q-q plot (compares two distributions), scatter plot (shows correlation).</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch2.html#d2-2-2">§2.2.2 Four quartile methods compared</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch2.html#d2-2-2">§2.2.2 Four quartile methods compared</a></p></div></details>
 
 <details id="q24"><summary><span>Explain proximity measures for each attribute type. Why normalize, and what is a metric?</span></summary><div class="in">
 <p class="short"><b>Short answer.</b> Compute the dissimilarity of each attribute type with its own formula, then (for mixed data) average. A dissimilarity matrix stores d(i, j) for all pairs, with zeros on the diagonal.</p>
@@ -313,7 +314,7 @@ td.hl{background:var(--accent);color:var(--bg);font-weight:700}
 <li><b>Supremum vs Manhattan?</b> Supremum takes the single largest difference; Manhattan sums them. Past paper: for (1, 2) and (3, 5), Euclidean 3.61, Manhattan 5, supremum 3.</li>
 <li><b>Use of proximity?</b> Clustering, outlier detection and nearest-neighbour classification.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch2.html#d2-4-1">§2.4 Similarity</a> · <a href="dwm/ch2.html#d2-4-5">Ordinal</a> · <a href="dwm/ch2.html#d2-4-6">Mixed types</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch2.html#d2-4-1">§2.4 Similarity</a> · <a href="topics/ch2.html#d2-4-5">Ordinal</a> · <a href="topics/ch2.html#d2-4-6">Mixed types</a></p></div></details>
 
 <h2 id="c3">Chapter 3: Data Preprocessing</h2>
 
@@ -333,7 +334,7 @@ td.hl{background:var(--accent);color:var(--bg);font-weight:700}
 <li><b>Do the categories overlap?</b> Yes. Removing a redundant attribute is both cleaning and reduction.</li>
 <li><b>Which step uses concept hierarchies?</b> Transformation and discretization.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch3.html#d3-1-1">§3.1 Overview</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch3.html#d3-1-1">§3.1 Overview</a></p></div></details>
 
 <details id="q32"><summary><span>How can missing values be handled? Compare the methods.</span></summary><div class="in">
 <p class="short"><b>Short answer.</b> (1) Ignore the tuple, (2) fill manually, (3) use a global constant, (4) use the attribute mean or median, (5) use the mean or median of the same class, (6) use the most probable value (regression, Bayesian, decision tree).</p>
@@ -352,7 +353,7 @@ td.hl{background:var(--accent);color:var(--bg);font-weight:700}
 <li><b>Mean or median?</b> Median when the distribution is skewed (income).</li>
 <li><b>Why prefer method 6?</b> It uses the most information from the other attributes.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch3.html#d3-2-1">§3.2.1 Missing values</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch3.html#d3-2-1">§3.2.1 Missing values</a></p></div></details>
 
 <details id="q33"><summary><span>What is noisy data and how is it smoothed (binning, regression, outlier analysis)?</span></summary><div class="in">
 <p class="short"><b>Short answer.</b> Noise is random error or variance in a measured variable. <b>Binning</b> smooths a sorted value using its neighbourhood (replace by bin mean, median or boundary); <b>regression</b> fits the values to a function; <b>outlier analysis</b> finds values outside the clusters.</p>
@@ -372,7 +373,7 @@ by boundaries:  4  4 15           21 21 24          25 25 34</div>
 <li><b>Boundary smoothing rule?</b> Each value moves to the closer of the bin’s minimum or maximum.</li>
 <li><b>Why is binning also a discretization method?</b> The bins become interval labels.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch3.html#d3-2-2">§3.2.2 Noisy data</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch3.html#d3-2-2">§3.2.2 Noisy data</a></p></div></details>
 
 <details id="q34"><summary><span>What problems arise in data integration? Explain redundancy detection with the χ² test and the correlation coefficient.</span></summary><div class="in">
 <p class="short"><b>Short answer.</b> Integration must solve entity identification (matching equivalent entities across sources), duplicates, value conflicts, and redundancy. Redundant attributes are found by correlation: χ² for nominal attributes, the correlation coefficient and covariance for numeric ones.</p>
@@ -391,7 +392,7 @@ r(A,B) = Σ(aᵢ − Ā)(bᵢ − B̄) / (n σA σB),   −1 ≤ r ≤ +1</div>
 <li><b>Does correlation imply causation?</b> No: hospitals and car thefts both rise with population.</li>
 <li><b>What is the significance level?</b> The probability of wrongly rejecting H₀ (for example 0.05).</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch3.html#d3-3-2">§3.3.2 χ² test</a> · <a href="dwm/ch3.html#d3-3-2-b">Correlation and covariance</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch3.html#d3-3-2">§3.3.2 χ² test</a> · <a href="topics/ch3.html#d3-3-2-b">Correlation and covariance</a></p></div></details>
 
 <details id="q35"><summary><span>Compare the data reduction strategies. What is the difference between dimensionality and numerosity reduction?</span></summary><div class="in">
 <p class="short"><b>Short answer.</b> Data reduction gives a smaller representation that produces the same or almost the same analytical results. <b>Dimensionality reduction</b> cuts the number of attributes; <b>numerosity reduction</b> replaces the data by a smaller representation (fewer values or tuples).</p>
@@ -411,7 +412,7 @@ r(A,B) = Σ(aᵢ − Ā)(bᵢ − B̄) / (n σA σB),   −1 ≤ r ≤ +1</div>
 <li><b>What is the trade-off?</b> The time spent on reduction must not exceed the time saved in mining.</li>
 <li><b>Parametric vs non-parametric?</b> Parametric stores a model’s parameters (regression); non-parametric stores summaries or samples without assuming a model.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch3.html#d3-4-1">§3.4.1 Overview</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch3.html#d3-4-1">§3.4.1 Overview</a></p></div></details>
 
 <details id="q36"><summary><span>A dataset holds quarterly sales for 2022 to 2024, but you need annual sales. Which reduction procedure is best, and why?<span class="tg">F24 1c</span></span></summary><div class="in">
 <p class="short"><b>Short answer.</b> <b>Data cube aggregation</b>: roll the time dimension up from quarter to year. The result is smaller, exact for annual analysis, and uses the quarter &lt; year concept hierarchy.</p>
@@ -431,7 +432,7 @@ r(A,B) = Σ(aᵢ − Ā)(bᵢ − B̄) / (n σA σB),   −1 ≤ r ≤ +1</div>
 <li><b>What if the question needed the median year sales?</b> Median is holistic and cannot be built from the quarterly medians; keep the detail.</li>
 <li><b>Which cuboid is the right one?</b> The smallest cuboid that still answers the task.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch3.html#d3-4-9">§3.4.9 Cube aggregation</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch3.html#d3-4-9">§3.4.9 Cube aggregation</a></p></div></details>
 
 <details id="q37"><summary><span>Explain SRSWOR, SRSWR, cluster sampling and stratified sampling, and how each affects representativeness.<span class="tg">S25 1e · F24 1g</span></span></summary><div class="in">
 <p class="short"><b>Short answer.</b> Sampling represents N tuples by s tuples. SRSWOR draws without replacement; SRSWR replaces each drawn tuple (duplicates possible); cluster sampling draws whole groups; stratified sampling draws a random sample from each stratum in proportion to its size.</p>
@@ -459,7 +460,7 @@ r(A,B) = Σ(aᵢ − Ā)(bᵢ − B̄) / (n σA σB),   −1 ≤ r ≤ +1</div>
 <li><b>When use stratified?</b> When the data are skewed or contain small groups that must stay represented (for example age groups, customer types).</li>
 <li><b>Impact on frequent pattern mining?</b> A biased sample gives wrong supports; SRSWR duplicates raise counts; stratified keeps rare itemsets visible.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch3.html#d3-4-8">§3.4.8 Sampling</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch3.html#d3-4-8">§3.4.8 Sampling</a></p></div></details>
 
 <details id="q38"><summary><span>Explain principal component analysis (PCA): what it does, how it works, and its limits.</span></summary><div class="in">
 <p class="short"><b>Short answer.</b> PCA finds k orthonormal vectors (principal components) that capture the most variance of n-dimensional data, k ≤ n, and projects the data onto them. PC1 carries the largest variance, PC2 the next, and so on; weak components are dropped.</p>
@@ -486,7 +487,7 @@ r(A,B) = Σ(aᵢ − Ā)(bᵢ − B̄) / (n σA σB),   −1 ≤ r ≤ +1</div>
 <li><b>Limitations?</b> Linear; lossy; components are hard to interpret; sensitive to scaling.</li>
 <li><b>PCA vs DWT?</b> PCA is better for sparse data; wavelets suit data of high dimensionality.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch3.html#d3-4-3">§3.4.3 PCA</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch3.html#d3-4-3">§3.4.3 PCA</a></p></div></details>
 
 <details id="q39"><summary><span>Explain the discrete wavelet transform (DWT) and how it reduces data.<span class="tg">S25 1c · F24 3g · S24 1d</span></span></summary><div class="in">
 <p class="short"><b>Short answer.</b> DWT turns a vector X into a vector of wavelet coefficients of the same length by repeatedly taking pair averages (low frequency) and half-differences (high frequency). Keeping only the strong coefficients (the rest set to 0) gives a sparse, lossy compressed form.</p>
@@ -515,7 +516,7 @@ r(A,B) = Σ(aᵢ − Ā)(bᵢ − B̄) / (n σA σB),   −1 ≤ r ≤ +1</div>
 <li><b>DWT vs DFT?</b> For the same accuracy DWT needs less space, and its fast version is O(n).</li>
 <li><b>Class vs book scaling?</b> Class: average and half-difference. Book (Haar): factors of 1/√2 so the matrix is orthonormal. State which one you use.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch3.html#d3-4-2">§3.4.2 DWT</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch3.html#d3-4-2">§3.4.2 DWT</a></p></div></details>
 
 <details id="q310"><summary><span>Explain attribute subset selection. What are forward, backward and combined selection, and filter, wrapper and embedded approaches?</span></summary><div class="in">
 <p class="short"><b>Short answer.</b> It finds a minimum set of attributes whose class distribution is close to that of the full set, by removing irrelevant or redundant attributes. With n attributes there are 2ⁿ subsets, so greedy search is used.</p>
@@ -531,7 +532,7 @@ r(A,B) = Σ(aᵢ − Ā)(bᵢ − B̄) / (n σA σB),   −1 ≤ r ≤ +1</div>
 <li><b>What is attribute construction?</b> Adding derived attributes (area from height and width) that expose relationships.</li>
 <li><b>Why greedy?</b> The exhaustive search over 2ⁿ subsets is infeasible; greedy choices may miss the global best but are fast.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch3.html#d3-4-4">§3.4.4 Attribute subset selection</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch3.html#d3-4-4">§3.4.4 Attribute subset selection</a></p></div></details>
 
 <details id="q311"><summary><span>Compare normalization methods, and explain discretization and concept hierarchies.</span></summary><div class="in">
 <p class="short"><b>Short answer.</b> Normalization rescales an attribute so all attributes carry equal weight: min-max, z-score and decimal scaling. Discretization replaces numeric values by interval or concept labels; concept hierarchies organize values from specific to general.</p>
@@ -548,7 +549,7 @@ r(A,B) = Σ(aᵢ − Ā)(bᵢ − B̄) / (n σA σB),   −1 ≤ r ≤ +1</div>
 <li><b>Why save the normalization parameters?</b> New data must be scaled the same way.</li>
 <li><b>Min-max problem?</b> A new value outside the old range causes an out-of-bounds error.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch3.html#d3-5-1">§3.5 Normalization</a> · <a href="dwm/ch3.html#d3-5-3">Discretization</a> · <a href="dwm/ch3.html#d3-5-6">Concept hierarchies</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch3.html#d3-5-1">§3.5 Normalization</a> · <a href="topics/ch3.html#d3-5-3">Discretization</a> · <a href="topics/ch3.html#d3-5-6">Concept hierarchies</a></p></div></details>
 
 <h2 id="c4">Chapter 4: Data Warehousing and OLAP</h2>
 
@@ -566,7 +567,7 @@ r(A,B) = Σ(aᵢ − Ā)(bᵢ − B̄) / (n σA σB),   −1 ≤ r ≤ +1</div>
 <li><b>Update-driven vs query-driven integration?</b> Query-driven puts wrappers on each source and translates every query at run time (slow, contends with the sources). The warehouse is update-driven: data are integrated in advance and stored for fast querying; the cost is that it is not completely current.</li>
 <li><b>Is a warehouse just a big database?</b> No: it differs in purpose, design, data and access pattern (next question).</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch4.html#d4-1-1">§4.1.1</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch4.html#d4-1-1">§4.1.1</a></p></div></details>
 
 <details id="q42"><summary><span>Why keep a separate data warehouse besides the database? How do OLTP and OLAP differ?<span class="tg">S25 2b · S24 2a · F24 2c</span></span></summary><div class="in">
 <p class="short"><b>Short answer.</b> (1) High performance for both systems, (2) concurrency control and recovery are needed by OLTP but burden analysis, (3) decision support needs historic, consolidated, clean data with a different structure from operational data.</p>
@@ -592,7 +593,7 @@ r(A,B) = Σ(aᵢ − Ā)(bᵢ − B̄) / (n σA σB),   −1 ≤ r ≤ +1</div>
 <li><b>Why is the warehouse read-mostly?</b> Its role is analysis; updates are periodic loads.</li>
 <li><b>Does your note “DB has recent but small data, DW has old but huge data” fit?</b> Yes: that is the “data content” row.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch4.html#d4-1-2">§4.1.2–4.1.3</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch4.html#d4-1-2">§4.1.2–4.1.3</a></p></div></details>
 
 <details id="q43"><summary><span>Describe the back-end tools and utilities a data warehouse uses to populate and refresh its data. What is metadata?<span class="tg">F24 2b</span></span></summary><div class="in">
 <p class="short"><b>Short answer.</b> Five functions: <b>data extraction</b> (gather from heterogeneous, external sources), <b>cleaning</b> (detect and correct errors), <b>transformation</b> (convert from legacy or host format to warehouse format), <b>load</b> (sort, summarize, consolidate, compute views, check integrity, build indices and partitions) and <b>refresh</b> (propagate updates from sources). Together: ETL.</p>
@@ -605,7 +606,7 @@ r(A,B) = Σ(aᵢ − Ā)(bᵢ − B̄) / (n σA σB),   −1 ≤ r ≤ +1</div>
 <li><b>Why is cleaning needed in loading?</b> Sources use different codes and formats; the warehouse must be consistent.</li>
 <li><b>How often to refresh?</b> On a schedule chosen for the application; the warehouse is not completely up to date.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch4.html#d4-1-6">§4.1.6–4.1.7</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch4.html#d4-1-6">§4.1.6–4.1.7</a></p></div></details>
 
 <details id="q44"><summary><span>Describe the three-tier data warehouse architecture. (Design one for Tesla Motors.)<span class="tg">S24 3f</span></span></summary><div class="in">
 <p class="short"><b>Short answer.</b> Bottom tier: warehouse database server (usually relational) with back-end tools, data marts and the metadata repository. Middle tier: OLAP server (ROLAP or MOLAP). Top tier: front-end tools for query, reporting, analysis and data mining.</p>
@@ -623,7 +624,7 @@ r(A,B) = Σ(aᵢ − Ā)(bᵢ − B̄) / (n σA σB),   −1 ≤ r ≤ +1</div>
 <li><b>Why three tiers?</b> Separate data storage, multidimensional processing and presentation; each can scale independently. More tiers are possible.</li>
 <li><b>What is a gateway?</b> A program interface (ODBC, JDBC) letting client programs run SQL on a server.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch4.html#d4-1-4">§4.1.4 Architecture</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch4.html#d4-1-4">§4.1.4 Architecture</a></p></div></details>
 
 <details id="q45"><summary><span>Explain the recommended approach to build a warehouse incrementally, and the enterprise warehouse, data mart and virtual warehouse models.<span class="tg">S25 3b · F24 3a</span></span></summary><div class="in">
 <p class="short"><b>Short answer.</b> Build in an incremental and evolutionary way: define a high-level corporate data model, build independent data marts in parallel, integrate them as distributed marts through hub servers, and finish with a multitier warehouse in which the enterprise warehouse feeds dependent data marts.</p>
@@ -651,7 +652,7 @@ r(A,B) = Σ(aᵢ − Ā)(bᵢ − B̄) / (n σA σB),   −1 ≤ r ≤ +1</div>
 <li><b>Why not pure top-down?</b> A single enterprise model is slow and costly and delays results.</li>
 <li><b>Kimball and Inmon?</b> Inmon builds a normalized enterprise warehouse first and derives dependent marts; Kimball builds dimensional marts joined by conformed dimensions. The recommended approach sits between them.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch4.html#d4-1-5">§4.1.5 Models and recommended approach</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch4.html#d4-1-5">§4.1.5 Models and recommended approach</a></p></div></details>
 
 <details id="q46"><summary><span>What is a data cube? Explain cuboids, base and apex cuboids, the lattice, and how to count cuboids.<span class="tg">S25 3e · 3f · S24 3b · 3g</span></span></summary><div class="in">
 <p class="short"><b>Short answer.</b> A data cube models data by dimensions (time, item, location) and measures (dollars sold) held in a fact table. Each subset of dimensions is a cuboid (a group-by); together they form a lattice. The base cuboid has all n dimensions; the apex cuboid (0-D) is the grand total, “all”. Total cuboids = Π(Lᵢ + 1), or 2ⁿ without hierarchies.</p>
@@ -676,7 +677,7 @@ r(A,B) = Σ(aᵢ − Ā)(bᵢ − B̄) / (n σA σB),   −1 ≤ r ≤ +1</div>
 <li><b>Why is full materialization costly?</b> 10 dimensions with 5 levels each already give 5¹⁰ ≈ 9.8 million cuboids (curse of dimensionality).</li>
 <li><b>How is each cuboid derived?</b> From a lower (more detailed) cuboid by aggregation.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch4.html#d4-2-1">§4.2.1 Cube and lattice</a> · <a href="dwm/ch4.html#d4-4-1">Cuboid counting</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch4.html#d4-2-1">§4.2.1 Cube and lattice</a> · <a href="topics/ch4.html#d4-4-1">Cuboid counting</a></p></div></details>
 
 <details id="q47"><summary><span>Compare the star, snowflake and fact constellation schemas. How do you choose one?<span class="tg">S25 3a · F24 3d · S24 3a</span></span></summary><div class="in">
 <p class="short"><b>Short answer.</b> Star: one fact table plus one denormalized table per dimension. Snowflake: a star whose dimension tables are normalized into sub-tables (less redundancy, more joins). Fact constellation: several fact tables sharing dimension tables (also called a galaxy schema).</p>
@@ -712,7 +713,7 @@ two fact tables share the dimension tables time, item and location</div>
 <li><b>Why is star preferred in practice?</b> The space saved by snowflake is negligible compared with the fact table, and star needs fewer joins.</li>
 <li><b>What is a fact table?</b> Keys to the dimension tables plus numeric measures. A dimension table describes one perspective.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch4.html#d4-2-2">§4.2.2 Schemas</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch4.html#d4-2-2">§4.2.2 Schemas</a></p></div></details>
 
 <details id="q48"><summary><span>Define and illustrate roll-up (drill-up), drill-down (stepping down a hierarchy), slice, dice and pivot.<span class="tg">S25 3d · F24 3b · S24 3c</span></span></summary><div class="in">
 <p class="short"><b>Short answer.</b> Roll-up aggregates by climbing a concept hierarchy or removing a dimension. Drill-down is the reverse: step down a hierarchy or add a dimension. Slice selects on one dimension; dice on two or more; pivot rotates the axes.</p>
@@ -745,7 +746,7 @@ two fact tables share the dimension tables time, item and location</div>
 <li><b>Slice vs dice?</b> One dimension vs two or more.</li>
 <li><b>Other OLAP operations?</b> Drill-across (queries over more than one fact table), drill-through (down to the back-end relational tables), top-N ranking, moving averages.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch4.html#d4-2-5">§4.2.5 OLAP operations</a> · <a href="dwm/ch4.html#d4-2-3">Hierarchies</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch4.html#d4-2-5">§4.2.5 OLAP operations</a> · <a href="topics/ch4.html#d4-2-3">Hierarchies</a></p></div></details>
 
 <details id="q49"><summary><span>Give key differences between MOLAP, ROLAP and HOLAP, with examples.<span class="tg">S25 2c · S24 2c</span></span></summary><div class="in">
 <p class="short"><b>Short answer.</b> ROLAP stores data in relational tables and uses SQL; MOLAP stores data in multidimensional arrays with precomputed summaries; HOLAP keeps detail in relational tables and aggregates in a multidimensional store.</p>
@@ -763,7 +764,7 @@ two fact tables share the dimension tables time, item and location</div>
 <li><b>What are specialized SQL servers?</b> Servers giving advanced SQL support over star and snowflake schemas in a read-only environment.</li>
 <li><b>How does the book store aggregates in ROLAP?</b> One summary fact table where the value “all” marks a subtotal.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch4.html#d4-4-4">§4.4.4 ROLAP, MOLAP, HOLAP</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch4.html#d4-4-4">§4.4.4 ROLAP, MOLAP, HOLAP</a></p></div></details>
 
 <details id="q410"><summary><span>What is materialization? Describe no, full and partial materialization with examples.<span class="tg">S24 3e</span></span></summary><div class="in">
 <p class="short"><b>Short answer.</b> Materialization precomputes and stores cuboids. It saves query time but costs storage. <b>No:</b> compute everything on the fly. <b>Full:</b> precompute all cuboids. <b>Partial:</b> precompute selected (usually frequently used) cuboids.</p>
@@ -779,7 +780,7 @@ two fact tables share the dimension tables time, item and location</div>
 <li><b>Which materialized cuboid answers a query?</b> One with the needed dimensions at the same or finer level; the cheapest by estimated cost.</li>
 <li><b>Can a country-level cuboid answer a state-level query?</b> No: finer data cannot be rebuilt from coarser data.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch4.html#d4-4-1">§4.4.1 Materialization</a> · <a href="dwm/ch4.html#d4-4-3">Query processing</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch4.html#d4-4-1">§4.4.1 Materialization</a> · <a href="topics/ch4.html#d4-4-3">Query processing</a></p></div></details>
 
 <details id="q411"><summary><span>What do bitmap tables illustrate? Explain bitmap and join indexing and the alternatives.<span class="tg">S25 3g · F24 3c</span></span></summary><div class="in">
 <p class="short"><b>Short answer.</b> They illustrate <b>bitmap indexing</b>, an OLAP technique for fast multidimensional queries. Each distinct value of an attribute gets a bit vector; a query becomes bitwise AND/OR operations. <b>Join indexing</b> precomputes joins between a dimension table and the fact table.</p>
@@ -805,7 +806,7 @@ two fact tables share the dimension tables time, item and location</div>
 <li><b>Why does it speed up OLAP?</b> It replaces scans and joins with fast bit operations and reads fewer disk blocks.</li>
 <li><b>Size?</b> A table of 100,000 rows with four item values needs four bit vectors of 100,000 bits.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch4.html#d4-4-2">§4.4.2 Bitmap and join indexes</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch4.html#d4-4-2">§4.4.2 Bitmap and join indexes</a></p></div></details>
 
 <details id="q412"><summary><span>Explain data cube measures and classify them by aggregation behaviour.<span class="tg">F24 3f</span></span></summary><div class="in">
 <p class="short"><b>Short answer.</b> A measure is a numeric value (such as dollars sold) aggregated for each cell. <b>Distributive:</b> partition, aggregate each part, then aggregate the results gives the same answer (sum, count, min, max). <b>Algebraic:</b> computed from a fixed number of distributive measures (average = sum/count). <b>Holistic:</b> no fixed-size summary is enough (median, mode, rank).</p>
@@ -819,7 +820,7 @@ two fact tables share the dimension tables time, item and location</div>
 <li><b>Why does it matter?</b> It decides how efficiently higher cuboids are computed from lower ones and how new data update the cube.</li>
 <li><b>Additivity (Kimball)?</b> Facts can be additive, semi-additive (a balance adds across accounts, not time) or non-additive (ratios). This is a different question from the computation class.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch4.html#d4-2-4">§4.2.4 Measures</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch4.html#d4-2-4">§4.2.4 Measures</a></p></div></details>
 
 <details id="q413"><summary><span>How is a data warehouse designed? What are the four design steps?</span></summary><div class="in">
 <p class="short"><b>Short answer.</b> Choose (1) the business process, (2) the grain, (3) the dimensions and (4) the measures. The overall process may be top-down, bottom-up or combined.</p>
@@ -834,7 +835,7 @@ two fact tables share the dimension tables time, item and location</div>
 <ul>
 <li><b>Top-down vs bottom-up design?</b> Top-down starts with overall planning (good for mature, well-understood problems); bottom-up starts with experiments and prototypes (cheaper, lets you evaluate before committing).</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch4.html#d4-3-1">§4.3 Design</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch4.html#d4-3-1">§4.3 Design</a></p></div></details>
 
 <details id="q414"><summary><span>OLAP versus data mining: how do they differ, and what is multidimensional data mining (OLAM)?</span></summary><div class="in">
 <p class="short"><b>Short answer.</b> OLAP is user-directed summarization and comparison on cube data; data mining automatically discovers implicit patterns (association, classification, clustering, time series) and goes beyond OLAP. OLAM (online analytical mining) combines the two.</p>
@@ -846,7 +847,7 @@ two fact tables share the dimension tables time, item and location</div>
 <ul>
 <li><b>Can OLAP find hidden patterns by itself?</b> It shows summaries the user asks for; discovering unseen patterns is mining.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch4.html#d4-3-3">§4.3.3–4.3.4</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch4.html#d4-3-3">§4.3.3–4.3.4</a></p></div></details>
 
 <h2 id="c6">Chapter 6: Frequent Patterns, Associations and Correlations</h2>
 
@@ -865,7 +866,7 @@ two fact tables share the dimension tables time, item and location</div>
 <li><b>Which count is the denominator of confidence?</b> The count of the left side.</li>
 <li><b>Single-dimensional vs multidimensional rules?</b> One repeated predicate (buys) vs several (age, income, buys).</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch6.html#d6-1-1">§6.1 Basics</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch6.html#d6-1-1">§6.1 Basics</a></p></div></details>
 
 <details id="q62"><summary><span>State the Apriori property and explain the Apriori algorithm and its limitations.</span></summary><div class="in">
 <p class="short"><b>Short answer.</b> <b>Apriori property:</b> every non-empty subset of a frequent itemset must also be frequent. The algorithm searches level by level: L₁ from one scan, then C<sub>k</sub> by joining L<sub>k−1</sub> with itself, prune candidates with an infrequent (k−1)-subset, count, keep L<sub>k</sub>; stop when L<sub>k</sub> is empty.</p>
@@ -891,7 +892,7 @@ two fact tables share the dimension tables time, item and location</div>
 <li><b>How many scans?</b> One per level that produces candidates.</li>
 <li><b>Tan’s variants?</b> Candidates by F<sub>k−1</sub> × F₁ or F<sub>k−1</sub> × F<sub>k−1</sub> merging, with support counted using a hash tree.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch6.html#d6-2-1">§6.2.1 Apriori</a> · <a href="dwm/apriori.html">Apriori how-to and calculator</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch6.html#d6-2-1">§6.2.1 Apriori</a> · <a href="topics/apriori.html">Apriori how-to and calculator</a></p></div></details>
 
 <details id="q63"><summary><span>Differentiate closed and maximal frequent itemsets. Which would you store with limited storage?<span class="tg">S25 1b · F24 1d · S24 1e</span></span></summary><div class="in">
 <p class="short"><b>Short answer.</b> An itemset is <b>closed</b> if it is frequent and no proper superset has the same support count. It is <b>maximal</b> if it is frequent and no proper superset is frequent. Maximal ⊆ closed ⊆ frequent. Closed sets are lossless; maximal sets are smaller but lose the supports of subsets.</p>
@@ -913,7 +914,7 @@ two fact tables share the dimension tables time, item and location</div>
 <li><b>Is every maximal itemset closed?</b> Yes.</li>
 <li><b>How are they mined directly?</b> Item merging, sub-itemset pruning and item skipping, with closure checking.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch6.html#d6-1-2">§6.1.2 Closed and maximal</a> · <a href="dwm/ch6.html#d6-2-6">§6.2.6</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch6.html#d6-1-2">§6.1.2 Closed and maximal</a> · <a href="topics/ch6.html#d6-2-6">§6.2.6</a></p></div></details>
 
 <details id="q64"><summary><span>Compare FP-growth with Apriori. Describe the FP-tree method and its advantages and limits.</span></summary><div class="in">
 <p class="short"><b>Short answer.</b> FP-growth compresses the database into a frequent pattern tree after two scans and mines it by pattern growth, with no candidate generation. It finds the same itemsets as Apriori and is reported to be about an order of magnitude faster.</p>
@@ -936,7 +937,7 @@ two fact tables share the dimension tables time, item and location</div>
 <li><b>Limits?</b> The tree may not fit in memory (partition into projected databases first).</li>
 <li><b>Single-path shortcut?</b> If a conditional tree is a single path, every combination of its nodes is a pattern.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch6.html#d6-2-4">§6.2.4 FP-growth</a> · <a href="dwm/fpgrowth.html">FP-growth how-to and calculator</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch6.html#d6-2-4">§6.2.4 FP-growth</a> · <a href="topics/fpgrowth.html">FP-growth how-to and calculator</a></p></div></details>
 
 <details id="q65"><summary><span>How can the efficiency of Apriori be improved?</span></summary><div class="in">
 <p class="short"><b>Short answer.</b> Hash-based counting, transaction reduction, partitioning, sampling and dynamic itemset counting.</p>
@@ -951,7 +952,7 @@ two fact tables share the dimension tables time, item and location</div>
 <ul>
 <li><b>Why does partitioning need only two scans?</b> Phase I is done in memory per partition; phase II is the single global count.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch6.html#d6-2-3">§6.2.3</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch6.html#d6-2-3">§6.2.3</a></p></div></details>
 
 <details id="q66"><summary><span>What is the vertical data format (Eclat), and what is a diffset?</span></summary><div class="in">
 <p class="short"><b>Short answer.</b> Horizontal format stores {TID : itemset}; vertical format stores {item : TID set}. The support of an itemset is the size of its TID set, and a (k+1)-itemset’s TID set is the intersection of two k-itemset TID sets, so no more database scans are needed after the first conversion.</p>
@@ -965,7 +966,7 @@ I1I2 ∩ I1I3 gives the TID set of I1I2I3 = {T800,T900} → support 2</div>
 <ul>
 <li><b>Apriori vs FP-growth vs Eclat?</b> Generate-and-test with one scan per level; tree with two scans and no candidates; TID-set intersection after one conversion.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch6.html#d6-2-5">§6.2.5 Vertical format</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch6.html#d6-2-5">§6.2.5 Vertical format</a></p></div></details>
 
 <details id="q67"><summary><span>Why are support and confidence not enough? Explain lift, χ² and the null-invariant measures.</span></summary><div class="in">
 <p class="short"><b>Short answer.</b> A strong rule can mislead because confidence ignores the base rate of the consequent. Lift = P(A ∪ B)/(P(A)P(B)) tests correlation: &gt; 1 positive, = 1 independent, &lt; 1 negative. χ² also tests correlation. For data with many null transactions use null-invariant measures (all_conf, max_conf, Kulczynski, cosine), preferably Kulczynski with the imbalance ratio.</p>
@@ -982,7 +983,7 @@ IR = |sup A − sup B| / (sup A + sup B − sup(A∪B))      (0 = balanced, near
 <li><b>Why add IR to Kulc?</b> Kulc alone gives 0.5 for both balanced and very skewed pairs; IR shows the imbalance.</li>
 <li><b>Other measures?</b> Leverage = P(AB) − P(A)P(B); conviction = (1 − sup B)/(1 − conf). Simpson’s paradox: a correlation can reverse when the data are split into subgroups.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch6.html#d6-3-2">§6.3 Lift and χ²</a> · <a href="dwm/ch6.html#d6-3-3">Kulc and IR</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch6.html#d6-3-2">§6.3 Lift and χ²</a> · <a href="topics/ch6.html#d6-3-3">Kulc and IR</a></p></div></details>
 
 <details id="q68"><summary><span>How are association rules generated from frequent itemsets? How can the work be reduced?</span></summary><div class="in">
 <p class="short"><b>Short answer.</b> For each frequent itemset l and each non-empty proper subset s, output s ⇒ (l − s) if count(l)/count(s) ≥ min_conf. A k-itemset gives 2ᵏ − 2 candidate rules. All rules from one itemset share the same support but differ in confidence.</p>
@@ -997,7 +998,7 @@ Pen,Ruler ⇒ Marker      2/2 = 100%   yes        Marker,Ruler ⇒ Pen   2/2 = 1
 <li><b>Can the right side have several items?</b> Yes.</li>
 <li><b>If the question fixes “A on the left, B on the right”?</b> Keep only rules that satisfy it; other items can be on either side.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch6.html#d6-2-2">§6.2.2 Rule generation</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch6.html#d6-2-2">§6.2.2 Rule generation</a></p></div></details>
 
 <h2 id="x">Cross-chapter questions</h2>
 
@@ -1012,7 +1013,7 @@ Pen,Ruler ⇒ Marker      2/2 = 100%   yes        Marker,Ruler ⇒ Pen   2/2 = 1
 <li><b>What is OLAM?</b> Mining combined with OLAP, so patterns can be mined at several abstraction levels.</li>
 <li><b>Why does a warehouse help mining?</b> The data are clean, integrated and summarized, so preprocessing is already done.</li>
 </ul>
-<p class="deep">Revise: <a href="dwm/ch1.html#d1-2">KDD</a> · <a href="dwm/ch4.html#d4-3-3">OLAP and mining</a></p></div></details>
+<p class="deep">Revise: <a href="topics/ch1.html#d1-2">KDD</a> · <a href="topics/ch4.html#d4-3-3">OLAP and mining</a></p></div></details>
 
 <details id="qx2"><summary><span>Which technique should you use for which problem?</span></summary><div class="in">
 <div class="tw"><table>
