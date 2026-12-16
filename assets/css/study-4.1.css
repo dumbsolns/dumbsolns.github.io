@@ -197,29 +197,9 @@ html[data-course="pattern"]:is([data-page="theory-questions"]) svg .sv{fill:var(
 html[data-course="soft-computing"]{--tx:var(--text);--mu:var(--muted);--bd:var(--border);--ac:var(--accent);--ac2:var(--accent-2);--refb:var(--ref-border);--ok:#e6f7ee;--bad:#fdeaea}
 @media(prefers-color-scheme:dark){html[data-course="soft-computing"]:not([data-theme="light"]){--ok:#16301f;--bad:#3a1d1d}}
 html[data-course="soft-computing"][data-theme="dark"]{--ok:#16301f;--bad:#3a1d1d}
-html[data-course="soft-computing"]{box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
-html[data-course="soft-computing"]{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
-html[data-course="soft-computing"] *,html[data-course="soft-computing"] *:before,html[data-course="soft-computing"] *:after{box-sizing:inherit}
-html[data-course="soft-computing"] .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd);display:flex;gap:8px;align-items:center;padding:8px 12px}
-html[data-course="soft-computing"] .back{flex:none;text-decoration:none;color:#fff;background:var(--ac);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px}
-html[data-course="soft-computing"] .nav a{flex:none;text-decoration:none;color:var(--ac);background:var(--ac2);padding:5px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
 html[data-course="soft-computing"] ul{margin:4px 0;padding-left:20px}
-html[data-course="soft-computing"] .ref b{display:block;margin-bottom:2px}
 html[data-course="soft-computing"] .scroll{overflow-x:auto}
 html[data-course="soft-computing"] th{background:var(--ac2)}
-html[data-course="soft-computing"] .note{font-size:.85rem;color:var(--mu)}
-@media (min-width:700px){
-html[data-course="soft-computing"] main{padding:24px 20px 64px}
-html[data-course="soft-computing"] section{padding:20px 24px}
-}
-html[data-course="soft-computing"] .dd{margin:2px 0 8px}
-html[data-course="soft-computing"] .dd a{display:inline-block;margin:2px 6px 4px 0;padding:6px 12px;border-radius:999px;background:var(--ac);color:#fff;text-decoration:none;font-weight:600;font-size:13px}
-html[data-course="soft-computing"] .lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:10px 0}
-html[data-course="soft-computing"] .lib a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;background:var(--bg)}
-html[data-course="soft-computing"] .lib a:hover,html[data-course="soft-computing"] .lib a:focus{border-color:var(--ac)}
-html[data-course="soft-computing"] .lib b{color:var(--ac)}
-html[data-course="soft-computing"] .lib span{font-size:.85rem}
-html[data-course="soft-computing"] .lib small{color:var(--mu)}
 html[data-course="soft-computing"] details{border:1px solid var(--bd);border-radius:10px;padding:6px 12px;margin:8px 0;background:var(--bg)}
 html[data-course="soft-computing"] summary{cursor:pointer;font-weight:600}
 html[data-course="soft-computing"] details a{color:var(--ac)}
@@ -248,24 +228,7 @@ html[data-course="soft-computing"] td.h,html[data-course="soft-computing"] b.h{b
 html[data-course="soft-computing"] select.i{width:100%;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);padding:6px;font-size:14px}
 html[data-course="soft-computing"] input[type=range]{width:100%}
 /* soft-computing: page-specific variants */
-html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-html[data-course="soft-computing"]:is([data-page="solves"],[data-page="summary"]) body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="solves"],[data-page="transformer"]) .nav{display:flex;gap:6px;overflow-x:auto}
-html[data-course="soft-computing"]:is([data-page="summary"]) .nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
-html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) main{max-width:860px;margin:0 auto;padding:16px 14px 56px}
-html[data-course="soft-computing"]:is([data-page="solves"],[data-page="summary"]) main{max-width:860px;margin:0 auto;padding:16px 14px 48px}
-html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) h1{font-size:1.7rem;line-height:1.2;margin:.3em 0 .2em}
-html[data-course="soft-computing"]:is([data-page="summary"]) h1{font-size:1.7rem;line-height:1.2;margin:.4em 0 .2em}
-html[data-course="soft-computing"]:is([data-page="solves"]) h1{font-size:1.6rem;line-height:1.2;margin:.4em 0 .2em}
-html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="solves"],[data-page="transformer"]) .sub{color:var(--mu);margin:0 0 12px}
-html[data-course="soft-computing"]:is([data-page="summary"]) .sub{color:var(--mu);margin:0 0 16px}
-html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="summary"],[data-page="transformer"]) section{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}
-html[data-course="soft-computing"]:is([data-page="solves"]) section{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:14px 0}
-html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) h2{font-size:1.25rem;margin:0 0 6px;color:var(--ac)}
-html[data-course="soft-computing"]:is([data-page="summary"]) h2{font-size:1.2rem;margin:0 0 4px;color:var(--ac)}
-html[data-course="soft-computing"]:is([data-page="solves"]) h2{font-size:1.2rem;margin:0 0 8px;color:var(--ac)}
 html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) .pg{font-size:12px;color:var(--mu)}
-html[data-course="soft-computing"]:is([data-page="summary"]) .pg{font-size:12px;color:var(--mu);margin:0 0 8px}
 html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) h3{font-size:1rem;margin:14px 0 2px}
 html[data-course="soft-computing"]:is([data-page="summary"]) h3{font-size:.95rem;margin:12px 0 2px}
 html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="summary"],[data-page="transformer"]) li{margin:3px 0}
@@ -273,8 +236,6 @@ html[data-course="soft-computing"]:is([data-page="solves"]) li{margin:2px 0}
 html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) code,html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) .f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.87em;background:var(--ac2);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
 html[data-course="soft-computing"]:is([data-page="summary"]) code,html[data-course="soft-computing"]:is([data-page="summary"]) .f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--ac2);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
 html[data-course="soft-computing"]:is([data-page="solves"]) code,html[data-course="soft-computing"]:is([data-page="solves"]) .f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;background:var(--ac2);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
-html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="summary"],[data-page="transformer"]) .ref{background:var(--ref);border:1px solid var(--refb);border-radius:10px;padding:8px 12px;margin-top:12px;font-size:.88rem}
-html[data-course="soft-computing"]:is([data-page="solves"]) .ref{background:var(--ref);border:1px solid var(--refb);border-radius:10px;padding:8px 12px;margin-top:12px;font-size:.86rem}
 html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) table{border-collapse:collapse;width:100%;min-width:430px;font-size:.88rem}
 html[data-course="soft-computing"]:is([data-page="summary"]) table{border-collapse:collapse;width:100%;min-width:420px;font-size:.9rem}
 html[data-course="soft-computing"]:is([data-page="solves"]) table{border-collapse:collapse;width:100%;min-width:400px;font-size:.88rem}
@@ -285,12 +246,6 @@ html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-
 html[data-course="soft-computing"]:is([data-page="solves"]) .y{font-weight:500;font-size:11px;color:var(--mu);background:var(--ac2);padding:1px 6px;border-radius:6px;white-space:nowrap}
 html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) p{margin:6px 0}
 html[data-course="soft-computing"]:is([data-page="solves"]) p{margin:4px 0}
-@media(min-width:700px){
-html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) main{padding:24px 20px 72px}
-html[data-course="soft-computing"]:is([data-page="solves"]) main{padding:24px 20px 64px}
-html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) section{padding:20px 26px}
-html[data-course="soft-computing"]:is([data-page="solves"]) section{padding:18px 24px}
-}
 
 /* ===== flc ===== */
 html[data-course="flc"]{--tx:var(--text);--mut:var(--muted);--ac:var(--accent);--acbg:var(--accent-2);--bd:var(--border);--tip:var(--ref);--tipbd:var(--ref-border);--code:var(--accent-2);--c1:#2f5bd8;--c2:#b8791a;--c3:#1f8a5b;--c1b:#eef2ff;--c2b:#fff6e6;--c3b:#e9f7f0}
