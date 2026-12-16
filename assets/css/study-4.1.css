@@ -3,7 +3,7 @@
    flc, dwm, ipe): summaries, solves and deep-dive topic pages.
 
    Layout of this file
-   1. Tokens          one palette (the Soft Computing one), light + dark
+   1. Tokens          one palette (teal-cyan on blue-slate), light + dark
    2. Per-course      html[data-course="..."] maps each page's old variable names
                       onto the tokens, then carries that course's own rules
                       (scoped, so equal class names in different courses never clash)
@@ -16,22 +16,22 @@
 /* 1. Tokens ------------------------------------------------------------ */
 :root{
   color-scheme:light dark;
-  --bg:#f6f7fb; --card:#fff; --text:#1d2330; --muted:#5b6478;
-  --accent:#4b3fd6; --accent-2:#e8e6ff; --border:#dfe3ee;
+  --bg:#f4f7f9; --card:#fff; --text:#13232e; --muted:#4d6170;
+  --accent:#0b6e73; --accent-2:#ddf0f0; --border:#d0dee5;
   --ref:#fff7e0; --ref-border:#f0d98a;
 }
 @media(prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#12141c; --card:#1b1f2b; --text:#e8eaf2; --muted:#9aa3b8;
-    --accent:#9d95ff; --accent-2:#2a2850; --border:#2c3244;
+    --bg:#0f1a26; --card:#152331; --text:#e6eef3; --muted:#9db0bf;
+    --accent:#4cc3c8; --accent-2:#123a40; --border:#24394b;
     --ref:#2b2616; --ref-border:#6b5a22;
   }
 }
 :root[data-theme="light"]{color-scheme:light}
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#12141c; --card:#1b1f2b; --text:#e8eaf2; --muted:#9aa3b8;
-  --accent:#9d95ff; --accent-2:#2a2850; --border:#2c3244;
+  --bg:#0f1a26; --card:#152331; --text:#e6eef3; --muted:#9db0bf;
+  --accent:#4cc3c8; --accent-2:#123a40; --border:#24394b;
   --ref:#2b2616; --ref-border:#6b5a22;
 }
 
@@ -223,7 +223,7 @@ html[data-course="soft-computing"] .pnav a,html[data-course="soft-computing"] .r
 html[data-course="soft-computing"] .pnav span{padding:8px 14px;color:var(--mu);font-size:14px}
 html[data-course="soft-computing"] .rel{margin:6px 0 24px;font-size:14px;color:var(--mu);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 html[data-course="soft-computing"] .rel a{padding:5px 10px;font-size:13px}
-html[data-course="soft-computing"] button.b{background:var(--ac);color:#fff;border:0;border-radius:999px;padding:7px 12px;font-weight:600;font-size:13px;cursor:pointer;margin:2px}
+html[data-course="soft-computing"] button.b{background:var(--ac);color:var(--bg);border:0;border-radius:999px;padding:7px 12px;font-weight:600;font-size:13px;cursor:pointer;margin:2px}
 html[data-course="soft-computing"] textarea,html[data-course="soft-computing"] input.i{width:100%;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:6px}
 html[data-course="soft-computing"] label{font-size:12px;color:var(--mu);display:block;margin-top:6px}
 html[data-course="soft-computing"] td.h,html[data-course="soft-computing"] b.h{background:var(--ok)}
