@@ -19,12 +19,14 @@
   --bg:#f4f7f9; --card:#fff; --text:#13232e; --muted:#4d6170;
   --accent:#0b6e73; --accent-2:#ddf0f0; --border:#d0dee5;
   --ref:#fff7e0; --ref-border:#f0d98a;
+  --hint:#0891b2; /* the outline of everything clickable */
 }
 @media(prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#0f1a26; --card:#152331; --text:#e6eef3; --muted:#9db0bf;
     --accent:#4cc3c8; --accent-2:#123a40; --border:#24394b;
     --ref:#2b2616; --ref-border:#6b5a22;
+    --hint:#22d3ee;
   }
 }
 :root[data-theme="light"]{color-scheme:light}
@@ -33,6 +35,7 @@
   --bg:#0f1a26; --card:#152331; --text:#e6eef3; --muted:#9db0bf;
   --accent:#4cc3c8; --accent-2:#123a40; --border:#24394b;
   --ref:#2b2616; --ref-border:#6b5a22;
+  --hint:#22d3ee;
 }
 
 /* 2. Per-course -------------------------------------------------------- */
@@ -59,7 +62,7 @@ html[data-course="pattern"] .wid svg text{fill:var(--ink);font:11px system-ui,sa
 html[data-course="pattern"] .wid input[type=range]{width:100%}
 html[data-course="pattern"] .key span{display:inline-block;margin-right:12px;font-size:.88rem}
 html[data-course="pattern"] .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:2rem}
-html[data-course="pattern"] .links a{padding:8px 14px;border:1px solid var(--ac);border-radius:8px;color:var(--ac);text-decoration:none;font-weight:600}
+html[data-course="pattern"] .links a{padding:8px 14px;border:1px solid var(--hint);border-radius:8px;color:var(--ac);text-decoration:none;font-weight:600}
 html[data-course="pattern"] a:focus-visible,html[data-course="pattern"] summary:focus-visible,html[data-course="pattern"] select:focus-visible,html[data-course="pattern"] button:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
 html[data-course="pattern"] .wid select{font:inherit;font-size:14px;width:100%;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 html[data-course="pattern"] .wid button:hover{background:var(--ac);color:var(--bg)}
@@ -219,10 +222,10 @@ html[data-course="soft-computing"] svg text{fill:var(--tx);font-size:10px}
 html[data-course="soft-computing"] svg .ax{stroke:var(--mu);stroke-width:1}
 html[data-course="soft-computing"] svg .c{fill:none;stroke-width:2}
 html[data-course="soft-computing"] .pnav{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin:22px 0 8px}
-html[data-course="soft-computing"] .pnav a,html[data-course="soft-computing"] .rel a{text-decoration:none;color:var(--ac);background:var(--ac2);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px}
+html[data-course="soft-computing"] .pnav a,html[data-course="soft-computing"] .rel a{text-decoration:none;color:var(--ac);background:var(--ac2);padding:7px 13px;border:1px solid var(--hint);border-radius:999px;font-weight:600;font-size:14px}
 html[data-course="soft-computing"] .pnav span{padding:8px 14px;color:var(--mu);font-size:14px}
 html[data-course="soft-computing"] .rel{margin:6px 0 24px;font-size:14px;color:var(--mu);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-html[data-course="soft-computing"] .rel a{padding:5px 10px;font-size:13px}
+html[data-course="soft-computing"] .rel a{padding:4px 9px;font-size:13px}
 html[data-course="soft-computing"] button.b{background:var(--ac);color:var(--bg);border:0;border-radius:999px;padding:7px 12px;font-weight:600;font-size:13px;cursor:pointer;margin:2px}
 html[data-course="soft-computing"] textarea,html[data-course="soft-computing"] input.i{width:100%;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:6px}
 html[data-course="soft-computing"] label{font-size:12px;color:var(--mu);display:block;margin-top:6px}
@@ -394,10 +397,10 @@ html[data-course][data-page] :is(h1,h2,h3,h4,summary,.btn,nav a,.nav a){font-fam
 /* links inside the page text */
 html[data-course][data-page] main a:not([class]){color:var(--accent)}
 
-/* buttons: outlined, fill with the accent on hover */
+/* buttons: outlined in the hint colour, fill with the accent on hover */
 html[data-course][data-page] :is(.back,.btn,.deeper a,.dd a,.pnav a){
   display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;min-height:40px;
-  padding:6px 13px;border:1px solid var(--accent);border-radius:8px;
+  padding:6px 13px;border:1px solid var(--hint);border-radius:8px;
   background:transparent;color:var(--accent);
   font-weight:600;font-size:14px;line-height:1.2;text-decoration:none;cursor:pointer;
   max-width:100%;text-align:center;
@@ -406,13 +409,16 @@ html[data-course][data-page] :is(.back,.btn){white-space:nowrap}
 html[data-course][data-page] :is(.deeper a,.dd a,.pnav a){white-space:normal}
 html[data-course][data-page] :is(.back,.btn,.deeper a,.dd a,.pnav a):is(:hover,:focus-visible){background:var(--accent);color:var(--bg);opacity:1}
 
-/* pill navigation */
+/* pill navigation: a hint outline (the padding is 1px smaller, so the pills keep their size) */
 html[data-course][data-page] :is(nav:not(.toc) a,.nav a){
-  flex:none;display:inline-block;padding:5px 11px;border:0;border-radius:999px;
+  flex:none;display:inline-block;padding:4px 10px;border:1px solid var(--hint);border-radius:999px;
   background:var(--accent-2);color:var(--accent);
   font-size:13px;font-weight:600;line-height:1.4;text-decoration:none;white-space:nowrap;
 }
 html[data-course][data-page] :is(nav:not(.toc) a,.nav a):is(:hover,:focus-visible){background:var(--accent);color:var(--bg)}
+
+/* widget buttons and dropdowns in the page text; in the top bar, the search-row buttons and Expand / Collapse all */
+html[data-layout][data-course][data-page] main :is(button,select),html[data-course][data-page] .top :is(.tools button,.end>button){border-color:var(--hint)}
 
 /* keyboard focus */
 html[data-course][data-page] :is(a,button,summary,input,select,textarea):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -468,8 +474,8 @@ html[data-layout] .read b{color:var(--accent)}
 html[data-layout] .dd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 .9rem}
 html[data-layout] .dd span{flex:1 1 100%;color:var(--muted);font-size:.86rem}
 html[data-layout] .lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:10px 0}
-html[data-layout][data-page] main .lib a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--text);border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--bg);transition:border-color .12s,transform .12s,box-shadow .12s}
-html[data-layout][data-page] main .lib a:is(:hover,:focus-visible){border-color:var(--accent)}
+html[data-layout][data-page] main .lib a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--text);border:1px solid color-mix(in srgb,var(--hint) 55%,var(--border));border-radius:12px;padding:10px 12px;background:var(--bg);transition:border-color .12s,transform .12s,box-shadow .12s}
+html[data-layout][data-page] main .lib a:is(:hover,:focus-visible){border-color:var(--hint)}
 @media(hover:hover){html[data-layout][data-page] main .lib a:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.14)}}
 @media(prefers-reduced-motion:reduce){html[data-layout][data-page] main .lib a{transition:none}html[data-layout][data-page] main .lib a:hover{transform:none}}
 html[data-layout] .lib b{color:var(--accent)}
@@ -487,9 +493,9 @@ html[data-layout] .pg{font-size:12px;color:var(--muted);margin:0 0 8px}
 
 /* theme switch: assets/js/theme.js draws it into <span data-theme-switch> (right end of the top bar) */
 [data-theme-switch]{display:contents}
-html[data-course][data-page] .theme-switch{display:inline-flex;flex:none;margin:0;border:1px solid var(--accent);border-radius:999px;overflow:hidden}
+html[data-course][data-page] .theme-switch{display:inline-flex;flex:none;margin:0;border:1px solid var(--hint);border-radius:999px;overflow:hidden}
 html[data-course][data-page] .theme-switch button{display:inline-grid;place-items:center;width:34px;height:34px;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--accent);font:inherit;cursor:pointer}
-html[data-course][data-page] .theme-switch button+button{border-left:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+html[data-course][data-page] .theme-switch button+button{border-left:1px solid color-mix(in srgb,var(--hint) 45%,transparent)}
 html[data-course][data-page] .theme-switch button:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}
 html[data-course][data-page] .theme-switch button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
 html[data-course][data-page] .theme-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}

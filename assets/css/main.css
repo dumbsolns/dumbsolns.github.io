@@ -4,6 +4,8 @@
    Light follows the device (prefers-color-scheme) unless html[data-theme]
    forces one: "dark" keeps the default, "light" switches to the light set.
    Keep the two light blocks identical. reader.css uses the same tokens.
+   --hint is the outline of everything clickable (buttons, chips, switches,
+   cards); in the Legacy look it is the accent, as it was before part 4.
    ========================================================================== */
 
 :root {
@@ -22,6 +24,7 @@
     --line: rgba(177, 231, 231, 0.3);
     --dash: rgba(255, 255, 255, 0.2);
     --shadow: rgba(0, 0, 0, 0.5);
+    --hint: #22d3ee;
 }
 
 @media (prefers-color-scheme: light) {
@@ -41,6 +44,7 @@
         --line: #c9d5e8;
         --dash: rgba(11, 26, 58, 0.25);
         --shadow: rgba(11, 26, 58, 0.28);
+        --hint: #0891b2;
     }
 }
 
@@ -60,6 +64,12 @@
     --line: #c9d5e8;
     --dash: rgba(11, 26, 58, 0.25);
     --shadow: rgba(11, 26, 58, 0.28);
+    --hint: #0891b2;
+}
+
+/* Legacy look (html[data-look="legacy"], drawn by theme.js on the pages that offer it) */
+:root[data-look="legacy"] {
+    --hint: var(--accent);
 }
 
 * {
@@ -214,13 +224,13 @@ body.book-list .toc a {
     margin: 0;
     display: inline-block;
     padding: 8px 18px;
-    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    border: 1px solid var(--hint);
     border-radius: 999px;
     font-size: 15px;
 }
 
 body.book-list .toc a:hover {
-    border-color: var(--accent);
+    border-color: var(--hint);
     background-color: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
@@ -394,7 +404,7 @@ body .homelink a {
     display: inline-block;
     margin: 0;
     padding: 6px 13px;
-    border: 1px solid var(--accent);
+    border: 1px solid var(--hint);
     border-radius: 8px;
     color: var(--accent);
     font-size: 15px;
@@ -422,7 +432,7 @@ body .homelink a:focus-visible {
     display: inline-flex;
     flex: none;
     margin: 0;
-    border: 1px solid var(--accent);
+    border: 1px solid var(--hint);
     border-radius: 999px;
     overflow: hidden;
 }
@@ -445,7 +455,7 @@ body .homelink a:focus-visible {
 }
 
 .theme-switch button + button {
-    border-left: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-left: 1px solid color-mix(in srgb, var(--hint) 45%, transparent);
 }
 
 .theme-switch button:hover {
@@ -641,7 +651,7 @@ body.home a.home-btn:visited {
     align-items: center;
     min-height: 34px;
     padding: 4px 12px;
-    border: 1px solid var(--accent);
+    border: 1px solid var(--hint);
     border-radius: 8px;
     background: transparent;
     color: var(--accent);
@@ -677,7 +687,7 @@ body.home .chips {
 body.home .chip {
     min-height: 36px;
     padding: 5px 16px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--hint);
     border-radius: 999px;
     background: transparent;
     color: var(--text);
@@ -687,7 +697,7 @@ body.home .chip {
 }
 
 body.home .chip:hover {
-    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
 body.home .chip[aria-pressed="true"] {
@@ -711,7 +721,7 @@ body.home a.note-card:visited {
     gap: 2px;
     height: 100%;
     padding: 12px 14px;
-    border: 1px solid var(--line);
+    border: 1px solid color-mix(in srgb, var(--hint) 55%, var(--line));
     border-radius: 12px;
     background: var(--bg);
     color: var(--text);
@@ -732,7 +742,7 @@ body.home .note-card span {
 
 body.home a.note-card:hover,
 body.home a.note-card:focus-visible {
-    border-color: var(--accent);
+    border-color: var(--hint);
     color: var(--text);
     text-decoration: none;
 }
