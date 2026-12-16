@@ -34,14 +34,78 @@ body.reader * {
     border-bottom: 1px solid var(--rd-line);
 }
 
-.rd-title {
+/* Note picker: the title in the toolbar is a dropdown of every note, grouped by semester. It is an
+   outlined pill like the buttons next to it, with a chevron on the right. The colours come from the
+   tokens, so it follows the theme. */
+.rd-pick {
     flex: 1 1 120px;
     min-width: 0;
-    font-weight: 600;
+    max-width: 480px;
+    min-height: 38px;
+    padding: 6px 34px 6px 14px;
+    border: 1px solid var(--rd-line);
+    border-radius: 999px;
+    background-color: transparent;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--rd-hover) 50%),
+        linear-gradient(135deg, var(--rd-hover) 50%, transparent 50%);
+    background-position: calc(100% - 19px) 52%, calc(100% - 14px) 52%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    color: var(--text);
+    font: inherit;
     font-size: 15px;
+    font-weight: 600;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* past 480px the free space goes to this margin, so Zoom, Download and the switch stay at the right
+   edge. It needs the body.reader prefix: `body.reader * { margin: 0 }` above would win otherwise. */
+body.reader .rd-pick {
+    margin-right: auto;
+}
+
+.rd-pick:hover,
+.rd-pick:focus-visible {
+    border-color: var(--rd-hover);
+    color: var(--rd-hover);
+    background-color: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.rd-pick:focus-visible {
+    outline: 2px solid var(--rd-hover);
+    outline-offset: 2px;
+}
+
+/* before the list has loaded (or when it could not): plain text, nothing to open */
+.rd-pick:disabled {
+    border-color: transparent;
+    background-color: transparent;
+    background-image: none;
+    cursor: default;
+    opacity: 1;
+    color: var(--text);
+    -webkit-text-fill-color: var(--text);
+}
+
+.rd-pick option,
+.rd-pick optgroup {
+    background: var(--rd-bar);
+    color: var(--text);
+}
+
+.rd-pick optgroup {
+    font-style: normal;
+    font-weight: 700;
+}
+
+.rd-pick option {
+    font-weight: 400;
 }
 
 .rd-info {
@@ -232,10 +296,11 @@ body.reader .rd-side a[aria-current="true"] {
     .rd-bar > :nth-child(2) { order: 2; }
     .rd-bar > .rd-btn[id="download"] { order: 3; margin-left: auto; }
 
-    .rd-title {
+    /* 16px: iPhones zoom the whole page when a form field has smaller text */
+    .rd-pick {
         order: 4;
         flex: 1 1 45%;
-        font-size: 14px;
+        font-size: 16px;
     }
 
     .rd-info {
@@ -288,6 +353,15 @@ body.reader .rd-side a[aria-current="true"] {
 
     body.reader .rd-side a {
         padding: 12px 10px;
+    }
+}
+
+/* Very narrow phones (320px and below 346px): the dropdown is 38px high, so if row 2 wrapped the
+   Zoom buttons onto a third row the toolbar would grow. A smaller basis keeps title, page count
+   and zoom on row 2. */
+@media (max-width: 345px) {
+    .rd-pick {
+        flex-basis: 30%;
     }
 }
 

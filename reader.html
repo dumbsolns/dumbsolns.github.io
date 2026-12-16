@@ -22,7 +22,9 @@
     <header class="rd-bar">
       <button class="rd-btn" id="toggle" type="button" aria-controls="side" aria-expanded="true">&#9776; Library</button>
       <a class="rd-btn" href="/" aria-label="Back to the home page">Home</a>
-      <span class="rd-title" id="title">PDF Library</span>
+      <select class="rd-pick" id="pick" aria-label="Switch note" disabled>
+        <option>PDF Library</option>
+      </select>
       <span class="rd-info" id="info" aria-live="polite"></span>
       <span class="rd-zoom" role="group" aria-label="Zoom">
         <button class="rd-btn" id="zout" type="button" aria-label="Zoom out" disabled>&minus;</button>
@@ -45,7 +47,7 @@
     <script type="module">
       const $ = (id) => document.getElementById(id);
       const side = $("side"), view = $("view"), pagesEl = $("pages"), statusEl = $("status");
-      const toggleBtn = $("toggle"), backdrop = $("backdrop");
+      const toggleBtn = $("toggle"), backdrop = $("backdrop"), pick = $("pick");
       const mobile = window.matchMedia("(max-width: 720px)");
       const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2, 3];
       const MAX_FIT_WIDTH = 980; // css px: 100% zoom never gets wider than this
@@ -53,6 +55,7 @@
       let manifest = [], current = null, pdf = null, task = null;
       let zoomIndex = 2, pageEls = [], baseRatio = 1.414, gen = 0, queue = [], busy = false;
       let nearObs = null, farObs = null;
+      let openSeq = 0; // counts openFile calls: when several overlap, the newest one wins
 
       /* --- sidebar ------------------------------------------------------ */
       function setSide(open) {
@@ -72,6 +75,16 @@
       backdrop.addEventListener("click", () => setSide(false));
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mobile.matches) setSide(false); });
 
+      /* the address of a note in the reader: the sidebar links and the toolbar dropdown share it */
+      const readerHref = (file) => "reader.html?file=" + encodeURIComponent(file).replace(/%2F/g, "/");
+
+      /* open a note the way a click in the list does: new history entry, then the sheet closes on phones */
+      function go(file) {
+        history.pushState(null, "", readerHref(file));
+        openFile(file);
+        if (mobile.matches) setSide(false);
+      }
+
       function buildList() {
         const groups = new Map();
         for (const e of manifest) {
@@ -79,6 +92,7 @@
           groups.get(e.semester).push(e);
         }
         side.textContent = "";
+        pick.textContent = ""; // the toolbar dropdown lists the same notes, in the same groups
         // the theme switch: top of the Library sheet on phones (hidden by CSS on wide screens)
         const themeRow = document.createElement("div");
         themeRow.className = "rd-theme";
@@ -93,10 +107,12 @@
           const h = document.createElement("h2");
           h.textContent = "Semester " + sem;
           const ul = document.createElement("ul");
+          const group = document.createElement("optgroup");
+          group.label = "Semester " + sem;
           for (const e of items) {
             const li = document.createElement("li");
             const a = document.createElement("a");
-            a.href = "reader.html?file=" + encodeURIComponent(e.file).replace(/%2F/g, "/");
+            a.href = readerHref(e.file);
             a.dataset.file = e.file;
             a.textContent = e.title;
             if (e.course && e.course !== e.title) {
@@ -106,14 +122,38 @@
             }
             a.addEventListener("click", (ev) => {
               ev.preventDefault();
-              history.pushState(null, "", a.href);
-              openFile(e.file);
-              if (mobile.matches) setSide(false);
+              go(e.file);
             });
             li.appendChild(a);
             ul.appendChild(li);
+            const opt = document.createElement("option");
+            opt.value = e.file;
+            opt.textContent = e.title;
+            group.appendChild(opt);
           }
           side.append(h, ul);
+          pick.appendChild(group);
+        }
+        pick.disabled = groups.size === 0;
+        syncPicker();
+      }
+
+      /* the toolbar dropdown: choosing a note does what clicking it in the list does */
+      pick.addEventListener("change", () => { if (pick.value) go(pick.value); });
+
+      const noNote = document.createElement("option"); // shown only while no note is open
+      noNote.value = "";
+      noNote.textContent = "Choose a note\u2026";
+
+      function syncPicker() {
+        if (current) {
+          noNote.remove();
+          pick.value = current.file;
+          pick.title = current.title; // the full name on hover, for when the box cuts it short
+        } else {
+          if (!noNote.parentNode) pick.prepend(noNote);
+          pick.value = "";
+          pick.title = "";
         }
       }
 
@@ -264,23 +304,25 @@
       }
 
       async function openFile(file) {
+        const seq = ++openSeq;
         const entry = manifest.find((e) => e.file === file);
         await closeCurrent();
+        if (seq !== openSeq) return; // a newer choice came in while the old file was closing: it wins
         if (!entry) {
           current = null;
-          $("title").textContent = "PDF Library";
           document.title = "PDF Library | Dumb Solutions";
           setDownload(null);
           markCurrent();
+          syncPicker();
           showStatus(file ? "That file is not in the library. Pick one from the list." : "Pick a PDF from the list.");
           if (!sideOpen()) setSide(true);
           return;
         }
         current = entry;
-        $("title").textContent = entry.title;
         document.title = entry.title + " | PDF Library";
         setDownload(entry);
         markCurrent();
+        syncPicker();
         zoomIndex = 2;
         const url = "notes/" + entry.file;
         showStatus("Loading&hellip;");
@@ -295,6 +337,7 @@
           if (task !== myTask) { doc.destroy(); return; }
           pdf = doc;
           const first = await doc.getPage(1);
+          if (task !== myTask) return; // another note was opened while page 1 was loading
           const vp = first.getViewport({ scale: 1 });
           baseRatio = vp.height / vp.width;
           for (let n = 1; n <= doc.numPages; n++) {
