@@ -20,8 +20,9 @@
     <main class="home-main">
       <!-- Class notes. The plain list inside #notes-picker is what visitors see without
            JavaScript, or when the list cannot be loaded. assets/js/library.js replaces it
-           with semester chips and one card per note, built from assets/data/pdfs.json.
-           Keep the plain list in step with that file. -->
+           with semester chips and one card per note, built from assets/data/pdfs.json
+           (the PDFs) and assets/data/extras.json (other pages, marked data-extra here).
+           Keep the plain list in step with those files. -->
       <section class="home-card" id="notes" aria-labelledby="notes-h">
         <h2 id="notes-h">Class Notes</h2>
         <div class="home-intro">
@@ -45,6 +46,7 @@
             <li><a href="reader.html?file=2_1/math_b.pdf">Mathematics - III (Statistics)</a></li>
             <li><a href="reader.html?file=2_1/eee.pdf">Electronic Devices and Circuits</a></li>
             <li><a href="reader.html?file=2_1/hum.pdf">Society, Ethics and Technology</a></li>
+            <li><a href="archive/cse2103/index.html" data-extra data-code="CSE 2103">Data Structures Codes</a></li>
           </ul>
           <!-- notes-list:end -->
         </div>
@@ -229,19 +231,6 @@
             </p>
           </li>
         </ul>
-      </section>
-
-      <section class="home-card" id="archive" aria-labelledby="archive-h">
-        <h2 id="archive-h">CSE 2103 archive</h2>
-        <div class="home-intro">
-          <p class="home-sub">Previous semester questions</p>
-        </div>
-        <p class="home-links">
-          <a class="home-btn" href="archive/cse2103/Spring23.html">Spring 23</a>
-          <a class="home-btn" href="archive/cse2103/Fall22.html">Fall 22</a>
-          <a class="home-btn" href="archive/cse2103/Spring22.html">Spring 22</a>
-          <a class="home-btn" href="https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions">CSE2103 on GitHub</a>
-        </p>
       </section>
     </main>
   </body>

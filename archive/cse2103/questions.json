@@ -1,0 +1,323 @@
+{
+  "_how": "Data for the CSE 2103 (Data Structures Codes) pages. Edit this file, then run: python3 tools/build-cse2103.py  (it rewrites archive/cse2103/*.html and Templates/Semester.html). New semester: python3 tools/build-cse2103.py --new 'Fall 2023'",
+  "course": "CSE 2103",
+  "title": "Data Structures Codes",
+  "repo": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions",
+  "semesters": [
+    {
+      "page": "Spring23",
+      "title": "Spring 2023",
+      "folder": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/tree/main/Spring%2023",
+      "questions": [
+        {
+          "no": "1 (b)",
+          "summary": "Array A is sorted in ascending order and Array B is sorted in descending order. Algorithm to merge them using Merge Sort",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2023/S23_1b.cpp",
+          "same": []
+        },
+        {
+          "no": "1 (d)",
+          "summary": "Stack Using Two Queues",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2023/S23_1d.cpp",
+          "same": []
+        },
+        {
+          "no": "1 (f)",
+          "summary": "Modified Hare and Tortoise to find the middle node",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2023/S23_1f.cpp",
+          "same": []
+        },
+        {
+          "no": "2 (f)",
+          "summary": "Tower of Hanoi (but using 4 discs???)",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2023/S23_2f.cpp",
+          "same": [
+            {
+              "label": "F22 - 2(f)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_2f.cpp"
+            },
+            {
+              "label": "S22 - 6(b)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_6b.cpp"
+            }
+          ]
+        },
+        {
+          "no": "3 (b)",
+          "summary": "Level of a node BINARY TREE using recursion",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2023/S23_3b.cpp",
+          "same": []
+        },
+        {
+          "no": "3 (d)",
+          "summary": "Four O(1) functions to make a Dequeue",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2023/S23_3d.cpp",
+          "same": []
+        },
+        {
+          "no": "3 (f)",
+          "summary": "Function to add the data of two linked lists and return the sum as a linked list",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2023/S23_3f.cpp",
+          "summary_href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2023/S23_2f.cpp",
+          "same": [
+            {
+              "label": "F22 - 3(f)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_3f.cpp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "Fall22",
+      "title": "Fall 2022",
+      "folder": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/tree/main/Fall%2022",
+      "questions": [
+        {
+          "no": "1 (a)",
+          "summary": "Insertion Sort Algorithm",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_1a.cpp",
+          "same": [
+            {
+              "label": "S22 - 7(a)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_7a.cpp"
+            }
+          ]
+        },
+        {
+          "no": "1 (b)",
+          "summary": "Occurrences in a BST",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_1b.cpp",
+          "same": [
+            {
+              "label": "S22 - 2(a)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_2a.cpp"
+            }
+          ]
+        },
+        {
+          "no": "1 (d)",
+          "summary": "Algorithm of DFS using recursion",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_1d.cpp",
+          "same": [
+            {
+              "label": "S22 - 3(a)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_3a.cpp"
+            }
+          ]
+        },
+        {
+          "no": "1 (f)",
+          "summary": "Algorithm of In-Order and Post-Order Tree Traversal using Recursion",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_1f.cpp",
+          "same": [
+            {
+              "label": "S22 - 4(a)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_6a.cpp"
+            }
+          ]
+        },
+        {
+          "no": "1 (g)",
+          "summary": "Algorithm to identify cycles singly linked list",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_1g.cpp",
+          "same": [
+            {
+              "label": "S22 - 5(a)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_5a.cpp"
+            }
+          ]
+        },
+        {
+          "no": "2(f)",
+          "summary": "Algorithm of Tower of Hanoi",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_2f.cpp",
+          "same": [
+            {
+              "label": "S23 - 1(f)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2023/S23_2f.cpp"
+            },
+            {
+              "label": "S22 - 6(b)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_6b.cpp"
+            }
+          ]
+        },
+        {
+          "no": "3 (b)",
+          "summary": "K Rotation of Singly Linked List",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_3b.cpp",
+          "same": [
+            {
+              "label": "S22 - 4(c)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_4c.cpp"
+            }
+          ]
+        },
+        {
+          "no": "3 (d)",
+          "summary": "Finding the Middle Node of a Singly Linked List",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_3d.cpp",
+          "same": [
+            {
+              "label": "S22 - 5(c)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_5c.cpp"
+            }
+          ]
+        },
+        {
+          "no": "3 (f)",
+          "summary": "Function to add the data of two linked lists and return the sum as a linked list",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_3f.cpp",
+          "same": [
+            {
+              "label": "S23 - 3(f)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2023/S23_3f.cpp"
+            }
+          ]
+        },
+        {
+          "no": "3 (g)",
+          "summary": "\"Babyfaces\" and \"Heels\"",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_3g.cpp",
+          "same": [
+            {
+              "label": "S22 - 7(c)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_7c.cpp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "Spring22",
+      "title": "Spring 2022",
+      "folder": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/tree/main/Spring%2022",
+      "questions": [
+        {
+          "no": "1 (a)",
+          "summary": "Algorithm for Searching in a Sorted Array",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_1a.cpp",
+          "same": []
+        },
+        {
+          "no": "2 (a)",
+          "summary": "Occurrences in a BST",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_2a.cpp",
+          "same": [
+            {
+              "label": "F22 - 1(b)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_1b.cpp"
+            }
+          ]
+        },
+        {
+          "no": "3 (a)",
+          "summary": "Algorithm of DFS using recursion",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_3a.cpp",
+          "same": [
+            {
+              "label": "F22 - 1(d)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_1d.cpp"
+            }
+          ]
+        },
+        {
+          "no": "3 (c)",
+          "summary": "Bicolorable using Modified BFS",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_3c.cpp",
+          "same": []
+        },
+        {
+          "no": "4 (a)",
+          "summary": "Algorithm of Pre-Order and Post-Order",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_4a.cpp",
+          "summary_href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2023/S23_1b.cpp",
+          "same": [
+            {
+              "label": "F22 - 1(f)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_1f.cpp"
+            }
+          ]
+        },
+        {
+          "no": "4 (c)",
+          "summary": "K Rotation of Singly Linked List",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_4c.cpp",
+          "summary_href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2023/S23_1b.cpp",
+          "same": [
+            {
+              "label": "F22 - 3(b)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_3b.cpp"
+            }
+          ]
+        },
+        {
+          "no": "5 (a)",
+          "summary": "Algorithm to identify cycles singly linked list",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_5a.cpp",
+          "same": [
+            {
+              "label": "F22 - 1(g)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_1g.cpp"
+            }
+          ]
+        },
+        {
+          "no": "5 (c)",
+          "summary": "Finding the Middle Node of a Singly Linked List",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_5c.cpp",
+          "same": [
+            {
+              "label": "F22 - 3(d)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_3d.cpp"
+            }
+          ]
+        },
+        {
+          "no": "6 (b)",
+          "summary": "Algorithm of Tower of Hanoi",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_6b.cpp",
+          "same": [
+            {
+              "label": "S23 - 2(f)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2023/S23_2f.cpp"
+            },
+            {
+              "label": "F22 - 2(f)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_2f.cpp"
+            }
+          ]
+        },
+        {
+          "no": "6 (c)",
+          "summary": "Printing the Linked List in Reverse Order using Stack",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_6c.cpp",
+          "same": []
+        },
+        {
+          "no": "7 (a)",
+          "summary": "Insertion Sort Algorithm using Binary Search",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2022/S22_7a.cpp",
+          "same": [
+            {
+              "label": "F22 - 1(a)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_1a.cpp"
+            }
+          ]
+        },
+        {
+          "no": "7 (c)",
+          "summary": "\"Babyfaces\" and \"Heels\"",
+          "code": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Spring%2023/S23_7c.cpp",
+          "same": [
+            {
+              "label": "F22 - 3(g)",
+              "href": "https://github.com/ARDhruvo/CSE-2103---Previous-Semester-Questions/blob/main/Fall%2022/F22_3g.cpp"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

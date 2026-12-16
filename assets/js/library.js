@@ -10,6 +10,11 @@
       list (a note was added), the chips and cards are rebuilt from it. If it cannot be loaded,
       or has nothing usable in it, what is on screen stays.
 
+   Entries that are not PDFs (the CSE 2103 "Data Structures Codes" page) come from
+   assets/data/extras.json ({title, href, semester, code}) and, in the plain list, from links
+   marked data-extra. They are kept out of pdfs.json, because the reader lists every entry
+   of that file. Their cards come after the notes of their semester.
+
    Everything is put in the page with textContent, never as HTML. */
 (function () {
   "use strict";
@@ -18,6 +23,7 @@
   if (!host) return;
 
   var SRC = "assets/data/pdfs.json";
+  var EXTRAS = "assets/data/extras.json";
   var shown = ""; /* signature of the list on screen */
   var picked = null; /* the semester the visitor chose */
 
@@ -33,38 +39,62 @@
     return "reader.html?file=" + encodeURIComponent(file).replace(/%2F/g, "/");
   }
 
-  function usable(e) {
-    return !!e && typeof e.title === "string" && e.title !== "" &&
-      typeof e.file === "string" && e.file !== "" &&
-      typeof e.semester === "string" && e.semester !== "";
+  function text(v) {
+    return typeof v === "string" && v !== "";
   }
 
-  function signature(list) {
+  function usable(e) {
+    return !!e && text(e.title) && text(e.file) && text(e.semester);
+  }
+
+  /* an extra entry links to a page of this site (or to http/https), never to javascript: and the like */
+  function usableExtra(e) {
+    if (!e || !text(e.title) || !text(e.href) || !text(e.semester)) return false;
+    try {
+      var p = new URL(e.href, document.baseURI).protocol;
+      return p === "http:" || p === "https:" || p === "file:";
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function signature(list, extras) {
     return list.filter(usable).map(function (e) {
       return [e.semester, e.file, e.title].join("\u0001");
-    }).join("\u0002");
+    }).concat(extras.filter(usableExtra).map(function (e) {
+      return ["x", e.semester, e.href, e.title, e.code || ""].join("\u0001");
+    })).join("\u0002");
   }
 
-  /* semester -> notes, semesters in the order they first appear in the list */
-  function group(list) {
+  /* semester -> notes then extras, semesters in the order they first appear (notes first) */
+  function group(list, extras) {
     var map = new Map();
-    list.filter(usable).forEach(function (e) {
+    function add(e, kind) {
       if (!map.has(e.semester)) map.set(e.semester, []);
-      map.get(e.semester).push(e);
-    });
+      map.get(e.semester).push({ kind: kind, e: e });
+    }
+    list.filter(usable).forEach(function (e) { add(e, "pdf"); });
+    extras.filter(usableExtra).forEach(function (e) { add(e, "extra"); });
     return map;
   }
 
   /* the plain list that ships in the page, read back as data:
-     <h3>Semester 4.1</h3><ul><li><a href="reader.html?file=4_1/x.pdf">Title</a></li>...</ul> */
+     <h3>Semester 4.1</h3><ul><li><a href="reader.html?file=4_1/x.pdf">Title</a></li>...</ul>
+     plus <a href="archive/cse2103/index.html" data-extra data-code="CSE 2103">Title</a> for extras */
   function readPage() {
     var list = [];
+    var extras = [];
     var semester = "";
     Array.prototype.forEach.call(host.children, function (node) {
       if (node.tagName === "H3") {
         semester = node.textContent.replace(/^\s*Semester\s+/i, "").trim();
       } else if (node.tagName === "UL" && semester) {
         Array.prototype.forEach.call(node.querySelectorAll("a[href]"), function (a) {
+          if (a.hasAttribute("data-extra")) {
+            extras.push({ title: a.textContent.trim(), href: a.getAttribute("href"), semester: semester,
+              code: a.getAttribute("data-code") || "" });
+            return;
+          }
           var file = null;
           try {
             file = new URL(a.href).searchParams.get("file");
@@ -75,13 +105,13 @@
         });
       }
     });
-    return list;
+    return { list: list, extras: extras };
   }
 
-  function render(list) {
-    var key = signature(list);
+  function render(list, extras) {
+    var key = signature(list, extras);
     if (key === "" || key === shown) return; /* nothing usable, or nothing new */
-    var groups = group(list);
+    var groups = group(list, extras);
     var names = Array.from(groups.keys());
 
     var chips = el("div", "chips");
@@ -109,16 +139,23 @@
       });
       cards.textContent = "";
       cards.setAttribute("aria-label", "Notes, semester " + name);
-      items.forEach(function (e) {
+      items.forEach(function (item) {
+        var e = item.e;
         var li = el("li");
         var a = el("a", "note-card");
-        a.href = readerHref(e.file);
         a.appendChild(el("strong", null, e.title));
-        a.appendChild(el("span", null, "Open in library"));
+        if (item.kind === "extra") {
+          a.href = e.href;
+          a.classList.add("note-card--extra");
+          a.appendChild(el("span", null, (text(e.code) ? e.code + " \u00b7 " : "") + "Open the code list"));
+        } else {
+          a.href = readerHref(e.file);
+          a.appendChild(el("span", null, "Open in library"));
+        }
         li.appendChild(a);
         cards.appendChild(li);
       });
-      status.textContent = items.length + (items.length === 1 ? " note" : " notes") + " in semester " + name;
+      status.textContent = items.length + (items.length === 1 ? " entry" : " entries") + " in semester " + name;
     }
 
     show(picked !== null && groups.has(picked) ? picked : names[0]);
@@ -131,23 +168,30 @@
     shown = key;
   }
 
+  var page = { list: [], extras: [] };
   try {
-    render(readPage());
+    page = readPage();
+    render(page.list, page.extras);
   } catch (err) {
-    /* the plain list stays; the list from pdfs.json is still tried below */
+    /* the plain list stays; the lists from the data files are still tried below */
   }
 
-  if (typeof fetch === "function") {
-    fetch(SRC)
+  /* a data file, or null when it cannot be loaded (offline, opened from disk) or is not a list */
+  function load(src) {
+    return fetch(src)
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
       })
-      .then(function (list) {
-        if (Array.isArray(list)) render(list);
-      })
-      .catch(function () {
-        /* offline, or opened from disk: what is on screen stays */
-      });
+      .then(function (v) { return Array.isArray(v) ? v : null; })
+      .catch(function () { return null; });
+  }
+
+  if (typeof fetch === "function") {
+    Promise.all([load(SRC), load(EXTRAS)]).then(function (got) {
+      if (!got[0] && !got[1]) return; /* nothing loaded: what is on screen stays */
+      /* a file that did not load is replaced by what the page itself lists */
+      render(got[0] || page.list, got[1] || page.extras);
+    });
   }
 })();

@@ -802,6 +802,163 @@ body.home .visually-hidden {
 }
 
 /* ==========================================================================
+   CSE 2103 pages (archive/cse2103/*.html, Templates/Semester.html): body.home.codes.
+   tools/build-cse2103.py writes them from archive/cse2103/questions.json.
+   They reuse the home page blocks (title, cards, buttons) and add a bar with
+   buttons and the question list.
+   ========================================================================== */
+
+/* the bar: buttons on the left (Home, back), the theme switch on the right */
+body.codes .home-bar {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+body.codes .bar-gap {
+    flex: 1 1 auto;
+}
+
+body.codes a.bar-btn:link,
+body.codes a.bar-btn:visited {
+    min-height: 36px;
+}
+
+body.codes .home-kicker {
+    padding-top: 22px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+body.codes .headTitle {
+    padding-top: 8px;
+    font-size: clamp(34px, 8vw, 56px);
+}
+
+/* the question list: number | summary | same as */
+body.codes .q-list {
+    display: grid;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+}
+
+body.codes .q {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr) minmax(150px, 240px);
+    gap: 6px 16px;
+    align-items: start;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+}
+
+body.codes .q-head {
+    padding-top: 0;
+    padding-bottom: 0;
+    border-color: transparent;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+body.codes a.q-no:link,
+body.codes a.q-no:visited {
+    color: var(--accent);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+body.codes a.q-sum:link,
+body.codes a.q-sum:visited {
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+body.codes a.q-sum:hover {
+    color: var(--accent);
+}
+
+/* "Same as" in front of the links: on wide screens the header row says it, so the word is kept
+   for screen readers only (the header row is hidden from them); phones show it */
+body.codes .q-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+body.codes .q-same ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0;
+    list-style: none;
+}
+
+body.codes .q-same a:link,
+body.codes .q-same a:visited {
+    display: inline-block;
+    padding: 2px 10px;
+    border: 1px solid var(--hint);
+    border-radius: 999px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+body.codes .q-same a:hover,
+body.codes .q-same a:focus-visible {
+    background: var(--accent);
+    color: var(--on-accent);
+    text-decoration: none;
+}
+
+body.codes .q-none {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* phones: number, summary, then "Same as" with its links, stacked */
+@media (max-width: 640px) {
+    body.codes .q {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.codes .q-head {
+        display: none;
+    }
+
+    body.codes .q-same {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px 10px;
+    }
+
+    body.codes .q-label {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip-path: none;
+        color: var(--muted);
+        font-size: 13px;
+    }
+}
+
+/* ==========================================================================
    Page transitions
    Going from one page of this site to another fades the new page in and moves it up 8px, in
    browsers that support cross-document view transitions. The others load the page as before.
