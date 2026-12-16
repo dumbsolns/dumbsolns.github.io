@@ -466,8 +466,10 @@ html[data-layout] .read b{color:var(--accent)}
 html[data-layout] .dd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 .9rem}
 html[data-layout] .dd span{flex:1 1 100%;color:var(--muted);font-size:.86rem}
 html[data-layout] .lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:10px 0}
-html[data-layout][data-page] main .lib a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--text);border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--bg)}
+html[data-layout][data-page] main .lib a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--text);border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--bg);transition:border-color .12s,transform .12s,box-shadow .12s}
 html[data-layout][data-page] main .lib a:is(:hover,:focus-visible){border-color:var(--accent)}
+@media(hover:hover){html[data-layout][data-page] main .lib a:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.14)}}
+@media(prefers-reduced-motion:reduce){html[data-layout][data-page] main .lib a{transition:none}html[data-layout][data-page] main .lib a:hover{transform:none}}
 html[data-layout] .lib b{color:var(--accent)}
 html[data-layout] .lib span{font-size:.85rem}
 html[data-layout] .lib span::first-letter{text-transform:uppercase}
