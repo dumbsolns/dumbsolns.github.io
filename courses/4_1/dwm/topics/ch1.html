@@ -1,22 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-course="dwm" data-page="ch1">
+<html lang="en" data-course="dwm" data-page="ch1" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chapter 1 Deep Dive: Introduction to Data Mining</title>
 <link rel="stylesheet" href="../../../../assets/css/study-4.1.css"></head>
 <body>
-<div class="bar">
-  <a class="btn" href="../summary.html" aria-label="Back to the summary">&larr; Summary</a>
-  <a class="btn" href="/" aria-label="Home page">Home</a>
-  <span class="sp"></span>
-  <button class="btn" id="all" type="button">Expand all</button>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="../summary.html">← Summary</a>
+ <a class="back" href="../solves.html">Solved papers →</a>
+ <nav class="nav" aria-label="On this page"><a href="#s11">1.1 Why</a><a href="#s12">1.2 What / KDD</a><a href="#s13">1.3 Data</a><a href="#s14">1.4 Patterns</a><a href="#s15">1.5 Technologies</a><a href="#s16">1.6–1.7 Apps &amp; issues</a><a href="#prac">Practice</a><a href="#refs">References</a></nav>
+ <div class="end"><button class="btn" id="all" type="button">Expand all</button></div>
 </div>
 <main>
+<p class="kicker">Data Mining &amp; Warehousing · CSE 4141</p>
 <h1>Chapter 1 Deep Dive</h1>
-<p class="lead">Introduction to data mining. Built from Chapter 1 of your copy of Han, Kamber &amp; Pei, <em>Data Mining: Concepts and Techniques</em>, 3rd ed. (pp. 1–36), checked against your class slides and handwritten notes, with Tan et al. and Zaki &amp; Meira as other sources. Examples use the book’s fictitious AllElectronics store.</p>
-<nav aria-label="Sections"><a href="#s11">1.1 Why</a><a href="#s12">1.2 What / KDD</a><a href="#s13">1.3 Data</a><a href="#s14">1.4 Patterns</a><a href="#s15">1.5 Technologies</a><a href="#s16">1.6–1.7 Apps &amp; issues</a><a href="#prac">Practice</a><a href="#refs">References</a><a href="../solves.html">Solved papers</a></nav>
+<p class="sub">Introduction to data mining. Built from Chapter 1 of your copy of Han, Kamber &amp; Pei, <em>Data Mining: Concepts and Techniques</em>, 3rd ed. (pp. 1–36), checked against your class slides and handwritten notes, with Tan et al. and Zaki &amp; Meira as other sources. Examples use the book’s fictitious AllElectronics store.</p>
 
+<section>
 <h2 id="map">The big picture</h2>
 <p>The slides organize the chapter as a “multi-dimensional view” of data mining. Use it as a revision frame:</p>
 <div class="tw"><table>
@@ -26,7 +28,9 @@
 <tr><td>Technologies</td><td>Built on what?</td><td>Statistics, machine learning, database and data warehouse systems, information retrieval, visualization, pattern recognition, algorithms, high-performance computing</td><td>1.5</td></tr>
 <tr><td>Applications</td><td>Used where?</td><td>Business intelligence, Web search, retail, banking, telecommunications, fraud, bioinformatics, text and Web mining</td><td>1.6</td></tr>
 </table></div>
+</section>
 
+<section>
 <h2 id="s11">1.1 Why data mining?</h2>
 <details id="d1-1-1"><summary>1.1.1 The data age: data rich but information poor</summary><div class="in">
 <p>We live in the <b>data age</b>: terabytes and petabytes arrive daily from business (a large chain handles hundreds of millions of transactions a week), science and engineering, medicine, the Web, and social media. This growth comes from the computerization of society and powerful data-collection and storage tools.</p>
@@ -45,7 +49,9 @@
 </table></div>
 <p>Data collection and databases were prerequisites for efficient storage, retrieval and transaction processing; advanced data analysis is the natural next step. OLAP gives multidimensional summaries, but in-depth analysis (classification, clustering, outlier detection, change over time) needs data mining tools.</p>
 <p class="ref">Han et al., §1.1.2 “Data Mining as the Evolution of Information Technology”, Figure 1.1; slides, “Evolution of Database Technology”.</p></div></details>
+</section>
 
+<section>
 <h2 id="s12">1.2 What is data mining?</h2>
 <details id="d1-2"><summary>Definition, the “misnomer”, and the KDD process</summary><div class="in">
 <p><b>Data mining</b> is the process of discovering interesting patterns and knowledge from large amounts of data. The sources can be databases, data warehouses, the Web, other repositories, or streamed data. Your notes: extracting important and interesting information or patterns from any data set.</p>
@@ -68,7 +74,9 @@
 </ul>
 <div class="tip">Your notes list the steps as “sequential”. The book calls the process iterative (you may loop back to earlier steps). Mention both if a question asks: “steps in order, with feedback loops”.</div>
 <p class="ref">Han et al., §1.2 “What Is Data Mining?”, Figures 1.3–1.4. Notes: 22/06/26 (Quiz 1: “Describe the essential steps of KDD”).</p></div></details>
+</section>
 
+<section>
 <h2 id="s13">1.3 What kinds of data can be mined?</h2>
 <details id="d1-3-1"><summary>1.3.1 Database data (relational databases)</summary><div class="in">
 <p>A <b>DBMS</b> is a collection of interrelated data (the database) plus programs to define structures, manage concurrent, shared or distributed access, and ensure consistency and security. A <b>relational database</b> is a collection of tables with unique names; each table has attributes (columns, fields) and tuples (records, rows). Each tuple is an object with a unique key. An <b>ER model</b> describes entities and relationships.</p>
@@ -96,7 +104,9 @@ items_sold(trans_ID, item_ID, qty)       works_at(empl_ID, branch_ID)</div>
 <p><b>Transactional data:</b> each record is one transaction (a purchase, a flight booking, a user’s clicks) with a <b>trans_ID</b> and a list of items. Example 1.4, Figure 1.8: T100 {I1, I3, I8, I16}, T200 {I2, I8}. It is a <b>nested relation</b> (the item list is a set), so it is stored as a flat file or unfolded into an items_sold table. A plain database system cannot answer <b>market basket</b> questions (“which items sell together?”), but mining <b>frequent itemsets</b> can (Chapter 6). Use: bundle printers with computers, or discount one to sell the other.</p>
 <p><b>Other kinds:</b> time-related or sequence data (stock, bio-sequences), data streams (sensors, surveillance), spatial data (maps), engineering design data, hypertext and multimedia (text, image, video, audio), graph and networked data (social networks), and the Web. Each adds structure and semantics (order, connectivity) and new challenges. Examples: schedule bank tellers by traffic trends; detect network intrusions from stream anomalies; mine product comments for customer sentiment; detect goals in hockey video. Often several types coexist (Web pages mix text, images and links).</p>
 <p class="ref">Han et al., §1.3.3 “Transactional Data”, Example 1.4, §1.3.4 “Other Kinds of Data”. Notes: 24/06/26 (frequent itemset = same transaction; frequent subsequence = different transactions).</p></div></details>
+</section>
 
+<section>
 <h2 id="s14">1.4 What kinds of patterns can be mined?</h2>
 <details id="d1-4"><summary>Overview: descriptive vs predictive</summary><div class="in">
 <p>Functionalities specify the kinds of patterns to find. Tasks are <b>descriptive</b> (characterize general properties of the target data) or <b>predictive</b> (induce from current data to make predictions).</p>
@@ -166,7 +176,9 @@ items_sold(trans_ID, item_ID, qty)       works_at(empl_ID, branch_ID)</div>
 </ul>
 <p>Three questions: (1) What makes a pattern interesting? (above). (2) Can a system generate <i>all</i> interesting patterns? This is <b>completeness</b>; it is unrealistic, so constraints and interestingness measures focus the search (enough for completeness in association mining). (3) Can it generate <i>only</i> interesting patterns? An optimization problem that is still hard. Interestingness measures can rank and filter patterns <b>after</b> mining and, more importantly, <b>prune the search during mining</b>.</p>
 <p class="ref">Han et al., §1.4.6 “Are All Patterns Interesting?”; Chapter 6, §6.3 (lift, χ² and Kulczynski). Notes: 22/06/26 (“pattern evaluation: identify which patterns are more interesting”).</p></div></details>
+</section>
 
+<section>
 <h2 id="s15">1.5 Which technologies are used?</h2>
 <details id="d1-5"><summary>Statistics, machine learning, databases, information retrieval</summary><div class="in">
 <p>Data mining draws on statistics, machine learning, pattern recognition, database and data warehouse systems, information retrieval, visualization, algorithms and high-performance computing (Figure 1.11).</p>
@@ -177,7 +189,9 @@ items_sold(trans_ID, item_ID, qty)       works_at(empl_ID, branch_ID)</div>
 <li><b>Information retrieval:</b> searching documents; data are <b>unstructured</b> and queries are <b>keywords</b> (unlike SQL). Documents as a <b>bag of words</b> with a <b>language model</b>; a <b>topic model</b> is a distribution over the vocabulary, and documents are mixtures of topics. Leads to text and multimedia mining.</li>
 </ul>
 <p class="ref">Han et al., §1.5 “Which Technologies Are Used?”, §1.5.1–§1.5.4, Figures 1.11–1.12.</p></div></details>
+</section>
 
+<section>
 <h2 id="s16">1.6 Applications and 1.7 major issues</h2>
 <details id="d1-6"><summary>1.6 Business intelligence and Web search engines</summary><div class="in">
 <p><b>Business intelligence (BI)</b> gives historical, current and predictive views of operations (reporting, OLAP, performance management, competitive intelligence, benchmarking, predictive analytics). Data mining is its core: OLAP relies on warehousing and multidimensional mining; classification and prediction power predictive analytics; <b>clustering</b> groups customers for customer relationship management; <b>characterization</b> describes each group to design reward programs.</p>
@@ -194,7 +208,9 @@ items_sold(trans_ID, item_ID, qty)       works_at(empl_ID, branch_ID)</div>
 <tr><td>Data mining and society</td><td>Social impact and misuse; privacy-preserving data mining; <b>invisible data mining</b> (built into systems such as online stores and search engines, often unnoticed by users)</td></tr>
 </table></div>
 <p class="ref">Han et al., §1.7 “Major Issues in Data Mining”, §1.7.1–§1.7.5.</p></div></details>
+</section>
 
+<section>
 <h2 id="prac">Practice and exam toolkit</h2>
 <details id="d-exercises"><summary>Model answers to the chapter’s exercises (1.1–1.9)</summary><div class="in">
 <p><b>1.1 What is data mining?</b> (a) Not just hype: it solves real problems (flu tracking, fraud detection, market basket analysis), though early marketing oversold it. (b) Not a simple re-application: scale, mixed data types, noise, and the need for efficient, scalable algorithms and interestingness measures made it a field of its own, though it draws on databases, statistics, machine learning and pattern recognition. (c) It is also an evolution of machine learning, statistics and pattern recognition: it applies their model-building methods to very large data. (d) The seven KDD steps (section 1.2).</p>
@@ -213,7 +229,7 @@ items_sold(trans_ID, item_ID, qty)       works_at(empl_ID, branch_ID)</div>
 <tr><td>Warehouse vs database (F24 2c); why a separate warehouse (S25 2b, S24 2a)</td><td>Exercise 1.2 here, then Chapter 4 for the full answer</td></tr>
 <tr><td>Steps of data preprocessing with an example (S24 1c); essential steps of KDD (Quiz 1)</td><td>1.2 (steps 1–4 are preprocessing)</td></tr>
 </table></div>
-<p class="deep">Solved past-paper answers: <a href="../solves.html#b5">Characterization vs discrimination</a> · <a href="../solves.html#b6">Warehouse vs database</a> · <a href="../solves.html#b4">Preprocessing steps</a>. All of them: <a href="../solves.html">dwm-solves page</a>.</p></div></details>
+<p class="deep">Solved past-paper answers: <a href="../solves.html#b5">Characterization vs discrimination</a> · <a href="../solves.html#b6">Warehouse vs database</a> · <a href="../solves.html#b4">Preprocessing steps</a>. All of them: <a href="../solves.html">solved past papers</a>.</p></div></details>
 
 <details id="d-mistakes"><summary>Common mistakes and quick sheet</summary><div class="in">
 <ul>
@@ -229,7 +245,9 @@ descriptive: characterization, discrimination, frequent patterns, clustering
 predictive : classification, regression
 interesting = understandable + valid + useful + novel
 objective measures: support, confidence, accuracy, coverage; subjective: unexpected, actionable</div></div></details>
+</section>
 
+<section>
 <h2 id="refs">References</h2>
 <ul>
 <li>Han, J., Kamber, M., &amp; Pei, J. <em>Data Mining: Concepts and Techniques</em>, 3rd ed., Morgan Kaufmann, 2012. Ch. 1 “Introduction”, §1.1–§1.10 and Exercises 1.1–1.10 (pp. 1–36).</li>
@@ -237,6 +255,8 @@ objective measures: support, confidence, accuracy, coverage; subjective: unexpec
 <li>Tan, P.-N., Steinbach, M., Karpatne, A., &amp; Kumar, V. <em>Introduction to Data Mining</em>, 2nd ed. Chapter “Introduction” (what data mining is, motivating challenges, origins, and data mining tasks split into predictive and descriptive). Section names are from memory; check them against your edition.</li>
 <li>Zaki, M. J., &amp; Meira Jr., W. <em>Data Mining and Analysis: Fundamental Concepts and Algorithms</em>, Cambridge University Press, 2014. Ch. 1 “Data Mining and Analysis” (the data matrix and the four core tasks: exploratory analysis, frequent pattern mining, clustering, classification). Check the numbering in your edition.</li>
 </ul>
+</section>
+
 <div class="pager"><span></span><a class="btn" href="../summary.html">Summary</a><a class="btn" href="../solves.html">Solved past papers</a><a class="btn" href="ch2.html">Chapter 2 &rarr;</a></div>
 </main>
 <script>

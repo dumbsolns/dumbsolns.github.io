@@ -1,22 +1,23 @@
 <!DOCTYPE html>
-<html lang="en" data-course="dwm" data-page="apriori">
+<html lang="en" data-course="dwm" data-page="apriori" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How to Do the Apriori Math</title>
 <link rel="stylesheet" href="../../../../assets/css/study-4.1.css"></head>
 <body>
-<div class="bar">
-  <a class="btn" href="../summary.html" aria-label="Back to the summary">&larr; Summary</a>
-  <a class="btn" href="/" aria-label="Home page">Home</a>
-  <span class="sp"></span>
-  <button class="btn" id="all" type="button">Expand all</button>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="../summary.html">← Summary</a>
+ <nav class="nav" aria-label="On this page"><a href="#proc">The process</a><a href="#ex1">Book example</a><a href="#ex2">Past paper</a><a href="#rules">Rules</a><a href="#calc">Calculator</a><a href="#tips">Checklist</a><a href="#refs">References</a></nav>
+ <div class="end"><button class="btn" id="all" type="button">Expand all</button></div>
 </div>
 <main>
+<p class="kicker">Data Mining &amp; Warehousing · CSE 4141</p>
 <h1>How to Do the Apriori Math</h1>
-<p class="lead">Step by step, in the exact layout of your class notes (23/09/26 and 24/09/26): write every table version, <b>C<sub>k</sub> (v1)</b>, <b>C<sub>k</sub> (v2)</b> and <b>L<sub>k</sub></b>, then generate rules. Worked examples come from the book and your past papers, and a calculator lets you check your own data.</p>
-<nav aria-label="Sections"><a href="#proc">The process</a><a href="#ex1">Book example</a><a href="#ex2">Past paper</a><a href="#rules">Rules</a><a href="#calc">Calculator</a><a href="#tips">Checklist</a><a href="#refs">References</a></nav>
+<p class="sub">Step by step, in the exact layout of your class notes (23/09/26 and 24/09/26): write every table version, <b>C<sub>k</sub> (v1)</b>, <b>C<sub>k</sub> (v2)</b> and <b>L<sub>k</sub></b>, then generate rules. Worked examples come from the book and your past papers, and a calculator lets you check your own data.</p>
 
+<section>
 <h2 id="proc">1. The process in your notes</h2>
 <p>Apriori finds <b>frequent itemsets</b> and their frequencies. It does <b>not</b> produce association rules; that is a second, separate step (section 4). You build two kinds of table at each level k: C<sub>k</sub> (candidates) and L<sub>k</sub> (frequent itemsets).</p>
 <div class="tw"><table>
@@ -33,7 +34,9 @@
 <p><b>The Apriori theorem (the pruning check).</b> Every non-empty subset of a frequent itemset is frequent. So a candidate with <b>any</b> (k−1)-subset missing from L<sub>k−1</sub> cannot be frequent: delete it <b>before</b> counting. Write the reason next to the deleted candidate, for example “I2I3I4 removed, because I3I4 is not in L₂”.</p>
 <div class="tip">Notes check: the margin note on your C₂ page says the table “should be v2 but Apriori theorem”. Read it this way: C₂ (v1) is the joined list, and after the theorem removes candidates, the counted table is C₂ (v2). At level 2 nothing can be removed (all single items in L₁ are frequent), so v1 and v2 hold the same pairs.</div>
 <p class="ref">Han, Kamber &amp; Pei, <em>Data Mining: Concepts and Techniques</em>, 3rd ed., Ch. 6 “Mining Frequent Patterns, Associations, and Correlations: Basic Concepts and Methods”, §6.2.1 “Apriori Algorithm: Finding Frequent Itemsets by Confined Candidate Generation” (Figure 6.4, Example 6.3). Notes: 23/09/26.</p>
+</section>
 
+<section>
 <h2 id="ex1">2. Worked example: the book’s Table 6.1 (min_sup = 2)</h2>
 <details open><summary>Transactions and the full set of tables</summary><div class="in">
 <div class="f">TID   items            TID   items
@@ -69,7 +72,9 @@ C4 (v1):  join I1I2I3 + I1I2I5 → I1I2I3I5, subset I2I3I5 not in L3 → removed
 <p><b>How to count fast:</b> for each candidate, list the TIDs of the transactions that contain <b>all</b> its items. I1I2 appears in T100, T400, T800, T900, so the count is 4. The TID lists also tell you at once whether a pair is below the threshold.</p>
 <p><b>What pruning saved:</b> six 3-item candidates were joined, but only two were counted (4 skipped scans of the data for those sets).</p>
 <p class="ref">Han et al., §6.2.1, Example 6.3, Table 6.1, Figures 6.2–6.3.</p></div></details>
+</section>
 
+<section>
 <h2 id="ex2">3. Worked example: a past paper (S24 3d, min_sup = 2)</h2>
 <details><summary>T1 ACD, T2 BCE, T3 ABCE, T4 BE, T5 ACE</summary><div class="in">
 <div class="f">C1 (v1): A  B  C  D  E
@@ -92,7 +97,9 @@ C4 (v1): ACE and BCE do not share their first 2 items → no candidate → STOP<
 <p class="ans">Frequent itemsets: A, B, C, E; AC, AE, BC, BE, CE; ACE, BCE.</p>
 <p>The other two past papers follow the same pattern. <b>S25 3c</b> (min_sup 3): L₁ = Milk 3, Bread 4, Egg 3, Sugar 4 (Rice 1 deleted); L₂ = {Bread, Sugar} 3 and {Egg, Sugar} 3; the join gives {Bread, Egg, Sugar}, which is removed because {Bread, Egg} (count 2) is not in L₂, so L₃ is empty. <b>F24 3e</b> (min_sup 3): L₁ = Milk 6, Bread 7, Jam 6; L₂ = all three pairs with count 4; {Milk, Bread, Jam} has count 2 &lt; 3, so L₃ is empty.</p>
 <p class="ref">Past papers: S25 3c, F24 3e, S24 3d (all solved in the solved past papers page).</p></div></details>
+</section>
 
+<section>
 <h2 id="rules">4. From frequent itemsets to rules (your 24/09 notes)</h2>
 <details open><summary>Generate and filter the rules</summary><div class="in">
 <p>Rules come <b>after</b> Apriori, from the frequent itemsets it found. Your notes: take the highest (largest) frequent itemsets, take subsets, and for every combination write <b>{subset} ⇒ {itemset − subset}</b> (the remaining items). All rules from one itemset have the <b>same support</b> but <b>different confidence</b>, so filter with confidence.</p>
@@ -117,7 +124,9 @@ I5 ⇒ {I1,I2}     2/2 = 100%    YES</div>
 <p><b>Which itemsets?</b> If the question gives one itemset, use it. If it asks for all rules, do every frequent itemset of size 2 or more, not only the largest.</p>
 <div class="tip">If the question says an item must be on the left or right (for example “A must be on the left and B on the right”, as in your 17/09 note), keep only the rules that satisfy that; other items can be on either side.</div>
 <p class="ref">Han et al., §6.2.2 “Generating Association Rules from Frequent Itemsets”, Example 6.4. Notes: 17/09/26, 24/09/26.</p></div></details>
+</section>
 
+<section>
 <h2 id="calc">5. Check your own answer: Apriori calculator</h2>
 <div class="calc">
 <p style="margin-top:0">One transaction per line, items separated by commas (an optional label before a colon is allowed). It prints the same tables as your notes. Minimum support: a count (<code>3</code>) or a percentage (<code>40%</code>).</p>
@@ -139,7 +148,9 @@ T900: I1, I2, I3</textarea>
 </div>
 <div id="out" aria-live="polite"></div>
 </div>
+</section>
 
+<section>
 <h2 id="tips">6. Exam checklist and common mistakes</h2>
 <details open><summary>Layout to write in the exam</summary><div class="in">
 <ol>
@@ -169,7 +180,9 @@ C3 (v2): abc 2 (T1, T5) &lt; 3          L3: empty → stop
 Frequent itemsets: a, b, c, ab, ac, bc
 Rules from ab (count 3, min_conf 100%): a ⇒ b 3/4 = 75% no;  b ⇒ a 3/4 = 75% no</div>
 </div></details>
+</section>
 
+<section>
 <h2 id="refs">References</h2>
 <ul>
 <li>Han, J., Kamber, M., &amp; Pei, J. <em>Data Mining: Concepts and Techniques</em>, 3rd ed., Morgan Kaufmann, 2012. Ch. 6, §6.2.1 “Apriori Algorithm: Finding Frequent Itemsets by Confined Candidate Generation” and §6.2.2 “Generating Association Rules from Frequent Itemsets”.</li>
@@ -177,6 +190,7 @@ Rules from ab (count 3, min_conf 100%): a ⇒ b 3/4 = 75% no;  b ⇒ a 3/4 = 75%
 <li>Zaki, M. J., &amp; Meira Jr., W. <em>Data Mining and Analysis: Fundamental Concepts and Algorithms</em>, Cambridge University Press, 2014. Ch. 8 “Itemset Mining”, §8.2 “Itemset Mining Algorithms” (level-wise search) and §8.3 “Generating Association Rules”.</li>
 <li>Agrawal, R., &amp; Srikant, R. (1994), the original Apriori paper, cited in the book as [AS94b].</li>
 </ul>
+</section>
 </main>
 <script>
 (function(){

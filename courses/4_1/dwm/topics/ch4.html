@@ -1,22 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-course="dwm" data-page="ch4">
+<html lang="en" data-course="dwm" data-page="ch4" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chapter 4 Deep Dive: Data Warehousing and OLAP</title>
 <link rel="stylesheet" href="../../../../assets/css/study-4.1.css"></head>
 <body>
-<div class="bar">
-  <a class="btn" href="../summary.html" aria-label="Back to the summary">&larr; Summary</a>
-  <a class="btn" href="/" aria-label="Home page">Home</a>
-  <span class="sp"></span>
-  <button class="btn" id="all" type="button">Expand all</button>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="../summary.html">← Summary</a>
+ <a class="back" href="../solves.html">Solved papers →</a>
+ <nav class="nav" aria-label="On this page"><a href="#s41">4.1 Concepts</a><a href="#s42">4.2 Model and OLAP</a><a href="#s43">4.3 Design</a><a href="#s44">4.4 Implementation</a><a href="#prac">Practice</a><a href="#refs">References</a></nav>
+ <div class="end"><button class="btn" id="all" type="button">Expand all</button></div>
 </div>
 <main>
+<p class="kicker">Data Mining &amp; Warehousing · CSE 4141</p>
 <h1>Chapter 4 Deep Dive</h1>
-<p class="lead">Data Warehousing and Online Analytical Processing. Built from Chapter 4 of your copy of Han, Kamber &amp; Pei, <em>Data Mining: Concepts and Techniques</em>, 3rd ed. (pp. 125–184), using the book’s own AllElectronics data, with Kimball &amp; Ross as a second source. Section 4.5 (attribute-oriented induction) is summarized only, since your notes do not cover it.</p>
-<nav aria-label="Sections"><a href="#s41">4.1 Concepts</a><a href="#s42">4.2 Model and OLAP</a><a href="#s43">4.3 Design</a><a href="#s44">4.4 Implementation</a><a href="#prac">Practice</a><a href="#refs">References</a><a href="../solves.html">Solved papers</a></nav>
+<p class="sub">Data Warehousing and Online Analytical Processing. Built from Chapter 4 of your copy of Han, Kamber &amp; Pei, <em>Data Mining: Concepts and Techniques</em>, 3rd ed. (pp. 125–184), using the book’s own AllElectronics data, with Kimball &amp; Ross as a second source. Section 4.5 (attribute-oriented induction) is summarized only, since your notes do not cover it.</p>
 
+<section>
 <h2 id="map">The big picture</h2>
 <div class="f">operational DBs + external sources
         │  extract → clean → transform → load → refresh   (back-end tools, 4.1.6)
@@ -35,7 +37,9 @@
 <tr><td>4.4</td><td>Implementation</td><td>Materialization, indexing, query processing, ROLAP/MOLAP/HOLAP</td></tr>
 <tr><td>4.5</td><td>Attribute-oriented induction</td><td>Generalization for characterization and comparison</td></tr>
 </table></div>
+</section>
 
+<section>
 <h2 id="s41">4.1 Data warehouse: basic concepts</h2>
 <details id="d4-1-1"><summary>4.1.1 What a data warehouse is (Inmon’s four features)</summary><div class="in">
 <p>A data warehouse is a repository maintained <b>separately</b> from the operational databases, supporting decisions with consolidated historic data. Inmon’s definition: “a subject-oriented, integrated, time-variant, and nonvolatile collection of data in support of management’s decision making process.”</p>
@@ -118,7 +122,9 @@ Bottom tier  warehouse database server (almost always relational)
 <p><b>Metadata</b> is data about data. The repository holds: the warehouse structure (schema, views, dimensions, hierarchies, derived data, mart locations); <i>operational metadata</i> (lineage, currency of data as active, archived or purged, monitoring statistics); summarization algorithms; the mapping from sources (extraction, cleaning and transformation rules, refresh and purging rules, security); performance data (indices, profiles, refresh schedules); and business metadata (terms, ownership, charging policies). It is a directory for analysts and a guide for the data mapping. Store it persistently on disk.</p>
 <p>Levels of summarization in a warehouse: current detailed data (on disk), older detailed data (tertiary storage), lightly summarized, highly summarized.</p>
 <p class="ref">Han et al., §4.1.6 “Extraction, Transformation, and Loading”, §4.1.7 “Metadata Repository”. Notes: 27/08/26.</p></div></details>
+</section>
 
+<section>
 <h2 id="s42">4.2 Data warehouse modeling: data cube and OLAP</h2>
 <details id="d4-2-1"><summary>4.2.1 The data cube, cuboids, base and apex, lattice</summary><div class="in">
 <p>A data cube is defined by <b>dimensions</b> (perspectives such as time, item, branch, location; each may have a <b>dimension table</b>) and <b>facts</b> (numeric <b>measures</b> such as dollars sold, units sold, amount budgeted) kept in a <b>fact table</b> that holds the measure names plus a key to each dimension table. The cube is n-dimensional; “3-D” is only a metaphor.</p>
@@ -214,7 +220,9 @@ PIVOT: swap rows and columns of a slice (items down the side, cities across)</di
 <details id="d4-2-6"><summary>4.2.6 Starnet query model</summary><div class="in">
 <p>A starnet has radial lines, one per dimension, each a concept hierarchy; each abstraction level on a line is a <b>footprint</b> (time: day, month, quarter, year). Users roll up or drill down along a line. In Figure 4.13 the dimensions are location (street, city, province_or_state, country, continent), customer, item and time.</p>
 <p class="ref">Han et al., §4.2.6 “A Starnet Query Model for Querying Multidimensional Databases”, Figure 4.13.</p></div></details>
+</section>
 
+<section>
 <h2 id="s43">4.3 Data warehouse design and usage</h2>
 <details id="d4-3-1"><summary>4.3.1–4.3.2 Business analysis framework and the design process</summary><div class="in">
 <p><b>Four views</b> must be considered: top-down (what the business needs), data source (what operational systems capture), data warehouse (fact and dimension tables) and business query (the end-user’s view).</p>
@@ -244,7 +252,9 @@ PIVOT: swap rows and columns of a slice (items down the side, cities across)</di
 <p>Information processing is not data mining. OLAP is user-directed summarization and comparison; data mining automates discovery of implicit patterns and goes beyond OLAP (association, classification, clustering, time series, and data that does not fit a cube, such as text).</p>
 <p><b>Multidimensional data mining (OLAM, online analytical mining)</b> integrates OLAP with mining, for four reasons: (1) warehouse data are clean and integrated, saving preprocessing; (2) existing infrastructure surrounds the warehouse; (3) OLAP-based exploration lets users mine different subsets at different abstraction levels; (4) users can select and swap mining functions online. Example: roll up items to brands, or transactions to customer types, before mining associations.</p>
 <p class="ref">Han et al., §4.3.3 “Data Warehouse Usage for Information Processing”, §4.3.4 “From Online Analytical Processing to Multidimensional Data Mining”; Exercise 4.17.</p></div></details>
+</section>
 
+<section>
 <h2 id="s44">4.4 Data warehouse implementation</h2>
 <details id="d4-4-1"><summary>4.4.1 Cube computation, cuboid counts, and materialization</summary><div class="in">
 <p>Each group-by is a cuboid. The <b>compute cube</b> operator computes aggregates for all subsets of the listed dimensions (the n-dimensional generalization of group-by).</p>
@@ -300,7 +310,9 @@ Query item = C AND city = T :  (C column 01000100) AND (T column 00001111) = 000
 <details id="d4-5"><summary>4.5 Attribute-oriented induction (summary only)</summary><div class="in">
 <p>Data generalization abstracts a large set of task-relevant data from low to higher conceptual levels, by <b>data cube aggregation</b> or by <b>attribute-oriented induction (AOI)</b>. Concept description has two forms: <b>characterization</b> (summarize a target class) and <b>comparison/discrimination</b> (distinguish the target class from contrasting classes). AOI techniques: data focusing, attribute removal or attribute generalization, count and aggregate accumulation, generalization control, and visualization. Ask me if your course covers this and I will expand it.</p>
 <p class="ref">Han et al., §4.5 “Data Generalization by Attribute-Oriented Induction” (§4.5.1–§4.5.3) and §4.6 “Summary”.</p></div></details>
+</section>
 
+<section>
 <h2 id="prac">Practice and exam toolkit</h2>
 <details id="d-exercises"><summary>Worked: Exercise 4.3 (hospital warehouse) and 4.4(b)</summary><div class="in">
 <p><b>4.3.</b> Dimensions time, doctor, patient; measures count and charge.</p>
@@ -333,7 +345,7 @@ Query item = C AND city = T :  (C column 01000100) AND (T column 00001111) = 000
 <tr><td>Bitmap index and alternatives</td><td>4.4.2</td></tr>
 <tr><td>MOLAP vs ROLAP</td><td>4.4.4</td></tr>
 </table></div>
-<p class="deep">Solved past-paper answers: <a href="../solves.html#a10">Number of cuboids</a> · <a href="../solves.html#a11">Lattice</a> · <a href="../solves.html#a12">OLAP operations</a> · <a href="../solves.html#a13">Schema design</a> · <a href="../solves.html#b6">Warehouse vs DB</a> · <a href="../solves.html#b7">MOLAP vs ROLAP</a> · <a href="../solves.html#b8">ETL tools</a> · <a href="../solves.html#b9">Recommended approach</a> · <a href="../solves.html#b10">Bitmap index</a> · <a href="../solves.html#b11">Materialization</a> · <a href="../solves.html#b12">Measures</a>. All of them: <a href="../solves.html">dwm-solves page</a>.</p></div></details>
+<p class="deep">Solved past-paper answers: <a href="../solves.html#a10">Number of cuboids</a> · <a href="../solves.html#a11">Lattice</a> · <a href="../solves.html#a12">OLAP operations</a> · <a href="../solves.html#a13">Schema design</a> · <a href="../solves.html#b6">Warehouse vs DB</a> · <a href="../solves.html#b7">MOLAP vs ROLAP</a> · <a href="../solves.html#b8">ETL tools</a> · <a href="../solves.html#b9">Recommended approach</a> · <a href="../solves.html#b10">Bitmap index</a> · <a href="../solves.html#b11">Materialization</a> · <a href="../solves.html#b12">Measures</a>. All of them: <a href="../solves.html">solved past papers</a>.</p></div></details>
 
 <details id="d-mistakes"><summary>Common mistakes and formula sheet</summary><div class="in">
 <ul>
@@ -349,7 +361,9 @@ Query item = C AND city = T :  (C column 01000100) AND (T column 00001111) = 000
 max cells, n dims, p values each = (p + 1)ⁿ    (base cells ≤ pⁿ)
 avg = sum / count (algebraic)    median, mode, rank = holistic
 bitmap index: n distinct values → n bit vectors, one bit per row each</div></div></details>
+</section>
 
+<section>
 <h2 id="refs">References</h2>
 <ul>
 <li>Han, J., Kamber, M., &amp; Pei, J. <em>Data Mining: Concepts and Techniques</em>, 3rd ed., Morgan Kaufmann, 2012. Ch. 4 “Data Warehousing and Online Analytical Processing”, §4.1–§4.6 and Exercises 4.1–4.17 (pp. 125–184). Chapter 5 (cube computation in depth) is outside your syllabus.</li>
@@ -357,6 +371,8 @@ bitmap index: n distinct values → n bit vectors, one bit per row each</div></d
 <li>Inmon, W. H. <em>Building the Data Warehouse</em> (1996), the source of the four-feature definition as cited in the book.</li>
 <li>Papers named in the book’s bibliographic notes: Chaudhuri &amp; Dayal (1997) on data warehousing and OLAP technology; Gray et al. (1997) on the CUBE operator; Harinarayan, Rajaraman &amp; Ullman (1996) on selecting cuboids to materialize.</li>
 </ul>
+</section>
+
 <div class="pager"><a class="btn" href="ch3.html">&larr; Chapter 3</a><a class="btn" href="../summary.html">Summary</a><a class="btn" href="../solves.html">Solved past papers</a><a class="btn" href="ch6.html">Chapter 6 &rarr;</a></div>
 </main>
 <script>

@@ -1,24 +1,25 @@
 <!DOCTYPE html>
-<html lang="en" data-course="dwm" data-page="solves">
+<html lang="en" data-course="dwm" data-page="solves" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CSE 4141 Solved Past Papers</title>
 <link rel="stylesheet" href="../../../assets/css/study-4.1.css"></head>
 <body>
-<div class="bar">
-  <a class="btn" href="summary.html" aria-label="Back to the summary">&larr; Summary</a>
-  <a class="btn" href="theory.html" aria-label="Theory question answers">Theory answers</a>
-  <a class="btn" href="/" aria-label="Home page">Home</a>
-  <span class="sp"></span>
-  <button class="btn" id="all" type="button">Expand all</button>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="summary.html">← Summary</a>
+ <a class="back" href="theory.html">Theory answers →</a>
+ <nav class="nav" aria-label="On this page"><a href="#calc">A. Calculations</a><a href="#theory">B. Theory</a><a href="#freq">Repeat pattern</a></nav>
+ <div class="end"><button class="btn" id="all" type="button">Expand all</button></div>
 </div>
 <main>
+<p class="kicker">Data Mining &amp; Warehousing</p>
 <h1>CSE 4141 Solved Past Papers</h1>
-<p class="lead">Worked answers for the three papers you uploaded: <b>S25</b> = Spring 2025 final, <b>F24</b> = Fall 2024 final, <b>S24</b> = Spring 2024 final. Questions that repeat across papers are solved once, with the paper tags shown. Methods follow your class notes and Han, Kamber &amp; Pei, <em>Data Mining: Concepts and Techniques</em>, 3rd ed. Every answer ends with a link to the matching deep-dive section.</p>
+<p class="sub">Worked answers for the three papers you uploaded: <b>S25</b> = Spring 2025 final, <b>F24</b> = Fall 2024 final, <b>S24</b> = Spring 2024 final. Questions that repeat across papers are solved once, with the paper tags shown. Methods follow your class notes and Han, Kamber &amp; Pei, <em>Data Mining: Concepts and Techniques</em>, 3rd ed. Every answer ends with a link to the matching deep-dive section.</p>
 <div class="tip">Several scans are blurry (F24 especially). Where I could not read cube or table numbers, I say so and show the method instead. Please check my reading of any number against your paper.</div>
-<nav aria-label="Sections"><a href="#calc">A. Calculations</a><a href="#theory">B. Theory</a><a href="#freq">Repeat pattern</a></nav>
 
+<section>
 <h2 id="freq">What repeats (study priority)</h2>
 <div class="tw"><table>
 <tr><th>Topic</th><th>S25</th><th>F24</th><th>S24</th></tr>
@@ -36,7 +37,9 @@
 <tr><td>Recommended approach / three-tier</td><td>3b</td><td>3a</td><td>3f</td></tr>
 <tr><td>Bitmap index</td><td>3g</td><td>3c</td><td>-</td></tr>
 </table></div>
+</section>
 
+<section>
 <h2 id="calc">A. Calculation questions</h2>
 
 <details id="a1"><summary>A1. Chi-square test of independence (S25 1a)</summary><div class="in">
@@ -268,7 +271,9 @@ Dim:  time(time_key, quarter, year)
       location(location_key, city, country)</div>
 <p class="ref">Han et al., Ch. 4, §4.2.2 “Stars, Snowflakes, and Fact Constellations: Schemas for Multidimensional Data Models”; Kimball &amp; Ross, <em>The Data Warehouse Toolkit</em>, 3rd ed., Ch. 1 “Data Warehousing, Business Intelligence, and Dimensional Modeling Primer”. Notes: 10/09/26.</p><p class="deep">Go deeper: <a href="topics/ch4.html#d4-2-2">§4.2.2 Schemas &rarr;</a></p>
 </div></details>
+</section>
 
+<section>
 <h2 id="theory">B. Theory questions</h2>
 <p>Longer answers to these questions, plus follow-ups an examiner could ask, are on the <a href="theory.html">theory questions page</a>.</p>
 
@@ -422,6 +427,7 @@ Stratified  A: T1–T6 (60%)  B: T7–T10 (40%)   → 3 from A + 2 from B</div>
 <p>These categories decide how efficiently higher cuboids are computed from lower ones in OLAP roll-up.</p>
 <p class="ref">Han et al., Ch. 4, §4.2.4 “Measures: Their Categorization and Computation”. Notes: 14/09/26.</p><p class="deep">Go deeper: <a href="topics/ch4.html#d4-2-4">§4.2.4 Measures &rarr;</a></p>
 </div></details>
+</section>
 
 <div class="pager"><a class="btn" href="summary.html">&larr; Summary</a><a class="btn" href="topics/ch1.html">Ch 1</a><a class="btn" href="topics/ch2.html">Ch 2</a><a class="btn" href="topics/ch3.html">Ch 3</a><a class="btn" href="topics/ch4.html">Ch 4</a><a class="btn" href="topics/ch6.html">Ch 6</a></div>
 </main>

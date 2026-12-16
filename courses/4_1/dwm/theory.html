@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-course="dwm" data-page="theory">
+<html lang="en" data-course="dwm" data-page="theory" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,20 +7,21 @@
 <link rel="stylesheet" href="../../../assets/css/study-4.1.css"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs></svg>
-<div class="bar">
-  <a class="btn" href="summary.html" aria-label="Back to the summary">&larr; Summary</a>
-  <a class="btn" href="solves.html" aria-label="Solved past papers">Solved papers</a>
-  <a class="btn" href="/" aria-label="Home page">Home</a>
-  <span class="sp"></span>
-  <button class="btn" id="all" type="button">Expand all</button>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="summary.html">← Summary</a>
+ <a class="back" href="solves.html">Solved papers →</a>
+ <nav class="nav" aria-label="On this page"><a href="#c1">Ch 1</a><a href="#c2">Ch 2</a><a href="#c3">Ch 3</a><a href="#c4">Ch 4</a><a href="#c6">Ch 6</a><a href="#x">Cross-chapter</a><a href="#gl">Glossary</a><a href="#refs">References</a></nav>
+ <div class="end"><button class="btn" id="all" type="button">Expand all</button></div>
 </div>
 <main>
+<p class="kicker">Data Mining &amp; Warehousing · CSE 4141</p>
 <h1>Theory Questions: In-Depth Answers</h1>
-<p class="lead">Every theory question from your three past papers, plus the follow-up questions an examiner could ask on the same topic. Each answer starts with a <b>short answer</b> you can write in an exam, then goes deeper, with diagrams and a link to the matching deep-dive section. Tags such as <span class="tg">S25 2a</span> show where a question appeared (S25 = Spring 2025, F24 = Fall 2024, S24 = Spring 2024). Source book: Han, Kamber &amp; Pei, <em>Data Mining: Concepts and Techniques</em>, 3rd ed.</p>
+<p class="sub">Every theory question from your three past papers, plus the follow-up questions an examiner could ask on the same topic. Each answer starts with a <b>short answer</b> you can write in an exam, then goes deeper, with diagrams and a link to the matching deep-dive section. Tags such as <span class="tg">S25 2a</span> show where a question appeared (S25 = Spring 2025, F24 = Fall 2024, S24 = Spring 2024). Source book: Han, Kamber &amp; Pei, <em>Data Mining: Concepts and Techniques</em>, 3rd ed.</p>
 <input id="q" type="search" placeholder="Search questions, e.g. snowflake, outlier, bitmap" aria-label="Search the questions">
 <p id="cnt" aria-live="polite"></p>
-<nav aria-label="Chapters"><a href="#c1">Ch 1</a><a href="#c2">Ch 2</a><a href="#c3">Ch 3</a><a href="#c4">Ch 4</a><a href="#c6">Ch 6</a><a href="#x">Cross-chapter</a><a href="#gl">Glossary</a><a href="#refs">References</a></nav>
 
+<section>
 <h2 id="c1">Chapter 1: Introduction</h2>
 
 <details id="q11"><summary><span>What is data mining, why is the name a misnomer, and how does it relate to KDD?<span class="tg">Quiz 1</span></span></summary><div class="in">
@@ -160,7 +161,9 @@
 <li><b>Where is data mining applied?</b> Business intelligence and Web search engines are core applications.</li>
 </ul>
 <p class="deep">Revise: <a href="topics/ch1.html#d1-5">§1.5 Technologies</a> · <a href="topics/ch1.html#d1-7">§1.7 Issues</a></p></div></details>
+</section>
 
+<section>
 <h2 id="c2">Chapter 2: Getting to Know Your Data</h2>
 
 <details id="q21"><summary><span>What are the types of attributes? Is “monthly sales volume” interval-scaled or ratio-scaled?<span class="tg">F24 1f · S24 1g</span></span></summary><div class="in">
@@ -257,7 +260,9 @@
 <li><b>Use of proximity?</b> Clustering, outlier detection and nearest-neighbour classification.</li>
 </ul>
 <p class="deep">Revise: <a href="topics/ch2.html#d2-4-1">§2.4 Similarity</a> · <a href="topics/ch2.html#d2-4-5">Ordinal</a> · <a href="topics/ch2.html#d2-4-6">Mixed types</a></p></div></details>
+</section>
 
+<section>
 <h2 id="c3">Chapter 3: Data Preprocessing</h2>
 
 <details id="q31"><summary><span>Why is data preprocessing needed? Explain its major steps with an example.<span class="tg">S24 1c</span></span></summary><div class="in">
@@ -492,7 +497,9 @@ r(A,B) = Σ(aᵢ − Ā)(bᵢ − B̄) / (n σA σB),   −1 ≤ r ≤ +1</div>
 <li><b>Min-max problem?</b> A new value outside the old range causes an out-of-bounds error.</li>
 </ul>
 <p class="deep">Revise: <a href="topics/ch3.html#d3-5-1">§3.5 Normalization</a> · <a href="topics/ch3.html#d3-5-3">Discretization</a> · <a href="topics/ch3.html#d3-5-6">Concept hierarchies</a></p></div></details>
+</section>
 
+<section>
 <h2 id="c4">Chapter 4: Data Warehousing and OLAP</h2>
 
 <details id="q41"><summary><span>Define a data warehouse and explain its four features.</span></summary><div class="in">
@@ -790,7 +797,9 @@ two fact tables share the dimension tables time, item and location</div>
 <li><b>Can OLAP find hidden patterns by itself?</b> It shows summaries the user asks for; discovering unseen patterns is mining.</li>
 </ul>
 <p class="deep">Revise: <a href="topics/ch4.html#d4-3-3">§4.3.3–4.3.4</a></p></div></details>
+</section>
 
+<section>
 <h2 id="c6">Chapter 6: Frequent Patterns, Associations and Correlations</h2>
 
 <details id="q61"><summary><span>Define support, confidence, frequent itemset, association rule and strong rule.</span></summary><div class="in">
@@ -941,7 +950,9 @@ Pen,Ruler ⇒ Marker      2/2 = 100%   yes        Marker,Ruler ⇒ Pen   2/2 = 1
 <li><b>If the question fixes “A on the left, B on the right”?</b> Keep only rules that satisfy it; other items can be on either side.</li>
 </ul>
 <p class="deep">Revise: <a href="topics/ch6.html#d6-2-2">§6.2.2 Rule generation</a></p></div></details>
+</section>
 
+<section>
 <h2 id="x">Cross-chapter questions</h2>
 
 <details id="qx1"><summary><span>How do data warehousing, preprocessing and mining fit together in one project?</span></summary><div class="in">
@@ -1000,7 +1011,9 @@ Pen,Ruler ⇒ Marker      2/2 = 100%   yes        Marker,Ruler ⇒ Pen   2/2 = 1
 <tr><td>S24 3f</td><td>Three-tier design (Tesla)</td><td><a href="#q44">Chapter 4</a></td></tr>
 <tr><td>S25 1b, F24 1d, S24 1e</td><td>Closed and maximal itemsets (calculation and theory)</td><td><a href="#q63">Chapter 6</a></td></tr>
 </table></div></div></details>
+</section>
 
+<section>
 <h2 id="gl">Glossary: one-line definitions</h2>
 <details id="glossary"><summary><span>Rapid-fire definitions for revision</span></summary><div class="in">
 <div class="tw"><table>
@@ -1048,7 +1061,9 @@ Pen,Ruler ⇒ Marker      2/2 = 100%   yes        Marker,Ruler ⇒ Pen   2/2 = 1
 <tr><td>Lift</td><td>P(A ∪ B)/(P(A)P(B)), correlation measure</td></tr>
 <tr><td>Null-invariant</td><td>Not changed by transactions containing neither itemset</td></tr>
 </table></div></div></details>
+</section>
 
+<section>
 <h2 id="refs">References</h2>
 <ul>
 <li>Han, J., Kamber, M., &amp; Pei, J. <em>Data Mining: Concepts and Techniques</em>, 3rd ed., Morgan Kaufmann, 2012: Ch. 1 “Introduction”; Ch. 2 “Getting to Know Your Data”; Ch. 3 “Data Preprocessing”; Ch. 4 “Data Warehousing and Online Analytical Processing”; Ch. 6 “Mining Frequent Patterns, Associations, and Correlations: Basic Concepts and Methods”.</li>
@@ -1058,6 +1073,7 @@ Pen,Ruler ⇒ Marker      2/2 = 100%   yes        Marker,Ruler ⇒ Pen   2/2 = 1
 <li>Agrawal &amp; Srikant (1994), Apriori; Han, Pei &amp; Yin (2000), FP-growth; Zaki (2000), Eclat.</li>
 <li>Section numbers in the Han et al. links follow the 3rd edition; titles for the other books are from their contents pages or from memory, so check section numbers against your own copies.</li>
 </ul>
+</section>
 </main>
 <script>
 (function(){
