@@ -1,61 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-course="dwm" data-page="ch6" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chapter 6 Deep Dive: Frequent Patterns, Associations, Correlations</title>
-<style>
-:root{--bg:#f6f7f4;--surface:#fff;--ink:#1d2421;--muted:#55605b;--line:#d9ded8;--accent:#1f6f5c;--soft:#e1f0eb;--warn:#fff4d6;--warn-ink:#5c4400;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--surface:#1a211f;--ink:#e6ebe8;--muted:#a1ada7;--line:#2c3733;--accent:#6fcfb3;--soft:#1d3a32;--warn:#3a3114;--warn-ink:#f1dc9b}}
-:root[data-theme="dark"]{--bg:#121715;--surface:#1a211f;--ink:#e6ebe8;--muted:#a1ada7;--line:#2c3733;--accent:#6fcfb3;--soft:#1d3a32;--warn:#3a3114;--warn-ink:#f1dc9b}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,"Iowan Old Style","Times New Roman",serif}
-h1,h2,summary,.btn,nav a{font-family:"Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;padding:8px 14px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-.btn{font-weight:600;font-size:14px;color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-decoration:none;cursor:pointer;min-height:40px;display:inline-flex;align-items:center}
-.btn:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.sp{flex:1}
-main{max-width:780px;margin:0 auto;padding:18px 16px 60px}
-h1{font-size:1.7rem;line-height:1.2;margin:.4em 0 .2em}
-h2{font-size:1.3rem;color:var(--accent);margin:26px 0 4px}
-.lead{color:var(--muted);margin:0 0 12px}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
-nav a{font-weight:600;font-size:14px;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:999px;padding:8px 14px}
-details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0}
-summary{cursor:pointer;padding:12px 14px;font-weight:600;font-size:1rem;list-style:none;display:flex;justify-content:space-between;gap:10px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--accent);font-size:1.3rem;line-height:1}
-details[open]>summary::after{content:"\2212"}
-.in{padding:2px 14px 14px;border-top:1px solid var(--line)}
-.in p{margin:.6em 0}
-ul,ol{padding-left:1.15em;margin:.5em 0}li{margin:.25em 0}
-.ref{font-size:.82rem;color:var(--muted);border-left:3px solid var(--accent);padding-left:8px;margin:.8em 0 0;font-style:italic}
-.f{font:.85rem/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);border-radius:6px;padding:8px 10px;margin:.5em 0;overflow-x:auto;white-space:pre}
-.tip{background:var(--warn);color:var(--warn-ink);border-radius:8px;padding:8px 10px;margin:.7em 0;font-size:.92rem}
-.ans{font-weight:700;color:var(--accent)}
-.tw{overflow-x:auto;margin:.6em 0}
-table{border-collapse:collapse;min-width:100%;font-size:.86rem}
-th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
-th{background:var(--soft)}
-.pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:28px 0 0;padding-top:14px;border-top:1px solid var(--line)}
-.deep{font:600 .88rem "Trebuchet MS",system-ui,sans-serif;margin:.8em 0 0}
-.deep a{color:var(--accent)}
-</style>
-</head>
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+<link rel="stylesheet" href="../../../../assets/css/study-4.1.css">
+<script src="../../../../assets/js/theme.js" defer></script></head>
 <body>
-<div class="bar">
-  <a class="btn" href="../summary.html" aria-label="Back to the summary">&larr; Summary</a>
-  <a class="btn" href="/" aria-label="Home page">Home</a>
-  <span class="sp"></span>
-  <button class="btn" id="all" type="button">Expand all</button>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="../summary.html">← Summary</a>
+ <a class="back" href="../solves.html">Solved papers →</a>
+ <nav class="nav" aria-label="On this page"><a href="#map">Map</a><a href="#s61">6.1 Basics</a><a href="#s62">6.2 Methods</a><a href="#s63">6.3 Interesting?</a><a href="#prac">Practice</a><a href="#refs">References</a></nav>
+ <div class="end"><button class="btn" id="all" type="button">Expand all</button><span data-theme-switch></span></div>
 </div>
 <main>
+<p class="kicker">Data Mining &amp; Warehousing · CSE 4141</p>
 <h1>Chapter 6 Deep Dive</h1>
-<p class="lead">Mining Frequent Patterns, Associations, and Correlations: Basic Concepts and Methods. Built from the chapter in your copy of Han, Kamber &amp; Pei, <em>Data Mining: Concepts and Techniques</em>, 3rd ed. (pp. 243–273), with Zaki &amp; Meira and Tan et al. as second and third sources. Every worked example below uses the book’s own data (Table 6.1) unless stated.</p>
-<nav aria-label="Sections"><a href="#map">Map</a><a href="#s61">6.1 Basics</a><a href="#s62">6.2 Methods</a><a href="#s63">6.3 Interesting?</a><a href="#prac">Practice</a><a href="#refs">References</a><a href="../solves.html">Solved papers</a></nav>
+<p class="sub">Mining Frequent Patterns, Associations, and Correlations: Basic Concepts and Methods. Built from the chapter in your copy of Han, Kamber &amp; Pei, <em>Data Mining: Concepts and Techniques</em>, 3rd ed. (pp. 243–273), with Zaki &amp; Meira and Tan et al. as second and third sources. Every worked example below uses the book’s own data (Table 6.1) unless stated.</p>
 
+<section>
 <h2 id="map">The big picture</h2>
 <div class="f">transactions → [1] find frequent itemsets   (expensive: Apriori, FP-growth, Eclat)
                     ↓
@@ -75,7 +40,9 @@ th{background:var(--soft)}
 <tr><td>6.2.6</td><td>Closed and max patterns</td><td>Item merging, sub-itemset pruning, item skipping</td></tr>
 <tr><td>6.3</td><td>Interestingness</td><td>Lift, χ², all_conf, max_conf, Kulc, cosine, IR</td></tr>
 </table></div>
+</section>
 
+<section>
 <h2 id="s61">6.1 Basic concepts</h2>
 <details id="d6-1-1"><summary>Definitions you must know exactly</summary><div class="in">
 <ul>
@@ -105,7 +72,9 @@ confidence(A ⇒ B) = P(B | A)             = count(A ∪ B) / count(A)</div>
 <li><b>Maximal sets lose counts.</b> You know {a₂,a₄₅} and {a₈,a₅₅} are frequent but not their supports.</li>
 </ul>
 <p class="ref">Han et al., §6.1.2, Eq. (6.5) and Example 6.2; Zaki &amp; Meira, Ch. 9 “Summarizing Itemsets”, §9.1 “Maximal and Closed Frequent Itemsets”. Notes: 17/09/26.</p></div></details>
+</section>
 
+<section>
 <h2 id="s62">6.2 Frequent itemset mining methods</h2>
 <details id="d6-2-1"><summary>6.2.1 Apriori: the algorithm and the Apriori property</summary><div class="in">
 <p><b>Apriori property:</b> all non-empty subsets of a frequent itemset must also be frequent. <b>Why:</b> adding an item to an itemset cannot raise its support, so if I fails min_sup then I ∪ {A} fails too. This is <b>antimonotonicity</b>: if a set fails a test, all its supersets fail.</p>
@@ -236,7 +205,9 @@ Not closed:  I4:2 (same as {I2,I4}),  I5:2 and {I1,I5}:2 and {I2,I5}:2 (same as 
 Maximal (3): {I2,I4}:2   {I1,I2,I3}:2   {I1,I2,I5}:2</div>
 <p>13 frequent → 9 closed → 3 maximal. Notice that {I1,I3}:4 is closed but not maximal (its superset I1I2I3 is frequent).</p>
 <p class="ref">Han et al., §6.2.6 “Mining Closed and Max Patterns”; Zaki &amp; Meira, Ch. 9, §9.2 “Mining Maximal Frequent Itemsets: GenMax Algorithm” and §9.3 “Mining Closed Frequent Itemsets: Charm Algorithm”; Tan et al., section “Compact Representation of Frequent Itemsets”.</p></div></details>
+</section>
 
+<section>
 <h2 id="s63">6.3 Which patterns are interesting?</h2>
 <details id="d6-3-1"><summary>6.3.1 Strong rules can be misleading (Example 6.7)</summary><div class="in">
 <p>10,000 transactions: 6000 contain games, 7500 contain videos, 4000 contain both. With min_sup = 30% and min_conf = 60%, the rule <b>game ⇒ video</b> [support 40%, confidence 66%] is strong. But P(video) = 75%, higher than 66%, so buying games actually <i>lowers</i> the chance of buying videos. Confidence ignores the base rate of B. Interestingness can be subjective (user-judged) or objective (statistics-based); objective measures help weed out uninteresting rules.</p>
@@ -284,7 +255,9 @@ IR(A,B)       = |sup(A) − sup(B)| / (sup(A) + sup(B) − sup(A∪B))</div>
 <p class="ans">Book recommendation: use Kulczynski together with the imbalance ratio.</p>
 <p><b>Game and video, all measures</b> (computed here from the book’s counts): all_conf = 0.40/0.75 = 0.53; max_conf = 4000/6000 = 0.67; Kulc = (0.67 + 0.53)/2 = 0.60; cosine = 0.40/√(0.60 × 0.75) = 0.60; IR = |0.60 − 0.75|/(0.60 + 0.75 − 0.40) = 0.16.</p>
 <p class="ref">Han et al., §6.3.3 “A Comparison of Pattern Evaluation Measures”, Eqs. 6.9–6.13, Examples 6.10–6.11, Table 6.9; Zaki &amp; Meira, Ch. 12 “Pattern and Rule Assessment”, §12.1 “Rule and Pattern Assessment Measures”; Tan et al., section “Evaluation of Association Patterns”.</p></div></details>
+</section>
 
+<section>
 <h2 id="prac">Practice and exam toolkit</h2>
 <details id="d-exercises"><summary>Book Exercise 6.6 solved (Apriori, FP-growth and a rule metarule)</summary><div class="in">
 <p>Five transactions, min_sup = 60% (count 3), min_conf = 80%: T100 {M,O,N,K,E,Y}, T200 {D,O,N,K,E,Y}, T300 {M,A,K,E}, T400 {M,U,C,K,Y}, T500 {C,O,O,K,I,E}.</p>
@@ -309,7 +282,7 @@ C3: only {K,E,O} survives pruning (KEM needs EM, KMY needs MY, and so on)
 <li>Trusting confidence alone: report lift or Kulc when asked whether a rule is interesting.</li>
 </ul>
 <p><b>Exam routine:</b> (1) convert min_sup percentage to a count; (2) list C₁ and counts, then L₁; (3) join, prune, count for each level, stating why each pruned candidate was removed; (4) stop when C<sub>k</sub> or L<sub>k</sub> is empty; (5) for rules, list every non-empty proper subset and its confidence, then mark the strong ones.</p>
-<p class="deep">Solved past-paper answers: <a href="../solves.html#a7">Closed and maximal</a> · <a href="../solves.html#a8">Rules from an itemset</a> · <a href="../solves.html#a9">Apriori</a>. All of them: <a href="../solves.html">dwm-solves page</a>.</p></div></details>
+<p class="deep">Solved past-paper answers: <a href="../solves.html#a7">Closed and maximal</a> · <a href="../solves.html#a8">Rules from an itemset</a> · <a href="../solves.html#a9">Apriori</a>. All of them: <a href="../solves.html">solved past papers</a>.</p></div></details>
 
 <details id="d-formulas"><summary>Formula sheet</summary><div class="in">
 <div class="f">support(A⇒B) = count(A∪B)/|D|        confidence = count(A∪B)/count(A)
@@ -320,7 +293,9 @@ confidence(s'⇒l−s') ≤ confidence(s⇒l−s)  for s' ⊂ s
 lift = P(A∪B)/(P(A)P(B))      χ² = Σ (o − e)²/e
 Kulc = ½(P(A|B)+P(B|A))       IR = |sup(A)−sup(B)| / (sup(A)+sup(B)−sup(A∪B))
 support from closed sets: max support among closed supersets</div></div></details>
+</section>
 
+<section>
 <h2 id="refs">References</h2>
 <ul>
 <li>Han, J., Kamber, M., &amp; Pei, J. <em>Data Mining: Concepts and Techniques</em>, 3rd ed., Morgan Kaufmann, 2012. Ch. 6 “Mining Frequent Patterns, Associations, and Correlations: Basic Concepts and Methods”, §6.1–§6.4 and Exercises 6.1–6.9 (pp. 243–276). Chapter 7 (advanced pattern mining) is outside your syllabus.</li>
@@ -328,6 +303,8 @@ support from closed sets: max support among closed supersets</div></div></detail
 <li>Tan, P.-N., Steinbach, M., Karpatne, A., &amp; Kumar, V. <em>Introduction to Data Mining</em>, 2nd ed. Chapter “Association Analysis: Basic Concepts and Algorithms” (Ch. 4 in the Global edition, Ch. 5 in the 2021 US edition). Section titles above are from memory of the book; check them against your edition.</li>
 <li>Original papers named in the book: Agrawal &amp; Srikant, 1994 (Apriori); Han, Pei &amp; Yin, 2000 (FP-growth); Zaki, 2000 (Eclat).</li>
 </ul>
+</section>
+
 <div class="pager"><a class="btn" href="ch4.html">&larr; Chapter 4</a><a class="btn" href="../summary.html">Summary</a><a class="btn" href="../solves.html">Solved past papers</a><span></span></div>
 </main>
 <script>

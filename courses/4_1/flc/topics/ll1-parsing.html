@@ -1,56 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-course="flc" data-page="ll1-parsing" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deep Dive: Top-Down &amp; LL(1) Parsing</title>
-<style>
-:root{--bg:#fafaf7;--card:#fff;--tx:#1d2330;--mut:#5b6475;--ac:#2f5bd8;--acbg:#e9efff;--bd:#dfe3ea;--tip:#fff6dc;--tipbd:#e8c766;--code:#f1f3f7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--card:#1c2029;--tx:#e8eaf0;--mut:#9aa3b5;--ac:#8fb0ff;--acbg:#26304a;--bd:#2c3240;--tip:#2e2a18;--tipbd:#8a7430;--code:#252a35;color-scheme:dark}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:110px}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding:8px 12px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-.bar{display:flex;align-items:center;gap:10px;max-width:860px;margin:auto}
-.back{display:inline-flex;padding:8px 14px;border-radius:999px;background:var(--ac);color:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
-.bar b{font-size:14px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-nav{display:flex;gap:6px;overflow-x:auto;max-width:860px;margin:8px auto 0;padding-bottom:4px}
-nav a{flex:none;padding:4px 11px;border-radius:999px;background:var(--acbg);color:var(--ac);text-decoration:none;font-size:13px;font-weight:600}
-main{max-width:860px;margin:auto;padding:16px 14px 60px}
-h1{font-size:1.7rem;line-height:1.25;margin:8px 0}
-.lead{color:var(--mut);margin:0 0 14px}
-section{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 16px 6px;margin:16px 0}
-h2{font-size:1.25rem;margin:0 0 8px}
-h3{font-size:1rem;margin:14px 0 4px;color:var(--ac)}
-.w{font-size:12px;font-weight:600;color:var(--mut);margin-left:6px}
-ul,ol{padding-left:20px;margin:6px 0 12px}
-li{margin:3px 0}
-code{background:var(--code);padding:1px 6px;border-radius:5px;font:0.92em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
-pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:8px 0 12px}
-.tip{background:var(--tip);border-left:4px solid var(--tipbd);padding:8px 12px;border-radius:8px;margin:10px 0 14px;font-size:15px}
-.scroll{overflow-x:auto;margin:8px 0 14px}
-table{border-collapse:collapse;font-size:14px;min-width:100%}
-th,td{border:1px solid var(--bd);padding:5px 9px;text-align:left;vertical-align:top}
-th{background:var(--acbg)}
-details{border:1px solid var(--bd);border-radius:8px;padding:6px 12px;margin:8px 0 12px}
-summary{cursor:pointer;font-weight:600}
-.refs{border-top:1px dashed var(--bd);margin-top:10px;padding:8px 0;font-size:13.5px;color:var(--mut)}
-footer{font-size:13px;color:var(--mut);padding:10px 0}
-@media (min-width:700px){main{padding:24px 20px 80px}h1{font-size:2.1rem}}
-</style>
-</head>
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+<link rel="stylesheet" href="../../../../assets/css/study-4.1.css">
+<script src="../../../../assets/js/theme.js" defer></script></head>
 <body>
-<header>
-<div class="bar"><a class="back" href="../summary.html" aria-label="Back to the summary page">← Back to summary</a><b>Deep dive · top-down &amp; LL(1) parsing</b></div>
-<nav><a href="#role">Role</a><a href="#fix">Grammar fixes</a><a href="#ff">FIRST/FOLLOW</a><a href="#table">LL(1) table</a><a href="#exam">Exam Q2(b)</a><a href="#q3">Q3(c)</a><a href="#err">Error recovery</a><a href="#theory">Theory Q&amp;A</a><a href="#prac">Practice</a></nav>
-</header>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="../summary.html">← Summary</a>
+ <nav class="nav" aria-label="On this page"><a href="#role">Role</a><a href="#fix">Grammar fixes</a><a href="#ff">FIRST/FOLLOW</a><a href="#table">LL(1) table</a><a href="#exam">Exam Q2(b)</a><a href="#q3">Q3(c)</a><a href="#err">Error recovery</a><a href="#theory">Theory Q&amp;A</a><a href="#prac">Practice</a></nav>
+ <div class="end"><span data-theme-switch></span></div>
+</div>
 <main>
+<p class="kicker">Deep dive · top-down &amp; LL(1) parsing</p>
 <h1>Top-Down Parsing &amp; LL(1)</h1>
-<p class="lead">Slides 364–428: the parser’s role, ambiguity, left factoring, left recursion, FIRST/FOLLOW, the predictive parsing table and error recovery. It also solves every LL(1) question from your five papers (Q2b, 7 marks), the “make this grammar suitable for top-down parsing” question (Q3c) and the Q1 theory questions. Textbook: Aho, Lam, Sethi, Ullman, <i>Compilers: Principles, Techniques, and Tools</i> (Dragon Book, 2nd ed.), Ch. 4.</p>
+<p class="sub">Slides 364–428: the parser’s role, ambiguity, left factoring, left recursion, FIRST/FOLLOW, the predictive parsing table and error recovery. It also solves every LL(1) question from your five papers (Q2b, 7 marks), the “make this grammar suitable for top-down parsing” question (Q3c) and the Q1 theory questions. Textbook: Aho, Lam, Sethi, Ullman, <i>Compilers: Principles, Techniques, and Tools</i> (Dragon Book, 2nd ed.), Ch. 4.</p>
 
 <section id="role">
 <h2>1. The role of the parser</h2>
+<p class="read"><b>Read:</b> Dragon Book §4.1 “Introduction” (§4.1.1 role of the parser, §4.1.3 syntax error handling); §4.2 “Context-Free Grammars”; §4.4 “Top-Down Parsing”. Louden Ch. 3–4.</p>
 <ul>
 <li>The <b>syntax analyzer</b> gets tokens from the lexer, checks that the token string is generated by the grammar (a CFG), builds the parse tree/AST and reports syntax errors with recovery. It cannot catch re-declaration, use before initialization or type mismatch (semantic phase). It checks the <b>structural correctness</b> of the program: brackets, statement shape, operator nesting.</li>
 <li><b>Why CFG, not regular expressions:</b> nesting (balanced brackets, if-else) needs a stack. Every regular language is context-free, not conversely. Tokens are the terminals of the grammar; attributes stay in the symbol table.</li>
@@ -63,11 +34,11 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 <tr><td>Advantages</td><td>simple, hand-coded or table, good error messages</td><td>more powerful (larger grammar class), earlier error detection, tool-generated</td></tr>
 <tr><td>Disadvantages</td><td>weaker class; grammar must be rewritten</td><td>tables are large and hard to build by hand</td></tr>
 </table></div>
-<div class="refs"><b>Read:</b> Dragon Book §4.1 “Introduction” (§4.1.1 role of the parser, §4.1.3 syntax error handling); §4.2 “Context-Free Grammars”; §4.4 “Top-Down Parsing”. Louden Ch. 3–4.</div>
 </section>
 
 <section id="fix">
 <h2>2. Making a grammar suitable for top-down parsing</h2>
+<p class="read"><b>Read:</b> Dragon Book §4.3 “Writing a Grammar” (§4.3.2 eliminating ambiguity, §4.3.3 elimination of left recursion, §4.3.4 left factoring).</p>
 <p>Top-down parsers loop forever on left recursion, cannot pick between alternatives with a shared prefix, and fail on ambiguity. So transform the grammar first <span class="w">slides 380–415</span>:</p>
 <h3>A. Ambiguity</h3>
 <p>Remove by <b>disambiguating rules</b> (precedence, left associativity) without changing the grammar, or by <b>rewriting</b> with one non-terminal per precedence level: <code>E → E+T | T; T → T*F | F; F → (E) | id</code> (higher precedence deeper in the tree). Dangling else: match each <code>else</code> with the nearest unmatched <code>then</code>.</p>
@@ -78,7 +49,6 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 <h3>D. Indirect left recursion <span class="w">slide 410</span></h3>
 <p>Order the non-terminals A₁…Aₙ. For i = 1..n: for each j &lt; i substitute the productions of Aⱼ into Aᵢ → Aⱼγ; then remove the immediate left recursion of Aᵢ. Example <code>S → AA | 0; A → SS | 1</code>: S has none. Substitute S in A: <code>A → AAS | 0S | 1</code>; remove: <code>A → 0SA′ | 1A′; A′ → ASA′ | ε</code>. Final: <code>S → AA | 0; A → 0SA′ | 1A′; A′ → ASA′ | ε</code>.</p>
 <div class="tip"><b>Order of work:</b> ambiguity → left recursion → left factoring, then compute FIRST/FOLLOW and check the LL(1) conditions. Left recursion elimination can create a common prefix, so check for factoring afterwards.</div>
-<div class="refs"><b>Read:</b> Dragon Book §4.3 “Writing a Grammar” (§4.3.2 eliminating ambiguity, §4.3.3 elimination of left recursion, §4.3.4 left factoring).</div>
 </section>
 
 <section id="ff">
@@ -212,6 +182,7 @@ $              $          accept</pre>
 
 <section id="err">
 <h2>7. Syntax error recovery <span class="w">slides 423–428; Fall 2024, Spring 2023</span></h2>
+<p class="read"><b>Read:</b> Dragon Book §4.1.3 “Syntax Error Handling”, §4.1.4 “Error-Recovery Strategies”, §4.4.5 “Error Recovery in Predictive Parsing”. Slide references: GeeksforGeeks “error-detection-recovery-compiler”; TutorialsPoint “compiler_design_error_recovery”.</p>
 <div class="scroll"><table>
 <tr><th>Strategy</th><th>How it works</th><th>Suitable when</th><th>Pros / cons</th></tr>
 <tr><td><b>Panic mode</b></td><td>discard tokens until a <b>synchronizing token</b> (<code>;</code>, <code>}</code>, <code>end</code>); in LL(1) a non-terminal’s sync set is FOLLOW(A) (a blank table cell then pops A)</td><td>errors are rare, statements end with clear delimiters</td><td>+ simple, cannot loop forever; − may skip a lot and miss further errors</td></tr>
@@ -220,7 +191,6 @@ $              $          accept</pre>
 <tr><td><b>Global correction</b></td><td>find a minimal sequence of insertions, deletions and changes giving a valid program</td><td>theory, tiny inputs</td><td>+ best repair; − too slow and complex for real compilers</td></tr>
 </table></div>
 <p><b>Lexical errors</b> are different: the lexer cannot match a pattern (illegal character, misspelled keyword). It deletes characters (panic mode), inserts, replaces or transposes one character.</p>
-<div class="refs"><b>Read:</b> Dragon Book §4.1.3 “Syntax Error Handling”, §4.1.4 “Error-Recovery Strategies”, §4.4.5 “Error Recovery in Predictive Parsing”. Slide references: GeeksforGeeks “error-detection-recovery-compiler”; TutorialsPoint “compiler_design_error_recovery”.</div>
 </section>
 
 <section id="theory">

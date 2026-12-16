@@ -1,88 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-course="dwm" data-page="summary" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Data Mining &amp; Warehousing: Exam Overview</title>
-<style>
-:root{--bg:#f6f7f4;--surface:#fff;--ink:#1d2421;--muted:#55605b;--line:#d9ded8;--accent:#1f6f5c;--accent-soft:#e1f0eb;--warn:#fff4d6;--warn-ink:#5c4400;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--surface:#1a211f;--ink:#e6ebe8;--muted:#a1ada7;--line:#2c3733;--accent:#6fcfb3;--accent-soft:#1d3a32;--warn:#3a3114;--warn-ink:#f1dc9b}}
-:root[data-theme="dark"]{--bg:#121715;--surface:#1a211f;--ink:#e6ebe8;--muted:#a1ada7;--line:#2c3733;--accent:#6fcfb3;--accent-soft:#1d3a32;--warn:#3a3114;--warn-ink:#f1dc9b}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,"Iowan Old Style","Times New Roman",serif}
-h1,h2,h3,.ui{font-family:"Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;padding:8px 14px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-.btn{font:600 14px "Trebuchet MS",system-ui,sans-serif;color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-decoration:none;cursor:pointer;min-height:40px;display:inline-flex;align-items:center}
-.btn:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.sp{flex:1}
-main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
-h1{font-size:1.8rem;line-height:1.2;margin:.4em 0 .2em}
-.lead{color:var(--muted);margin:0 0 14px}
-nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
-nav.toc a{font:600 14px "Trebuchet MS",system-ui,sans-serif;text-decoration:none;color:var(--ink);background:var(--accent-soft);border-radius:999px;padding:8px 14px}
-section{margin:0 0 22px}
-section>h2{font-size:1.35rem;margin:0 0 4px;color:var(--accent)}
-.book{font-size:.88rem;color:var(--muted);margin:0 0 10px;font-style:italic}
-details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0}
-summary{cursor:pointer;padding:12px 14px;font:600 1rem "Trebuchet MS",system-ui,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:10px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--accent);font-size:1.3rem;line-height:1}
-details[open]>summary::after{content:"\2212"}
-.in{padding:2px 14px 14px;border-top:1px solid var(--line)}
-.in p{margin:.6em 0}
-ul{padding-left:1.15em;margin:.5em 0}li{margin:.25em 0}
-.ref{font-size:.82rem;color:var(--muted);border-left:3px solid var(--accent);padding-left:8px;margin:.8em 0 0;font-style:italic}
-.f{font:.9rem/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--accent-soft);border-radius:6px;padding:8px 10px;margin:.5em 0;overflow-x:auto;white-space:pre}
-.tip{background:var(--warn);color:var(--warn-ink);border-radius:8px;padding:8px 10px;margin:.7em 0;font-size:.92rem}
-.tw{overflow-x:auto;margin:.6em 0}
-table{border-collapse:collapse;min-width:100%;font-size:.9rem}
-th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
-th{background:var(--accent-soft)}
-footer{color:var(--muted);font-size:.85rem;margin-top:30px}
-.deepgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:0 0 22px}
-.card{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 12px}
-.card b{display:block;font:600 .98rem "Trebuchet MS",system-ui,sans-serif;color:var(--accent)}
-.card span{display:block;font-size:.85rem;color:var(--muted);line-height:1.4;margin-top:2px}
-.deepbtn{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
-.deep{font:600 .88rem "Trebuchet MS",system-ui,sans-serif;margin:.8em 0 0}
-.deep a{color:var(--accent)}
-h2.hub{font-size:1.2rem;margin:0 0 4px;color:var(--accent)}
-.sub{font-size:.9rem;color:var(--muted);margin:0 0 10px}
-</style>
-</head>
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+<link rel="stylesheet" href="../../../assets/css/study-4.1.css">
+<script src="../../../assets/js/theme.js" defer></script></head>
 <body>
-<div class="bar">
-  <a class="btn" href="/" aria-label="Back to home page">&larr; Back</a>
-  <span class="sp"></span>
-  <button class="btn" id="all" type="button">Expand all</button>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="solves.html">Solved papers →</a>
+ <a class="back" href="theory.html">Theory answers →</a>
+ <nav class="nav" aria-label="On this page"><a href="#library">Deep dives</a><a href="#c1">Ch 1</a><a href="#c2">Ch 2</a><a href="#c3">Ch 3</a><a href="#c4">Ch 4</a><a href="#c6">Ch 6</a></nav>
+ <div class="end"><button class="btn" id="all" type="button">Expand all</button><span data-theme-switch></span></div>
 </div>
 <main>
 <h1>Data Mining &amp; Warehousing: Exam Overview</h1>
-<p class="lead">Chapters 1, 2, 3, 4 and 6 in one revision page. Source book: Han, Kamber &amp; Pei, <em>Data Mining: Concepts and Techniques</em>, 3rd ed. (Morgan Kaufmann), with extra points from Tan et al., Zaki &amp; Meira, and Kimball &amp; Ross marked “Other books”. “Notes” means your handwritten class notes. Each chapter and topic links to a full deep-dive page; every chapter ends with an exam checklist of what you must be able to do.</p>
-<nav class="toc" aria-label="Chapters">
-<a href="#deep">Deep dives</a><a href="solves.html">Past papers solved</a><a href="theory.html">Theory answers</a><a href="#c1">Ch 1</a><a href="#c2">Ch 2</a><a href="#c3">Ch 3</a><a href="#c4">Ch 4</a><a href="#c6">Ch 6</a>
-</nav>
-<h2 class="hub" id="deep">Deep dives</h2>
+<p class="sub">Chapters 1, 2, 3, 4 and 6 in one revision page. Source book: Han, Kamber &amp; Pei, <em>Data Mining: Concepts and Techniques</em>, 3rd ed. (Morgan Kaufmann), with extra points from Tan et al., Zaki &amp; Meira, and Kimball &amp; Ross marked “Other books”. “Notes” means your handwritten class notes. Each chapter and topic links to a full deep-dive page; every chapter ends with an exam checklist of what you must be able to do.</p>
+<section id="library">
+<h2>Deep-dive library</h2>
 <p class="sub">Full pages with worked examples, book exercises solved, and references.</p>
-<div class="deepgrid">
-<a class="card" href="topics/ch1.html"><b>Chapter 1 deep dive &rarr;</b><span>KDD steps, kinds of data and patterns, interestingness, issues</span></a>
-<a class="card" href="topics/ch2.html"><b>Chapter 2 deep dive &rarr;</b><span>Attribute types, statistics, quartile methods, distance measures</span></a>
-<a class="card" href="topics/ch3.html"><b>Chapter 3 deep dive &rarr;</b><span>Cleaning, χ², DWT, PCA, sampling, normalization</span></a>
-<a class="card" href="topics/ch4.html"><b>Chapter 4 deep dive &rarr;</b><span>Warehouse, cube, schemas, OLAP operations, indexing</span></a>
-<a class="card" href="topics/ch6.html"><b>Chapter 6 deep dive &rarr;</b><span>Apriori, FP-growth, Eclat, closed and maximal, lift</span></a>
-<a class="card" href="topics/apriori.html"><b>Apriori how-to &rarr;</b><span>Step-by-step tables from your notes, plus a calculator</span></a>
-<a class="card" href="topics/fpgrowth.html"><b>FP-growth how-to &rarr;</b><span>Tree, conditional bases and patterns, plus a calculator</span></a>
-<a class="card" href="solves.html"><b>Solved past papers &rarr;</b><span>Spring 2025, Fall 2024 and Spring 2024, question by question</span></a>
-<a class="card" href="theory.html"><b>Theory questions &rarr;</b><span>In-depth answers to every past-paper theory question, plus likely follow-ups</span></a>
+<div class="lib">
+<a href="topics/ch1.html"><b>Chapter 1 deep dive &rarr;</b><span>KDD steps, kinds of data and patterns, interestingness, issues</span></a>
+<a href="topics/ch2.html"><b>Chapter 2 deep dive &rarr;</b><span>Attribute types, statistics, quartile methods, distance measures</span></a>
+<a href="topics/ch3.html"><b>Chapter 3 deep dive &rarr;</b><span>Cleaning, χ², DWT, PCA, sampling, normalization</span></a>
+<a href="topics/ch4.html"><b>Chapter 4 deep dive &rarr;</b><span>Warehouse, cube, schemas, OLAP operations, indexing</span></a>
+<a href="topics/ch6.html"><b>Chapter 6 deep dive &rarr;</b><span>Apriori, FP-growth, Eclat, closed and maximal, lift</span></a>
+<a href="topics/apriori.html"><b>Apriori how-to &rarr;</b><span>Step-by-step tables from your notes, plus a calculator</span></a>
+<a href="topics/fpgrowth.html"><b>FP-growth how-to &rarr;</b><span>Tree, conditional bases and patterns, plus a calculator</span></a>
+<a href="solves.html"><b>Solved past papers &rarr;</b><span>Spring 2025, Fall 2024 and Spring 2024, question by question</span></a>
+<a href="theory.html"><b>Theory questions &rarr;</b><span>In-depth answers to every past-paper theory question, plus likely follow-ups</span></a>
 </div>
+</section>
 
 
 <section id="c1">
 <h2>Chapter 1: Introduction</h2>
-<p class="book">Han, Kamber &amp; Pei, Ch. 1 “Introduction”</p>
-<p class="deepbtn"><a class="btn" href="topics/ch1.html">Open the Chapter 1 deep dive &rarr;</a><a class="btn" href="topics/ch1.html#prac">Practice problems</a><a class="btn" href="solves.html#b5">Solved past-paper questions</a></p>
+<p class="read"><b>Read:</b> Han, Kamber &amp; Pei, Ch. 1 “Introduction”</p>
+<p class="dd"><a href="topics/ch1.html">Deep dive: Chapter 1 &rarr;</a><a href="topics/ch1.html#prac">Practice problems</a><a href="solves.html#b5">Solved past-paper questions</a></p>
 <details><summary>What data mining is, and the KDD steps</summary><div class="in">
 <p><b>Data mining</b> is extracting interesting patterns or knowledge from large amounts of data. <b>KDD</b> (Knowledge Discovery from Data) is the full process; data mining is one step of it.</p>
 <ol>
@@ -144,8 +100,8 @@ h2.hub{font-size:1.2rem;margin:0 0 4px;color:var(--accent)}
 
 <section id="c2">
 <h2>Chapter 2: Getting to Know Your Data</h2>
-<p class="book">Han, Kamber &amp; Pei, Ch. 2 “Getting to Know Your Data”</p>
-<p class="deepbtn"><a class="btn" href="topics/ch2.html">Open the Chapter 2 deep dive &rarr;</a><a class="btn" href="topics/ch2.html#prac">Practice problems</a><a class="btn" href="solves.html#a2">Solved past-paper questions</a></p>
+<p class="read"><b>Read:</b> Han, Kamber &amp; Pei, Ch. 2 “Getting to Know Your Data”</p>
+<p class="dd"><a href="topics/ch2.html">Deep dive: Chapter 2 &rarr;</a><a href="topics/ch2.html#prac">Practice problems</a><a href="solves.html#a2">Solved past-paper questions</a></p>
 <details><summary>Data objects and attribute types</summary><div class="in">
 <ul>
 <li><b>Data object:</b> an entity (row, sample, instance). <b>Attribute:</b> a characteristic (column, feature, dimension). A set of attributes describing an object is an attribute vector.</li>
@@ -223,8 +179,8 @@ Std dev  σ = √σ²   (use N−1 for a sample, to avoid bias)</div>
 
 <section id="c3">
 <h2>Chapter 3: Data Preprocessing</h2>
-<p class="book">Han, Kamber &amp; Pei, Ch. 3 “Data Preprocessing”</p>
-<p class="deepbtn"><a class="btn" href="topics/ch3.html">Open the Chapter 3 deep dive &rarr;</a><a class="btn" href="topics/ch3.html#prac">Practice problems</a><a class="btn" href="solves.html#a1">Solved past-paper questions</a></p>
+<p class="read"><b>Read:</b> Han, Kamber &amp; Pei, Ch. 3 “Data Preprocessing”</p>
+<p class="dd"><a href="topics/ch3.html">Deep dive: Chapter 3 &rarr;</a><a href="topics/ch3.html#prac">Practice problems</a><a href="solves.html#a1">Solved past-paper questions</a></p>
 <details><summary>Data quality and major tasks</summary><div class="in">
 <p><b>Quality dimensions:</b> accuracy, completeness (no missing values), consistency (same format and meaning), timeliness, believability, interpretability.</p>
 <p><b>Major tasks:</b> cleaning (fill missing values, smooth noise, remove outliers, resolve inconsistency), integration (merge sources), reduction (dimensionality and numerosity), transformation and discretization.</p>
@@ -321,8 +277,8 @@ Decimal scaling: v′ = v / 10ʲ  (smallest j so max|v′| &lt; 1)</div>
 
 <section id="c4">
 <h2>Chapter 4: Data Warehousing and Online Analytical Processing</h2>
-<p class="book">Han, Kamber &amp; Pei, Ch. 4 “Data Warehousing and Online Analytical Processing”</p>
-<p class="deepbtn"><a class="btn" href="topics/ch4.html">Open the Chapter 4 deep dive &rarr;</a><a class="btn" href="topics/ch4.html#prac">Practice problems</a><a class="btn" href="solves.html#a10">Solved past-paper questions</a></p>
+<p class="read"><b>Read:</b> Han, Kamber &amp; Pei, Ch. 4 “Data Warehousing and Online Analytical Processing”</p>
+<p class="dd"><a href="topics/ch4.html">Deep dive: Chapter 4 &rarr;</a><a href="topics/ch4.html#prac">Practice problems</a><a href="solves.html#a10">Solved past-paper questions</a></p>
 <details><summary>What a data warehouse is, and OLTP vs OLAP</summary><div class="in">
 <p>A data warehouse is a repository of information from multiple sources, stored under a unified schema, usually at one site. It is <b>not</b> just a big database. Its four properties:</p>
 <ul>
@@ -432,8 +388,8 @@ With hierarchies = Π (Lᵢ + 1),  i = 1..n
 
 <section id="c6">
 <h2>Chapter 6: Mining Frequent Patterns, Associations, and Correlations</h2>
-<p class="book">Han, Kamber &amp; Pei, Ch. 6 “Mining Frequent Patterns, Associations, and Correlations: Basic Concepts and Methods”</p>
-<p class="deepbtn"><a class="btn" href="topics/ch6.html">Open the Chapter 6 deep dive &rarr;</a><a class="btn" href="topics/ch6.html#prac">Practice problems</a><a class="btn" href="solves.html#a7">Solved past-paper questions</a><a class="btn" href="topics/apriori.html">Apriori how-to</a><a class="btn" href="topics/fpgrowth.html">FP-growth how-to</a></p>
+<p class="read"><b>Read:</b> Han, Kamber &amp; Pei, Ch. 6 “Mining Frequent Patterns, Associations, and Correlations: Basic Concepts and Methods”</p>
+<p class="dd"><a href="topics/ch6.html">Deep dive: Chapter 6 &rarr;</a><a href="topics/ch6.html#prac">Practice problems</a><a href="solves.html#a7">Solved past-paper questions</a><a href="topics/apriori.html">Apriori how-to</a><a href="topics/fpgrowth.html">FP-growth how-to</a></p>
 <details><summary>Basics: support, confidence, closed and maximal</summary><div class="in">
 <div class="f">support(A ⇒ B)    = P(A ∪ B) = count(A ∪ B) / total transactions
 confidence(A ⇒ B) = P(B | A)   = count(A ∪ B) / count(A)</div>

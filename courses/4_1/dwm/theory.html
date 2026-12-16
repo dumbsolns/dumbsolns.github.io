@@ -1,84 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-course="dwm" data-page="theory" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Theory Questions: In-Depth Answers</title>
-<style>
-:root{--bg:#f6f7f4;--surface:#fff;--ink:#1d2421;--muted:#55605b;--line:#d9ded8;--accent:#1f6f5c;--soft:#e1f0eb;--warn:#fff4d6;--warn-ink:#5c4400;--bad:#a33a2a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--surface:#1a211f;--ink:#e6ebe8;--muted:#a1ada7;--line:#2c3733;--accent:#6fcfb3;--soft:#1d3a32;--warn:#3a3114;--warn-ink:#f1dc9b;--bad:#f0a090}}
-:root[data-theme="dark"]{--bg:#121715;--surface:#1a211f;--ink:#e6ebe8;--muted:#a1ada7;--line:#2c3733;--accent:#6fcfb3;--soft:#1d3a32;--warn:#3a3114;--warn-ink:#f1dc9b;--bad:#f0a090}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,"Iowan Old Style","Times New Roman",serif}
-h1,h2,summary,.btn,nav a,label,input{font-family:"Trebuchet MS",system-ui,-apple-system,"Segoe UI",sans-serif}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;padding:8px 14px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-.btn{font-weight:600;font-size:14px;color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-decoration:none;cursor:pointer;min-height:40px;display:inline-flex;align-items:center}
-.btn:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.sp{flex:1}
-main{max-width:780px;margin:0 auto;padding:18px 16px 60px}
-h1{font-size:1.7rem;line-height:1.2;margin:.4em 0 .2em}
-h2{font-size:1.3rem;color:var(--accent);margin:28px 0 4px}
-.lead{color:var(--muted);margin:0 0 12px}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
-nav a{font-weight:600;font-size:14px;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:999px;padding:8px 14px}
-#q{width:100%;padding:10px 12px;font-size:1rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;margin:0 0 6px}
-#cnt{font:.85rem "Trebuchet MS",system-ui,sans-serif;color:var(--muted);margin:0 0 10px}
-details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0}
-summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px;line-height:1.4}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--accent);font-size:1.3rem;line-height:1}
-details[open]>summary::after{content:"\2212"}
-.tg{font:600 .72rem "Trebuchet MS",system-ui,sans-serif;color:var(--accent);margin-left:6px;white-space:nowrap}
-.in{padding:2px 14px 14px;border-top:1px solid var(--line)}
-.in p{margin:.6em 0}
-.short{background:var(--soft);border-radius:8px;padding:8px 10px}
-ul,ol{padding-left:1.15em;margin:.5em 0}li{margin:.3em 0}
-.fu{margin:.9em 0 0;font:600 .88rem "Trebuchet MS",system-ui,sans-serif;color:var(--accent)}
-.deep{font:600 .88rem "Trebuchet MS",system-ui,sans-serif;margin:.9em 0 0}
-.deep a{color:var(--accent)}
-.f{font:.85rem/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);border-radius:6px;padding:8px 10px;margin:.5em 0;overflow-x:auto;white-space:pre}
-.tip{background:var(--warn);color:var(--warn-ink);border-radius:8px;padding:8px 10px;margin:.7em 0;font-size:.92rem}
-.tw{overflow-x:auto;margin:.6em 0}
-table{border-collapse:collapse;min-width:100%;font-size:.86rem}
-th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
-th{background:var(--soft)}
-td.hl{background:var(--accent);color:var(--bg);font-weight:700}
-.dg{width:100%;max-width:560px;height:auto;display:block;margin:8px auto}
-.dg text{fill:var(--ink);font:12px "Trebuchet MS",system-ui,sans-serif}
-.dg .bx{fill:var(--soft);stroke:var(--accent);stroke-width:1.2}
-.dg .hi{fill:var(--accent);stroke:var(--accent)}
-.dg text.w{fill:var(--bg)}
-.dg text.s{font-size:10px}
-.dg text.m{fill:var(--muted)}
-.dg .ln{stroke:var(--accent);stroke-width:1.5;fill:none}
-.dg .gr{stroke:var(--line);stroke-width:1.2;fill:none}
-.dg .ar{stroke:var(--accent);stroke-width:1.5;fill:none;marker-end:url(#ar)}
-.dg .dsh{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3;fill:none}
-.dg .no{fill:none;stroke:var(--bad);stroke-width:1.5;stroke-dasharray:4 3}
-.dg .pt{fill:var(--accent)}
-.dg .out{fill:none;stroke:var(--bad);stroke-width:1.6}
-.cap{font:.8rem "Trebuchet MS",system-ui,sans-serif;color:var(--muted);text-align:center;margin:0 0 8px}
-.hide{display:none}
-</style>
-</head>
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+<link rel="stylesheet" href="../../../assets/css/study-4.1.css">
+<script src="../../../assets/js/theme.js" defer></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs></svg>
-<div class="bar">
-  <a class="btn" href="summary.html" aria-label="Back to the summary">&larr; Summary</a>
-  <a class="btn" href="solves.html" aria-label="Solved past papers">Solved papers</a>
-  <a class="btn" href="/" aria-label="Home page">Home</a>
-  <span class="sp"></span>
-  <button class="btn" id="all" type="button">Expand all</button>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="summary.html">← Summary</a>
+ <a class="back" href="solves.html">Solved papers →</a>
+ <nav class="nav" aria-label="On this page"><a href="#c1">Ch 1</a><a href="#c2">Ch 2</a><a href="#c3">Ch 3</a><a href="#c4">Ch 4</a><a href="#c6">Ch 6</a><a href="#x">Cross-chapter</a><a href="#gl">Glossary</a><a href="#refs">References</a></nav>
+ <div class="end"><button class="btn" id="all" type="button">Expand all</button><span data-theme-switch></span></div>
 </div>
 <main>
+<p class="kicker">Data Mining &amp; Warehousing · CSE 4141</p>
 <h1>Theory Questions: In-Depth Answers</h1>
-<p class="lead">Every theory question from your three past papers, plus the follow-up questions an examiner could ask on the same topic. Each answer starts with a <b>short answer</b> you can write in an exam, then goes deeper, with diagrams and a link to the matching deep-dive section. Tags such as <span class="tg">S25 2a</span> show where a question appeared (S25 = Spring 2025, F24 = Fall 2024, S24 = Spring 2024). Source book: Han, Kamber &amp; Pei, <em>Data Mining: Concepts and Techniques</em>, 3rd ed.</p>
+<p class="sub">Every theory question from your three past papers, plus the follow-up questions an examiner could ask on the same topic. Each answer starts with a <b>short answer</b> you can write in an exam, then goes deeper, with diagrams and a link to the matching deep-dive section. Tags such as <span class="tg">S25 2a</span> show where a question appeared (S25 = Spring 2025, F24 = Fall 2024, S24 = Spring 2024). Source book: Han, Kamber &amp; Pei, <em>Data Mining: Concepts and Techniques</em>, 3rd ed.</p>
 <input id="q" type="search" placeholder="Search questions, e.g. snowflake, outlier, bitmap" aria-label="Search the questions">
 <p id="cnt" aria-live="polite"></p>
-<nav aria-label="Chapters"><a href="#c1">Ch 1</a><a href="#c2">Ch 2</a><a href="#c3">Ch 3</a><a href="#c4">Ch 4</a><a href="#c6">Ch 6</a><a href="#x">Cross-chapter</a><a href="#gl">Glossary</a><a href="#refs">References</a></nav>
 
+<section>
 <h2 id="c1">Chapter 1: Introduction</h2>
 
 <details id="q11"><summary><span>What is data mining, why is the name a misnomer, and how does it relate to KDD?<span class="tg">Quiz 1</span></span></summary><div class="in">
@@ -218,7 +163,9 @@ td.hl{background:var(--accent);color:var(--bg);font-weight:700}
 <li><b>Where is data mining applied?</b> Business intelligence and Web search engines are core applications.</li>
 </ul>
 <p class="deep">Revise: <a href="topics/ch1.html#d1-5">§1.5 Technologies</a> · <a href="topics/ch1.html#d1-7">§1.7 Issues</a></p></div></details>
+</section>
 
+<section>
 <h2 id="c2">Chapter 2: Getting to Know Your Data</h2>
 
 <details id="q21"><summary><span>What are the types of attributes? Is “monthly sales volume” interval-scaled or ratio-scaled?<span class="tg">F24 1f · S24 1g</span></span></summary><div class="in">
@@ -315,7 +262,9 @@ td.hl{background:var(--accent);color:var(--bg);font-weight:700}
 <li><b>Use of proximity?</b> Clustering, outlier detection and nearest-neighbour classification.</li>
 </ul>
 <p class="deep">Revise: <a href="topics/ch2.html#d2-4-1">§2.4 Similarity</a> · <a href="topics/ch2.html#d2-4-5">Ordinal</a> · <a href="topics/ch2.html#d2-4-6">Mixed types</a></p></div></details>
+</section>
 
+<section>
 <h2 id="c3">Chapter 3: Data Preprocessing</h2>
 
 <details id="q31"><summary><span>Why is data preprocessing needed? Explain its major steps with an example.<span class="tg">S24 1c</span></span></summary><div class="in">
@@ -550,7 +499,9 @@ r(A,B) = Σ(aᵢ − Ā)(bᵢ − B̄) / (n σA σB),   −1 ≤ r ≤ +1</div>
 <li><b>Min-max problem?</b> A new value outside the old range causes an out-of-bounds error.</li>
 </ul>
 <p class="deep">Revise: <a href="topics/ch3.html#d3-5-1">§3.5 Normalization</a> · <a href="topics/ch3.html#d3-5-3">Discretization</a> · <a href="topics/ch3.html#d3-5-6">Concept hierarchies</a></p></div></details>
+</section>
 
+<section>
 <h2 id="c4">Chapter 4: Data Warehousing and OLAP</h2>
 
 <details id="q41"><summary><span>Define a data warehouse and explain its four features.</span></summary><div class="in">
@@ -848,7 +799,9 @@ two fact tables share the dimension tables time, item and location</div>
 <li><b>Can OLAP find hidden patterns by itself?</b> It shows summaries the user asks for; discovering unseen patterns is mining.</li>
 </ul>
 <p class="deep">Revise: <a href="topics/ch4.html#d4-3-3">§4.3.3–4.3.4</a></p></div></details>
+</section>
 
+<section>
 <h2 id="c6">Chapter 6: Frequent Patterns, Associations and Correlations</h2>
 
 <details id="q61"><summary><span>Define support, confidence, frequent itemset, association rule and strong rule.</span></summary><div class="in">
@@ -999,7 +952,9 @@ Pen,Ruler ⇒ Marker      2/2 = 100%   yes        Marker,Ruler ⇒ Pen   2/2 = 1
 <li><b>If the question fixes “A on the left, B on the right”?</b> Keep only rules that satisfy it; other items can be on either side.</li>
 </ul>
 <p class="deep">Revise: <a href="topics/ch6.html#d6-2-2">§6.2.2 Rule generation</a></p></div></details>
+</section>
 
+<section>
 <h2 id="x">Cross-chapter questions</h2>
 
 <details id="qx1"><summary><span>How do data warehousing, preprocessing and mining fit together in one project?</span></summary><div class="in">
@@ -1058,7 +1013,9 @@ Pen,Ruler ⇒ Marker      2/2 = 100%   yes        Marker,Ruler ⇒ Pen   2/2 = 1
 <tr><td>S24 3f</td><td>Three-tier design (Tesla)</td><td><a href="#q44">Chapter 4</a></td></tr>
 <tr><td>S25 1b, F24 1d, S24 1e</td><td>Closed and maximal itemsets (calculation and theory)</td><td><a href="#q63">Chapter 6</a></td></tr>
 </table></div></div></details>
+</section>
 
+<section>
 <h2 id="gl">Glossary: one-line definitions</h2>
 <details id="glossary"><summary><span>Rapid-fire definitions for revision</span></summary><div class="in">
 <div class="tw"><table>
@@ -1106,7 +1063,9 @@ Pen,Ruler ⇒ Marker      2/2 = 100%   yes        Marker,Ruler ⇒ Pen   2/2 = 1
 <tr><td>Lift</td><td>P(A ∪ B)/(P(A)P(B)), correlation measure</td></tr>
 <tr><td>Null-invariant</td><td>Not changed by transactions containing neither itemset</td></tr>
 </table></div></div></details>
+</section>
 
+<section>
 <h2 id="refs">References</h2>
 <ul>
 <li>Han, J., Kamber, M., &amp; Pei, J. <em>Data Mining: Concepts and Techniques</em>, 3rd ed., Morgan Kaufmann, 2012: Ch. 1 “Introduction”; Ch. 2 “Getting to Know Your Data”; Ch. 3 “Data Preprocessing”; Ch. 4 “Data Warehousing and Online Analytical Processing”; Ch. 6 “Mining Frequent Patterns, Associations, and Correlations: Basic Concepts and Methods”.</li>
@@ -1116,6 +1075,7 @@ Pen,Ruler ⇒ Marker      2/2 = 100%   yes        Marker,Ruler ⇒ Pen   2/2 = 1
 <li>Agrawal &amp; Srikant (1994), Apriori; Han, Pei &amp; Yin (2000), FP-growth; Zaki (2000), Eclat.</li>
 <li>Section numbers in the Han et al. links follow the 3rd edition; titles for the other books are from their contents pages or from memory, so check section numbers against your own copies.</li>
 </ul>
+</section>
 </main>
 <script>
 (function(){

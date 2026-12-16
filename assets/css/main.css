@@ -1,3 +1,77 @@
+/* ==========================================================================
+   Colour tokens
+   Dark is the default and is the navy page this site has always had.
+   Light follows the device (prefers-color-scheme) unless html[data-theme]
+   forces one: "dark" keeps the default, "light" switches to the light set.
+   Keep the two light blocks identical. reader.css uses the same tokens.
+   --hint is the outline of everything clickable (buttons, chips, switches,
+   cards); in the Legacy look it is the accent, as it was before part 4.
+   ========================================================================== */
+
+:root {
+    color-scheme: dark;
+    --bg: rgb(6, 18, 46);
+    --card: rgb(10, 27, 64);
+    --view: rgb(3, 10, 26);
+    --text: white;
+    --muted: rgba(255, 255, 255, 0.65);
+    --faint: rgba(255, 255, 255, 0.55);
+    --fainter: rgba(255, 255, 255, 0.4);
+    --link: white;
+    --link-hover: rgb(177, 231, 231);
+    --accent: rgb(177, 231, 231);
+    --on-accent: rgb(6, 18, 46);
+    --line: rgba(177, 231, 231, 0.3);
+    --dash: rgba(255, 255, 255, 0.2);
+    --shadow: rgba(0, 0, 0, 0.5);
+    --hint: #22d3ee;
+}
+
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+        color-scheme: light;
+        --bg: #f3f6fb;
+        --card: #ffffff;
+        --view: #dfe5f0;
+        --text: #0b1a3a;
+        --muted: #4a5878;
+        --faint: #56627f;
+        --fainter: #5a6684;
+        --link: #0a5c80;
+        --link-hover: #063f59;
+        --accent: #0a5c80;
+        --on-accent: #ffffff;
+        --line: #c9d5e8;
+        --dash: rgba(11, 26, 58, 0.25);
+        --shadow: rgba(11, 26, 58, 0.28);
+        --hint: #0891b2;
+    }
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f3f6fb;
+    --card: #ffffff;
+    --view: #dfe5f0;
+    --text: #0b1a3a;
+    --muted: #4a5878;
+    --faint: #56627f;
+    --fainter: #5a6684;
+    --link: #0a5c80;
+    --link-hover: #063f59;
+    --accent: #0a5c80;
+    --on-accent: #ffffff;
+    --line: #c9d5e8;
+    --dash: rgba(11, 26, 58, 0.25);
+    --shadow: rgba(11, 26, 58, 0.28);
+    --hint: #0891b2;
+}
+
+/* Legacy look (html[data-look="legacy"], drawn by theme.js on the pages that offer it) */
+:root[data-look="legacy"] {
+    --hint: var(--accent);
+}
+
 * {
     margin: 0px auto;
     font-family: sans-serif;
@@ -5,30 +79,30 @@
 }
 
 body {
-    background-color: rgb(6, 18, 46);
+    background-color: var(--bg);
 }
 
 a:link {
-    color: white;
+    color: var(--link);
     background-color: transparent;
     text-decoration: none;
 }
 
 a:visited {
     /* make it green later */
-    color: white;
+    color: var(--link);
     background-color: transparent;
     text-decoration: none;
 }
 
 a:hover {
-    color: rgb(177,231,231);
+    color: var(--link-hover);
     background-color: transparent;
     text-decoration: underline;
 }
 
 a:active {
-    color: rgb(177,231,231);
+    color: var(--link-hover);
     background-color: transparent;
     text-decoration: underline;
 }
@@ -40,7 +114,7 @@ a:active {
     font-weight: bold;
     font-style: italic;
     font-size: 69px;
-    color: white;
+    color: var(--text);
 }
 
 .semTitle {
@@ -48,7 +122,7 @@ a:active {
     font-weight: bold;
     font-style: italic;
     font-size: 55px;
-    color: white;
+    color: var(--text);
 }
 
 .gap {
@@ -61,7 +135,7 @@ a:active {
     /* font-weight: bold;
     font-style: italic; */
     font-size: 23px;
-    color: white;
+    color: var(--text);
 }
 
 .contents th {
@@ -70,7 +144,7 @@ a:active {
     /* font-weight: bold;
     font-style: italic; */
     font-size: 36px;
-    color: white;
+    color: var(--text);
 }
 
 /* Markdown index (extra/md-index.html) */
@@ -90,5 +164,1621 @@ a:active {
 
 .mdnote {
     font-size: 16px;
-    color: rgb(177,231,231);
+    color: var(--accent);
+}
+
+/* ==========================================================================
+   Book list (extra/Book_List.html): its own layout rules, scoped to
+   body.book-list so the other pages that use this sheet are not affected.
+   ========================================================================== */
+
+body.book-list *,
+body.book-list *::before,
+body.book-list *::after {
+    box-sizing: border-box;
+}
+
+body.book-list * {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html:has(body.book-list) {
+        scroll-behavior: smooth;
+    }
+}
+
+body.book-list {
+    line-height: 1.55;
+    padding: 0 20px 100px;
+    overflow-x: hidden;
+}
+
+body.book-list a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+body.book-list header {
+    padding-top: 56px;
+}
+
+body.book-list .subtitle-text {
+    text-align: center;
+    color: var(--muted);
+    font-size: 18px;
+    max-width: 640px;
+    margin: 18px auto 0;
+}
+
+body.book-list .toc {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 900px;
+    margin: 32px auto 0;
+}
+
+body.book-list .toc a {
+    margin: 0;
+    display: inline-block;
+    padding: 8px 18px;
+    border: 1px solid var(--hint);
+    border-radius: 999px;
+    font-size: 15px;
+}
+
+body.book-list .toc a:hover {
+    border-color: var(--hint);
+    background-color: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+body.book-list .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 72px;
+}
+
+body.book-list .subTitle {
+    text-align: center;
+    font-weight: bold;
+    font-style: italic;
+    font-size: 32px;
+    color: var(--text);
+    margin-top: 44px;
+    margin-bottom: 18px;
+}
+
+body.book-list .section > .subTitle:first-of-type {
+    margin-top: 28px;
+}
+
+body.book-list .table-scroll {
+    overflow-x: auto;
+    margin: 0 auto;
+}
+
+body.book-list table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 700px;
+    margin: 0 auto;
+}
+
+body.book-list .contents th,
+body.book-list table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+    vertical-align: top;
+}
+
+body.book-list .contents th {
+    border-bottom: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    white-space: nowrap;
+}
+
+body.book-list table td {
+    text-align: center;
+    font-size: 16px;
+    color: color-mix(in srgb, var(--text) 92%, transparent);
+    transition: background-color 0.15s ease;
+}
+
+body.book-list tbody tr:hover td {
+    background-color: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+body.book-list .book-cell {
+    text-align: left;
+    font-weight: 600;
+}
+
+body.book-list .tag {
+    display: inline-block;
+    margin: 2px;
+    padding: 3px 10px;
+    border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+    border-radius: 999px;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+body.book-list .empty-state {
+    text-align: center;
+    padding: 28px 20px;
+    color: var(--faint);
+    font-style: italic;
+    font-size: 17px;
+    border: 1px dashed var(--dash);
+    border-radius: 10px;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+body.book-list .future-list {
+    max-width: 560px;
+    margin: 0 auto;
+    text-align: left;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+body.book-list .future-list li {
+    margin: 0;
+}
+
+body.book-list .future-list ol {
+    list-style-type: lower-alpha;
+    margin-top: 6px;
+    margin-bottom: 6px;
+}
+
+body.book-list footer {
+    text-align: center;
+    color: var(--fainter);
+    font-size: 14px;
+    padding: 72px 0 24px;
+}
+
+@media (max-width: 720px) {
+    body.book-list .headTitle {
+        font-size: 38px;
+    }
+
+    body.book-list .semTitle {
+        font-size: 27px;
+    }
+
+    body.book-list .subTitle {
+        font-size: 21px;
+    }
+
+    body.book-list .subtitle-text {
+        font-size: 16px;
+    }
+
+    body.book-list .contents {
+        font-size: 15px;
+    }
+
+    body.book-list .contents th {
+        font-size: 14px;
+        padding: 10px 8px;
+    }
+
+    body.book-list table td {
+        font-size: 14px;
+        padding: 10px 8px;
+    }
+
+    body.book-list .toc a {
+        font-size: 13px;
+        padding: 6px 14px;
+    }
+
+    body.book-list .gap {
+        font-size: 32px;
+    }
+
+    body.book-list .section {
+        padding-top: 48px;
+    }
+}
+
+/* Home link on the plain pages (Templates, archive, markdown index, Book list):
+   Home on the left, the theme switch on the right */
+body .homelink {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 16px 0 16px;
+    text-align: left;
+}
+
+body .homelink a {
+    display: inline-block;
+    margin: 0;
+    padding: 6px 13px;
+    border: 1px solid var(--hint);
+    border-radius: 8px;
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+body .homelink a:hover,
+body .homelink a:focus-visible {
+    background-color: var(--accent);
+    color: var(--on-accent);
+    text-decoration: none;
+}
+
+/* ==========================================================================
+   Theme switch. assets/js/theme.js draws it into <span data-theme-switch>;
+   the span itself takes no space, so the switch is laid out by its bar
+   (on Book List and md-index the span is a box of its own, see below).
+   On the pages whose <html> carries data-look, theme.js also draws the
+   Legacy | Modern switch into the same span, before the theme switch.
+   ========================================================================== */
+
+[data-theme-switch] {
+    display: contents;
+}
+
+.theme-switch {
+    display: inline-flex;
+    flex: none;
+    margin: 0;
+    border: 1px solid var(--hint);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.theme-switch button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--accent);
+    font: 600 13px/1 sans-serif;
+    cursor: pointer;
+}
+
+.theme-switch button + button {
+    border-left: 1px solid color-mix(in srgb, var(--hint) 45%, transparent);
+}
+
+.theme-switch button:hover {
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.theme-switch button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.theme-switch button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+}
+
+.theme-switch svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.theme-switch--labels button {
+    width: auto;
+    padding: 0 12px;
+}
+
+/* Book List and md-index: Home on the left; the look switch and the theme switch on the right,
+   kept together (theme.js draws both into the one span), so on a narrow screen they move to a
+   second row together */
+body .homelink {
+    flex-wrap: wrap;
+    row-gap: 10px;
+}
+
+body .homelink [data-theme-switch] {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    margin: 0 0 0 auto; /* not "0 auto" from the * rule at the top, which would centre it */
+}
+
+/* Beside the Home button the switch is exactly as tall as that button
+   (15px x 1.3 line + 12px padding + 2px border = 33.5px), so the row does not grow */
+body .homelink a + [data-theme-switch] .theme-switch button {
+    height: 31.5px;
+}
+
+/* ==========================================================================
+   Look switch (Legacy | Modern). assets/js/theme.js draws it next to the theme
+   switch on pages whose <html> carries data-look. It reuses the switch styles.
+   ========================================================================== */
+
+.look-switch button {
+    width: auto;
+    padding: 0 12px;
+}
+
+/* phones: the theme switch keeps its icons only, so both switches share one row */
+.ts-label {
+    display: inline;
+}
+
+@media (max-width: 560px) {
+    body.home .home-bar .theme-switch--labels:not(.look-switch) button {
+        width: 34px;
+        padding: 0;
+    }
+
+    body.home .home-bar .theme-switch--labels:not(.look-switch) .ts-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .look-switch button {
+        padding: 0 10px;
+    }
+}
+
+/* ==========================================================================
+   Home page (index.html): its own layout rules, scoped to body.home so the
+   other pages that use this sheet are not affected.
+   ========================================================================== */
+
+body.home *,
+body.home *::before,
+body.home *::after {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body.home {
+    padding: 0 20px 72px;
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+body.home a:focus-visible,
+body.home button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* top row: the look switch and the theme switch, with words. The height is reserved (16px + the
+   36px switches), so the page does not jump down when theme.js draws them. The CSE 2103 pages
+   (body.home too) put their buttons on the left of the same row. */
+body.home .home-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    min-height: 52px;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding-top: 16px;
+}
+
+body.home .headTitle {
+    padding: 20px 0 34px;
+    font-size: clamp(36px, 10vw, 69px);
+    line-height: 1.15;
+}
+
+/* sections, stacked */
+body.home .home-main {
+    display: grid;
+    gap: 22px;
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+body.home .home-card {
+    padding: 22px 24px 26px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+}
+
+body.home .home-card h2 {
+    margin-bottom: 6px;
+    color: var(--accent);
+    font-size: 26px;
+    line-height: 1.25;
+}
+
+body.home .home-intro {
+    margin-bottom: 18px;
+}
+
+body.home .home-sub {
+    max-width: 72ch;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+body.home .home-sub + .home-sub {
+    margin-top: 6px;
+}
+
+body.home .home-semester {
+    margin: 22px 0 10px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+body.home .home-intro + .home-semester,
+body.home .notes-picker > .home-semester:first-child {
+    margin-top: 0;
+}
+
+/* course and lab cards */
+body.home .home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+}
+
+body.home .home-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 16px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+}
+
+body.home .home-name {
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.3;
+}
+
+body.home .home-name a:link,
+body.home .home-name a:visited {
+    color: var(--accent);
+}
+
+body.home .home-name a:hover {
+    color: var(--link-hover);
+}
+
+body.home .home-code {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+body.home .home-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+body.home .home-actions {
+    margin-top: 18px;
+}
+
+body.home .home-intro + .home-links {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+body.home a.home-btn:link,
+body.home a.home-btn:visited {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 4px 12px;
+    border: 1px solid var(--hint);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+}
+
+body.home a.home-btn:hover,
+body.home a.home-btn:focus-visible {
+    background: var(--accent);
+    color: var(--on-accent);
+    text-decoration: none;
+}
+
+/* class notes: the plain list (no JavaScript), then the chips and cards library.js builds */
+body.home .notes-picker ul:not(.cards) {
+    padding-left: 22px;
+}
+
+body.home .notes-picker li {
+    margin: 3px 0;
+}
+
+body.home .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+body.home .chip {
+    min-height: 36px;
+    padding: 5px 16px;
+    border: 1px solid var(--hint);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+body.home .chip:hover {
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+body.home .chip[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+body.home .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+}
+
+body.home a.note-card:link,
+body.home a.note-card:visited {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    height: 100%;
+    padding: 12px 14px;
+    border: 1px solid color-mix(in srgb, var(--hint) 55%, var(--line));
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.12s, transform 0.12s, box-shadow 0.12s;
+}
+
+body.home .note-card strong {
+    font-size: 16px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+body.home .note-card span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+body.home a.note-card:hover,
+body.home a.note-card:focus-visible {
+    border-color: var(--hint);
+    color: var(--text);
+    text-decoration: none;
+}
+
+body.home a.note-card:hover strong,
+body.home a.note-card:focus-visible strong {
+    color: var(--accent);
+}
+
+@media (hover: hover) {
+    body.home a.note-card:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 14px color-mix(in srgb, var(--shadow) 35%, transparent);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.home a.note-card:link,
+    body.home a.note-card:visited {
+        transition: none;
+    }
+
+    body.home a.note-card:hover {
+        transform: none;
+    }
+}
+
+body.home .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+    body.home {
+        padding: 0 12px 56px;
+    }
+
+    body.home .home-card {
+        padding: 16px 14px 20px;
+        border-radius: 12px;
+    }
+
+    body.home .home-card h2 {
+        font-size: 22px;
+    }
+
+    body.home .headTitle {
+        padding-bottom: 24px;
+    }
+}
+
+/* ==========================================================================
+   CSE 2103 pages (archive/cse2103/*.html, Templates/Semester.html): body.home.codes.
+   tools/build-cse2103.py writes them from archive/cse2103/questions.json.
+   They reuse the home page blocks (title, cards, buttons) and add a bar with
+   buttons and the question list.
+   ========================================================================== */
+
+/* the bar (the home page's, see above): buttons on the left (Home, back), the switches on the right */
+body.codes .bar-gap {
+    flex: 1 1 auto;
+}
+
+body.codes a.bar-btn:link,
+body.codes a.bar-btn:visited {
+    min-height: 36px;
+}
+
+body.codes .home-kicker {
+    padding-top: 22px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+body.codes .headTitle {
+    padding-top: 8px;
+    font-size: clamp(34px, 8vw, 56px);
+}
+
+/* the question list: number | summary | same as */
+body.codes .q-list {
+    display: grid;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+}
+
+body.codes .q {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr) minmax(150px, 240px);
+    gap: 6px 16px;
+    align-items: start;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+}
+
+body.codes .q-head {
+    padding-top: 0;
+    padding-bottom: 0;
+    border-color: transparent;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+body.codes a.q-no:link,
+body.codes a.q-no:visited {
+    color: var(--accent);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+body.codes a.q-sum:link,
+body.codes a.q-sum:visited {
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+body.codes a.q-sum:hover {
+    color: var(--accent);
+}
+
+/* "Same as" in front of the links: on wide screens the header row says it, so the word is kept
+   for screen readers only (the header row is hidden from them); phones show it */
+body.codes .q-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+body.codes .q-same ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0;
+    list-style: none;
+}
+
+body.codes .q-same a:link,
+body.codes .q-same a:visited {
+    display: inline-block;
+    padding: 2px 10px;
+    border: 1px solid var(--hint);
+    border-radius: 999px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+body.codes .q-same a:hover,
+body.codes .q-same a:focus-visible {
+    background: var(--accent);
+    color: var(--on-accent);
+    text-decoration: none;
+}
+
+body.codes .q-none {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* phones: number, summary, then "Same as" with its links, stacked */
+@media (max-width: 640px) {
+    body.codes .q {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.codes .q-head {
+        display: none;
+    }
+
+    body.codes .q-same {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px 10px;
+    }
+
+    body.codes .q-label {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip-path: none;
+        color: var(--muted);
+        font-size: 13px;
+    }
+}
+
+/* ==========================================================================
+   Legacy look: html[data-look="legacy"] (the default: no choice saved, no
+   JavaScript). It restyles the same markup to look like the original site:
+   one plain page, centred columns, big text links, no card frames. It follows
+   the theme switch like the rest (dark is the original navy).
+   Only the look changes; every link, chip and switch still works.
+   ========================================================================== */
+
+html[data-look="legacy"] body.home .headTitle {
+    padding: 70px 0;
+    font-size: clamp(38px, 10vw, 69px);
+}
+
+html[data-look="legacy"] body.home .home-main {
+    display: block;
+    max-width: 1100px;
+}
+
+html[data-look="legacy"] body.home .home-card {
+    margin-bottom: 80px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    text-align: center;
+}
+
+html[data-look="legacy"] body.home .home-card h2 {
+    margin-bottom: 22px;
+    color: var(--text);
+    font-size: 36px;
+}
+
+html[data-look="legacy"] body.home .home-sub {
+    max-width: 30ch;
+    margin: 0 auto;
+    color: var(--text);
+    font-size: 23px;
+    line-height: 1.3;
+}
+
+html[data-look="legacy"] body.home .home-sub + .home-sub {
+    margin-top: 23px;
+}
+
+html[data-look="legacy"] body.home .home-intro {
+    margin-bottom: 40px;
+}
+
+html[data-look="legacy"] body.home .home-semester {
+    margin: 40px 0 10px;
+    color: var(--text);
+    font-size: 28px;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+html[data-look="legacy"] body.home .home-kicker {
+    color: var(--text);
+    font-size: 23px;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* course and lab cards become table rows: name | code | links (labs: code | name | links) */
+html[data-look="legacy"] body.home .home-grid {
+    display: block;
+}
+
+html[data-look="legacy"] body.home .home-item {
+    display: grid;
+    grid-template-columns: 2fr 1fr 2fr;
+    gap: 0 24px;
+    align-items: center;
+    padding: 14px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+html[data-look="legacy"] body.home #labs .home-item {
+    grid-template-columns: 1fr 2fr 1fr;
+}
+
+html[data-look="legacy"] body.home #labs .home-code {
+    order: -1;
+}
+
+html[data-look="legacy"] body.home .home-name,
+html[data-look="legacy"] body.home .home-code {
+    color: var(--text);
+    font-size: 23px;
+    font-weight: normal;
+}
+
+html[data-look="legacy"] body.home .home-name a:link,
+html[data-look="legacy"] body.home .home-name a:visited {
+    color: var(--link);
+}
+
+html[data-look="legacy"] body.home .home-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+}
+
+html[data-look="legacy"] body.home .home-main a.home-btn:link,
+html[data-look="legacy"] body.home .home-main a.home-btn:visited {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    color: var(--link);
+    font-size: 23px;
+    font-weight: normal;
+}
+
+html[data-look="legacy"] body.home .home-main a.home-btn:hover,
+html[data-look="legacy"] body.home .home-main a.home-btn:focus-visible {
+    background: transparent;
+    color: var(--link-hover);
+    text-decoration: underline;
+}
+
+html[data-look="legacy"] body.home .home-actions {
+    margin-top: 28px;
+}
+
+/* the notes selector: semesters as plain words, notes as a bulleted list of links */
+html[data-look="legacy"] body.home .chips {
+    justify-content: center;
+    gap: 28px;
+    margin-bottom: 18px;
+}
+
+html[data-look="legacy"] body.home .chip {
+    min-height: 0;
+    padding: 2px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 28px;
+}
+
+html[data-look="legacy"] body.home .chip:hover {
+    color: var(--text);
+}
+
+html[data-look="legacy"] body.home .chip[aria-pressed="true"] {
+    background: transparent;
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+html[data-look="legacy"] body.home .cards {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding-left: 1.2em;
+    list-style: disc;
+    color: var(--text);
+    text-align: left;
+}
+
+html[data-look="legacy"] body.home .cards li {
+    margin: 4px 0;
+}
+
+html[data-look="legacy"] body.home a.note-card:link,
+html[data-look="legacy"] body.home a.note-card:visited {
+    display: inline;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--link);
+}
+
+html[data-look="legacy"] body.home a.note-card:hover,
+html[data-look="legacy"] body.home a.note-card:focus-visible {
+    transform: none;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+html[data-look="legacy"] body.home .note-card strong {
+    font-size: 23px;
+    font-weight: normal;
+}
+
+html[data-look="legacy"] body.home a.note-card:hover strong {
+    color: var(--link-hover);
+}
+
+html[data-look="legacy"] body.home .note-card span {
+    display: none;
+}
+
+html[data-look="legacy"] body.home .notes-picker ul:not(.cards) {
+    width: fit-content;
+    margin: 0 auto;
+    font-size: 23px;
+    text-align: left;
+}
+
+/* CSE 2103 question lists: the old three-column table */
+html[data-look="legacy"] body.codes .headTitle {
+    padding: 16px 0 60px;
+    font-size: clamp(32px, 8vw, 55px);
+}
+
+html[data-look="legacy"] body.codes .q-list {
+    gap: 0;
+}
+
+html[data-look="legacy"] body.codes .q {
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 0 24px;
+    align-items: center;
+    padding: 14px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 23px;
+    text-align: center;
+}
+
+html[data-look="legacy"] body.codes .q-head {
+    padding-bottom: 18px;
+    color: var(--text);
+    font-size: 30px;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+html[data-look="legacy"] body.codes a.q-no:link,
+html[data-look="legacy"] body.codes a.q-no:visited,
+html[data-look="legacy"] body.codes a.q-sum:link,
+html[data-look="legacy"] body.codes a.q-sum:visited {
+    color: var(--link);
+    font-weight: normal;
+}
+
+html[data-look="legacy"] body.codes .q-same ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+html[data-look="legacy"] body.codes .q-same a:link,
+html[data-look="legacy"] body.codes .q-same a:visited {
+    padding: 0;
+    border: 0;
+    color: var(--link);
+    font-size: 23px;
+    font-weight: normal;
+}
+
+html[data-look="legacy"] body.codes .q-same a:hover {
+    background: transparent;
+    color: var(--link-hover);
+    text-decoration: underline;
+}
+
+html[data-look="legacy"] body.codes .q-none {
+    color: var(--text);
+    font-size: 23px;
+}
+
+/* legacy on phones: one column, smaller words */
+@media (max-width: 640px) {
+    html[data-look="legacy"] body.home .home-item,
+    html[data-look="legacy"] body.home #labs .home-item,
+    html[data-look="legacy"] body.codes .q {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+        padding: 12px 0;
+    }
+
+    html[data-look="legacy"] body.home .home-name,
+    html[data-look="legacy"] body.home .home-code,
+    html[data-look="legacy"] body.home .home-sub,
+    html[data-look="legacy"] body.home .home-main a.home-btn:link,
+    html[data-look="legacy"] body.home .home-main a.home-btn:visited,
+    html[data-look="legacy"] body.home .note-card strong,
+    html[data-look="legacy"] body.codes .q,
+    html[data-look="legacy"] body.codes .q-same a:link,
+    html[data-look="legacy"] body.codes .q-same a:visited,
+    html[data-look="legacy"] body.codes .q-none {
+        font-size: 19px;
+    }
+
+    html[data-look="legacy"] body.home .home-card h2 {
+        font-size: 30px;
+    }
+
+    html[data-look="legacy"] body.home .chip {
+        font-size: 22px;
+    }
+
+    html[data-look="legacy"] body.codes .q-same {
+        justify-content: center;
+    }
+
+    html[data-look="legacy"] body.codes .q-same ul {
+        flex-direction: row;
+        gap: 4px 14px;
+    }
+}
+
+/* ==========================================================================
+   Book List (extra/Book_List.html) and md-index (extra/md-index.html): the two looks.
+   Legacy is how these pages looked before part 4 (plus a smaller md-index title on
+   phones); Modern is cards like the home page. Both come from the same HTML: the
+   Book List cells carry their column as a class, md-index has body.md-index.
+   ========================================================================== */
+
+/* Legacy: the outlines these pages had before part 4 */
+html[data-look="legacy"] .theme-switch button + button {
+    border-left-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+html[data-look="legacy"] body.book-list .toc a {
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+html[data-look="legacy"] body.book-list .toc a:hover {
+    border-color: var(--accent);
+}
+
+/* Legacy md-index on phones: the title was wider than the screen; now as big as Book List's */
+@media (max-width: 720px) {
+    html[data-look="legacy"] body.md-index .headTitle {
+        font-size: 38px;
+    }
+}
+
+/* ---------------------------------------------------------------- Modern: both pages */
+html[data-look="modern"] body .homelink {
+    max-width: 1040px;
+    margin: 16px auto 0;
+}
+
+html[data-look="modern"] :is(body.book-list, body.md-index) .headTitle {
+    padding: 20px 0 8px;
+    font-size: clamp(36px, 10vw, 69px);
+    line-height: 1.15;
+}
+
+/* ---------------------------------------------------------------- Modern: Book list */
+html[data-look="modern"] body.book-list * {
+    font-family: sans-serif;
+}
+
+html[data-look="modern"] body.book-list {
+    padding: 0 20px 72px;
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+html[data-look="modern"] body.book-list header {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding-top: 8px;
+}
+
+html[data-look="modern"] body.book-list .subtitle-text {
+    max-width: 720px;
+    margin: 12px auto 0;
+    font-size: 16px;
+}
+
+html[data-look="modern"] body.book-list .toc {
+    gap: 8px;
+    max-width: 1040px;
+    margin: 26px auto 0;
+}
+
+html[data-look="modern"] body.book-list .toc a:link,
+html[data-look="modern"] body.book-list .toc a:visited {
+    padding: 6px 14px;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+html[data-look="modern"] body.book-list .toc a:hover,
+html[data-look="modern"] body.book-list .toc a:focus-visible {
+    background: var(--accent);
+    color: var(--on-accent);
+    text-decoration: none;
+}
+
+/* one card per subject */
+html[data-look="modern"] body.book-list main {
+    display: grid;
+    gap: 22px;
+    max-width: 1040px;
+    margin: 34px auto 0;
+}
+
+html[data-look="modern"] body.book-list .section {
+    max-width: none;
+    margin: 0;
+    padding: 22px 24px 26px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+    scroll-margin-top: 16px;
+}
+
+html[data-look="modern"] body.book-list .semTitle {
+    margin: 0;
+    color: var(--text);
+    font-size: 26px;
+    font-style: normal;
+    line-height: 1.25;
+    text-align: left;
+}
+
+html[data-look="modern"] body.book-list .subTitle {
+    margin: 22px 0 10px;
+    color: var(--text);
+    font-size: 18px;
+    font-style: normal;
+    line-height: 1.3;
+    text-align: left;
+}
+
+html[data-look="modern"] body.book-list .section > .subTitle:first-of-type {
+    margin-top: 14px;
+}
+
+html[data-look="modern"] body.book-list :is(.semTitle, .subTitle) a:link,
+html[data-look="modern"] body.book-list :is(.semTitle, .subTitle) a:visited {
+    color: var(--accent);
+}
+
+html[data-look="modern"] body.book-list .contents {
+    margin: 0;
+    font-size: 16px;
+    text-align: left;
+}
+
+/* the books: each table row becomes a card (the cells carry their column as a class) */
+html[data-look="modern"] body.book-list .table-scroll {
+    overflow: visible;
+    margin: 0;
+}
+
+html[data-look="modern"] body.book-list table {
+    display: block;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+}
+
+html[data-look="modern"] body.book-list thead {
+    display: none;
+}
+
+html[data-look="modern"] body.book-list tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+}
+
+html[data-look="modern"] body.book-list tbody tr {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 0;
+    padding: 12px 14px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+}
+
+html[data-look="modern"] body.book-list table td {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: left;
+}
+
+/* no row tint on the cards: only the background, as a rule with ":hover" in it outranks
+   the column rules below and would change the card while the mouse is on it */
+html[data-look="modern"] body.book-list tbody tr:hover td {
+    background: none;
+}
+
+html[data-look="modern"] body.book-list table td:empty {
+    display: none;
+}
+
+/* the book's number in its list: accent and bold (answer M2) */
+html[data-look="modern"] body.book-list td.sl {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+html[data-look="modern"] body.book-list td.book-cell {
+    margin-bottom: 3px;
+    padding-right: 24px;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+html[data-look="modern"] body.book-list td.book-cell a:link,
+html[data-look="modern"] body.book-list td.book-cell a:visited {
+    color: var(--accent);
+}
+
+html[data-look="modern"] body.book-list td.ed::after {
+    content: " edition";
+}
+
+html[data-look="modern"] body.book-list td.by {
+    color: var(--text);
+}
+
+html[data-look="modern"] body.book-list td.with::before {
+    content: "with ";
+}
+
+html[data-look="modern"] body.book-list td.tags {
+    margin-top: 6px;
+}
+
+html[data-look="modern"] body.book-list td.more {
+    margin-top: 8px;
+}
+
+html[data-look="modern"] body.book-list td.more a:link,
+html[data-look="modern"] body.book-list td.more a:visited {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 3px 10px;
+    border: 1px solid var(--hint);
+    border-radius: 8px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+html[data-look="modern"] body.book-list td.more a:hover,
+html[data-look="modern"] body.book-list td.more a:focus-visible {
+    background: var(--accent);
+    color: var(--on-accent);
+    text-decoration: none;
+}
+
+/* tags are labels, not buttons: filled, no outline */
+html[data-look="modern"] body.book-list .tag {
+    margin: 2px 4px 2px 0;
+    padding: 2px 8px;
+    border: 0;
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: var(--accent);
+    font-size: 11px;
+}
+
+html[data-look="modern"] body.book-list .empty-state {
+    max-width: none;
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px dashed var(--dash);
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 15px;
+    font-style: normal;
+    text-align: left;
+}
+
+html[data-look="modern"] body.book-list footer {
+    padding: 40px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ---------------------------------------------------------------- Modern: markdown index */
+html[data-look="modern"] body.md-index {
+    padding: 0 20px 72px;
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+html[data-look="modern"] body.md-index .gap,
+html[data-look="modern"] body.md-index .contents > br {
+    display: none;
+}
+
+html[data-look="modern"] body.md-index .headTitle {
+    padding-bottom: 34px;
+}
+
+html[data-look="modern"] body.md-index .contents {
+    box-sizing: border-box;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 22px 24px 26px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+    font-size: 16px;
+    text-align: left;
+}
+
+html[data-look="modern"] body.md-index .mdnote {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+html[data-look="modern"] body.md-index .mdlist {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+    margin: 0;
+}
+
+html[data-look="modern"] body.md-index .mdlist li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+}
+
+html[data-look="modern"] body.md-index .mdlist li > a:link,
+html[data-look="modern"] body.md-index .mdlist li > a:visited {
+    margin: 0;
+    color: var(--accent);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* the "·" between the two links goes; "raw" becomes a small button */
+html[data-look="modern"] body.md-index .mdlist .alt {
+    margin: 0;
+    font-size: 0;
+}
+
+html[data-look="modern"] body.md-index .mdlist .alt a:link,
+html[data-look="modern"] body.md-index .mdlist .alt a:visited {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 3px 10px;
+    border: 1px solid var(--hint);
+    border-radius: 8px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    text-transform: capitalize;
+}
+
+html[data-look="modern"] body.md-index .mdlist .alt a:hover,
+html[data-look="modern"] body.md-index .mdlist .alt a:focus-visible {
+    background: var(--accent);
+    color: var(--on-accent);
+    text-decoration: none;
+}
+
+/* ---------------------------------------------------------------- Modern: phones */
+@media (max-width: 560px) {
+    html[data-look="modern"] :is(body.book-list, body.md-index) {
+        padding: 0 12px 56px;
+    }
+
+    html[data-look="modern"] body .homelink {
+        margin: 12px 4px 0;
+    }
+
+    html[data-look="modern"] :is(body.book-list .section, body.md-index .contents) {
+        padding: 16px 14px 20px;
+        border-radius: 12px;
+    }
+
+    html[data-look="modern"] body.book-list .semTitle {
+        font-size: 22px;
+    }
+
+    html[data-look="modern"] body.book-list .subTitle {
+        font-size: 17px;
+    }
+}
+
+/* ==========================================================================
+   Page transitions
+   Going from one page of this site to another fades the new page in and moves it up 8px, in
+   browsers that support cross-document view transitions. The others load the page as before.
+   The old page stays still underneath, so the screen never dips to the page colour.
+   Both pages have to opt in, and a page loads only its own sheet, so this block is the same in
+   main.css, study-3.2.css and study-4.1.css: change it in all three.
+   Under reduced motion neither page opts in, so nothing runs.
+   Changing the theme or the look on a page fades the same way, in 300ms and without the move:
+   theme.js runs the change as a view transition and marks it with html.vt-swap (under reduced
+   motion it changes at once). Clicks go through that fade to the page, so a second click
+   right after the first still lands.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation-duration: 200ms;
+    }
+
+    ::view-transition-old(root) {
+        animation: none;
+        mix-blend-mode: normal;
+    }
+
+    ::view-transition-new(root) {
+        animation: page-in 200ms ease-out both;
+        mix-blend-mode: normal;
+    }
+
+    @keyframes page-in {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+    }
+
+    html.vt-swap::view-transition-group(*),
+    html.vt-swap::view-transition-old(*),
+    html.vt-swap::view-transition-new(*) {
+        animation-duration: 300ms;
+    }
+
+    html.vt-swap::view-transition-new(root) {
+        animation: swap-in 300ms ease both;
+    }
+
+    html.vt-swap::view-transition {
+        pointer-events: none;
+    }
+
+    @keyframes swap-in {
+        from {
+            opacity: 0;
+        }
+    }
 }

@@ -1,68 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-course="flc" data-page="summary" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CSE4129 Formal Languages &amp; Compilers: Exam Summary</title>
-<style>
-:root{--bg:#fafaf7;--card:#fff;--tx:#1d2330;--mut:#5b6475;--ac:#2f5bd8;--acbg:#e9efff;--bd:#dfe3ea;--tip:#fff6dc;--tipbd:#e8c766;--code:#f1f3f7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--card:#1c2029;--tx:#e8eaf0;--mut:#9aa3b5;--ac:#8fb0ff;--acbg:#26304a;--bd:#2c3240;--tip:#2e2a18;--tipbd:#8a7430;--code:#252a35;color-scheme:dark}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:110px;height:auto}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding:8px 12px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-.bar{display:flex;align-items:center;gap:10px;max-width:860px;margin:auto}
-.back{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--ac);color:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
-.back:hover{opacity:.9}
-.bar b{font-size:14px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-nav{display:flex;gap:6px;overflow-x:auto;max-width:860px;margin:8px auto 0;padding-bottom:4px}
-nav a{flex:none;padding:4px 11px;border-radius:999px;background:var(--acbg);color:var(--ac);text-decoration:none;font-size:13px;font-weight:600}
-main{max-width:860px;margin:auto;padding:16px 14px 60px}
-h1{font-size:1.7rem;line-height:1.25;margin:8px 0}
-.lead{color:var(--mut);margin:0 0 18px}
-section{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 16px 6px;margin:16px 0}
-h2{font-size:1.25rem;margin:0 0 4px;line-height:1.3}
-.src{font-size:12.5px;color:var(--mut);margin:0 0 10px}
-h3{font-size:1rem;margin:16px 0 4px;color:var(--ac)}
-ul{padding-left:20px;margin:6px 0 12px}
-li{margin:3px 0}
-code,.m{background:var(--code);padding:1px 6px;border-radius:5px;font:0.92em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
-.tip{background:var(--tip);border-left:4px solid var(--tipbd);padding:8px 12px;border-radius:8px;margin:10px 0 14px;font-size:15px}
-.scroll{overflow-x:auto;margin:8px 0 14px}
-table{border-collapse:collapse;font-size:14px;min-width:100%}
-th,td{border:1px solid var(--bd);padding:5px 9px;text-align:left;vertical-align:top}
-th{background:var(--acbg)}
-.refs{border-top:1px dashed var(--bd);margin-top:10px;padding:8px 0;font-size:13.5px;color:var(--mut)}
-.refs b{color:var(--tx)}
-footer{font-size:13px;color:var(--mut);padding:10px 0}
-@media (min-width:700px){main{padding:24px 20px 80px}h1{font-size:2.1rem}}
-.dive{margin:10px 0 14px;padding:10px 12px;border-radius:10px;background:var(--acbg);font-size:14.5px}
-.dive b{color:var(--ac)}
-.dive a{color:var(--ac);font-weight:600;text-decoration:none;white-space:nowrap}
-.dive a:hover{text-decoration:underline}
-.grid{display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0 14px}
-.grid a{display:block;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;text-decoration:none;color:var(--tx);background:var(--bg)}
-.grid a b{display:block;color:var(--ac);font-size:15px}
-.grid a span{font-size:13px;color:var(--mut)}
-@media (min-width:600px){.grid{grid-template-columns:1fr 1fr}}
-</style>
-</head>
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+<link rel="stylesheet" href="../../../assets/css/study-4.1.css">
+<script src="../../../assets/js/theme.js" defer></script></head>
 <body>
-<header>
-  <div class="bar"><a class="back" href="/" aria-label="Back to home page">← Back</a><b>CSE4129 · FLC exam overview</b></div>
-  <nav aria-label="Sections">
-    <a href="#intro">1 Intro</a><a href="#lex">2 Lexical</a><a href="#basics">3 Languages &amp; RE</a><a href="#fa">4 Automata</a><a href="#cfg">5 CFG</a><a href="#pda">6 PDA</a><a href="#syn">7 Parsing</a><a href="#sem">8 Semantic/SDT</a><a href="#opt">9 Optimization</a><a href="#gen">10 Code Gen</a><a href="#cheat">Cheat sheet</a><a href="#dives">Deep dives</a>
-  </nav>
-</header>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="solves.html">Solved papers →</a>
+ <nav class="nav" aria-label="On this page"><a href="#library">Deep dives</a><a href="#intro">1 Intro</a><a href="#lex">2 Lexical</a><a href="#basics">3 Languages &amp; RE</a><a href="#fa">4 Automata</a><a href="#cfg">5 CFG</a><a href="#pda">6 PDA</a><a href="#syn">7 Parsing</a><a href="#sem">8 Semantic/SDT</a><a href="#opt">9 Optimization</a><a href="#gen">10 Code Gen</a><a href="#cheat">Cheat sheet</a></nav>
+ <div class="end"><span data-theme-switch></span></div>
+</div>
 <main>
+<p class="kicker">CSE4129 · FLC exam overview</p>
 <h1>Formal Languages &amp; Compilers: Exam Overview</h1>
-<p class="lead">Summary of all 500 slides, in the order taught: theory of computation first (automata, grammars, PDA), then the compiler phases front to back.</p>
+<p class="sub">Summary of all 500 slides, in the order taught: theory of computation first (automata, grammars, PDA), then the compiler phases front to back.</p>
 
-<section id="dives">
-<h2>Deep dives (one page per topic)</h2>
+<section id="library">
+<h2>Deep-dive library</h2>
 <p>Each page has the full method, worked examples, the past-paper questions on that topic, textbook references and practice problems. <a href="solves.html">All past-paper solutions on one page</a> is the quick-answer version.</p>
-<div class="grid">
+<div class="lib">
 <a href="topics/regular-expressions.html"><b>Regular expressions</b><span>Syntax, laws, building REs, Thompson, lexer patterns</span></a>
 <a href="topics/dfa-design.html"><b>DFA design &amp; RE → DFA</b><span>Design method, patterns, Q4d answers</span></a>
 <a href="topics/automata-conversions.html"><b>Automata conversions</b><span>ε-NFA → NFA → DFA, minimization</span></a>
@@ -77,7 +37,8 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 
 <section id="intro">
 <h2>1. Introduction &amp; Compiler Architecture</h2>
-<p class="src">Slides 3–22</p>
+<p class="read"><b>Read:</b> Slides 3–22 · Aho, Lam, Sethi, Ullman, <i>Compilers: Principles, Techniques, and Tools</i> (Dragon Book, 2nd ed.), Ch. 1 “Introduction” (Language Processors; The Structure of a Compiler).</p>
+<p class="dd"><a href="topics/what-why-how.html#t1">Deep dive: What · Why · How: language processing system &amp; compiler structure →</a></p>
 <ul>
 <li><b>Compiler</b> translates the whole source program into target code (object code); an <b>interpreter</b> translates and executes one statement at a time.</li>
 <li><b>Language processing system:</b> preprocessor (macros, file inclusion) → compiler → assembly → <b>assembler</b> (object file) → <b>linker</b> (merges object files, resolves references) → <b>loader</b> (puts executable in memory).</li>
@@ -86,12 +47,12 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 <li><b>Phases and tools:</b> Lexical (RE → NFA → DFA, tool FLEX) · Syntax (CFG/BNF, LL/LR/SLR/LALR, tool Bison) · Semantic (syntax-directed translation) · Intermediate code (3-address code) · Optimizer (loop optimization, register allocation, peephole) · Code generator.</li>
 <li><b>Symbol table and error handler</b> interact with every phase. Errors by phase: lexical (invalid token), syntax (missing <code>;</code>, unmatched parentheses), semantic (undeclared variable, type mismatch), intermediate (division by constant zero).</li>
 </ul>
-<div class="refs"><b>Read:</b> Aho, Lam, Sethi, Ullman, <i>Compilers: Principles, Techniques, and Tools</i> (Dragon Book, 2nd ed.), Ch. 1 “Introduction” (Language Processors; The Structure of a Compiler).</div>
 </section>
 
 <section id="lex">
 <h2>2. Lexical Analysis &amp; Symbol Tables</h2>
-<p class="src">Slides 25–31, 285–291</p>
+<p class="read"><b>Read:</b> Slides 25–31, 285–291 · Dragon Book Ch. 3 “Lexical Analysis” (The Role of the Lexical Analyzer; Specification of Tokens; Recognition of Tokens); Ch. 2 “A Simple Syntax-Directed Translator” (Symbol Tables). Also Louden, <i>Compiler Construction: Principles and Practice</i>, Ch. 2 “Scanning”.</p>
+<p class="dd"><a href="topics/regular-expressions.html#lex">Deep dive: Regular expressions in the lexer →</a><a href="topics/regular-expressions.html">full RE page</a></p>
 <ul>
 <li>The lexer converts a character stream to a token stream, strips whitespace/comments, expands macros, and relates errors to line numbers. The parser calls “get next token” on demand.</li>
 <li><b>Token</b> = abstract unit (id, keyword, operator, constant, punctuation). <b>Lexeme</b> = the actual character sequence matched. <b>Pattern</b> = the rule describing a token's lexemes (usually a regular expression).</li>
@@ -100,13 +61,12 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 <li><b>Symbol table:</b> stores name, type, scope, etc. for each identifier; built during analysis, used by all phases. Implementations: list, binary search tree, <b>hash table</b> (most common). Operations: <code>insert</code>, <code>lookup(symbol)</code> (returns 0 if absent), plus scope handling.</li>
 <li><b>Static (lexical) scoping:</b> search current block, then enclosing blocks, then global. <b>Dynamic scoping:</b> search current block then calling functions.</li>
 </ul>
-<div class="refs"><b>Read:</b> Dragon Book Ch. 3 “Lexical Analysis” (The Role of the Lexical Analyzer; Specification of Tokens; Recognition of Tokens); Ch. 2 “A Simple Syntax-Directed Translator” (Symbol Tables). Also Louden, <i>Compiler Construction: Principles and Practice</i>, Ch. 2 “Scanning”.</div>
-<div class="dive"><b>Go deeper:</b> <a href="topics/regular-expressions.html#lex">Regular expressions in the lexer</a> · <a href="topics/regular-expressions.html">full RE page</a></div>
 </section>
 
 <section id="basics">
 <h2>3. Formal Language Basics &amp; Regular Expressions</h2>
-<p class="src">Slides 32–38</p>
+<p class="read"><b>Read:</b> Slides 32–38 · Hopcroft, Motwani, Ullman (HMU), <i>Introduction to Automata Theory, Languages, and Computation</i> (3rd ed.), Ch. 1 “Automata: The Methods and the Madness” (alphabets, strings, languages) and Ch. 3 “Regular Expressions and Languages”. Sipser, <i>Introduction to the Theory of Computation</i>, Ch. 1 “Regular Languages” (§1.3 Regular Expressions).</p>
+<p class="dd"><a href="topics/regular-expressions.html">Deep dive: Regular expressions →</a><a href="topics/dfa-design.html">DFA design &amp; RE → DFA</a><span>Regular expressions: laws, building REs, past-paper Q4b</span></p>
 <ul>
 <li><b>Alphabet Σ:</b> finite non-empty set of symbols. <b>String:</b> finite sequence of symbols; <code>|w|</code> = length; <code>|ε| = 0</code>.</li>
 <li><b>Prefix/suffix</b> (proper = not the whole string). <b>Concatenation</b> <code>xy</code>. <b>Σ*</b> = all strings including ε (Kleene star); <b>Σ⁺</b> = all non-empty strings.</li>
@@ -115,13 +75,12 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 <li>Regular languages are closed under union and concatenation (and star). A language is regular iff some finite automaton accepts it.</li>
 <li>Useful identities: <code>Rε = R</code>, <code>R+∅ = R</code>, <code>L(1∅) = ∅</code>. Examples: all strings = <code>(0+1)*</code>; start with 11 = <code>11(0+1)*</code>; end with 00 = <code>(0+1)*00</code>; even length = <code>((0+1)(0+1))*</code>; exactly one 1 = <code>0*10*</code>.</li>
 </ul>
-<div class="refs"><b>Read:</b> Hopcroft, Motwani, Ullman (HMU), <i>Introduction to Automata Theory, Languages, and Computation</i> (3rd ed.), Ch. 1 “Automata: The Methods and the Madness” (alphabets, strings, languages) and Ch. 3 “Regular Expressions and Languages”. Sipser, <i>Introduction to the Theory of Computation</i>, Ch. 1 “Regular Languages” (§1.3 Regular Expressions).</div>
-<div class="dive"><b>Go deeper:</b> <a href="topics/regular-expressions.html">Regular expressions</a> (laws, building REs, past-paper Q4b) · <a href="topics/dfa-design.html">DFA design &amp; RE → DFA</a></div>
 </section>
 
 <section id="fa">
 <h2>4. Finite Automata: DFA, NFA, ε-NFA, Minimization</h2>
-<p class="src">Slides 39–284</p>
+<p class="read"><b>Read:</b> Slides 39–284 · HMU Ch. 2 “Finite Automata” (DFA, NFA, “Finite Automata with Epsilon-Transitions”, equivalence of DFA and NFA) and Ch. 4 “Properties of Regular Languages” (§4.4 Equivalence and Minimization of Automata). Sipser Ch. 1 “Regular Languages” (§1.1 Finite Automata, §1.2 Nondeterminism). Dragon Book §3.7 “From Regular Expressions to Automata”.</p>
+<p class="dd"><a href="topics/automata-conversions.html">Deep dive: Automata conversions &amp; minimization →</a><a href="topics/dfa-design.html">DFA design</a></p>
 <h3>DFA</h3>
 <ul>
 <li><b>5-tuple (Q, Σ, δ, q₀, F):</b> states, alphabet, transition function δ: Q×Σ→Q, start state, final states. Exactly one move per state/symbol.</li>
@@ -152,13 +111,12 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 <li>Also remove unreachable states first.</li>
 </ul>
 <div class="tip"><b>Exam tip:</b> expect to convert an NFA/ε-NFA to a DFA and then minimize. Show the transition table, mark final states with *, and list the subsets explicitly.</div>
-<div class="refs"><b>Read:</b> HMU Ch. 2 “Finite Automata” (DFA, NFA, “Finite Automata with Epsilon-Transitions”, equivalence of DFA and NFA) and Ch. 4 “Properties of Regular Languages” (§4.4 Equivalence and Minimization of Automata). Sipser Ch. 1 “Regular Languages” (§1.1 Finite Automata, §1.2 Nondeterminism). Dragon Book §3.7 “From Regular Expressions to Automata”.</div>
-<div class="dive"><b>Go deeper:</b> <a href="topics/automata-conversions.html">Automata conversions &amp; minimization</a> · <a href="topics/dfa-design.html">DFA design</a></div>
 </section>
 
 <section id="cfg">
 <h2>5. Context-Free Grammars &amp; Normal Forms</h2>
-<p class="src">Slides 292–341</p>
+<p class="read"><b>Read:</b> Slides 292–341 · HMU Ch. 5 “Context-Free Grammars and Languages” (§5.1 CFG, §5.2 Parse Trees, §5.4 Ambiguity) and Ch. 7 “Properties of Context-Free Languages” (§7.1 Normal Forms: eliminating useless symbols, ε- and unit productions, CNF). Sipser Ch. 2 “Context-Free Languages” (§2.1 CFG, Chomsky normal form). Dragon Book §2.2 “Syntax Definition”, §4.2 “Context-Free Grammars”.</p>
+<p class="dd"><a href="topics/cfg-simplification-cnf.html">Deep dive: CFG, simplification &amp; CNF →</a><span>Incl. CFG-design questions</span></p>
 <ul>
 <li><b>CFG G = (V, T, P, S):</b> variables, terminals (V∩T = ∅), productions A → α with α ∈ (V∪T)*, start symbol. “Context-free” because replacing A does not depend on surrounding symbols. Used by parsers (yacc, bison) and to describe XML.</li>
 <li>Examples: <code>S → 01 | 0S1</code> generates {0ⁿ1ⁿ | n&gt;0}; palindromes <code>P → ε | 0 | 1 | 0P0 | 1P1</code>.</li>
@@ -176,13 +134,12 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 <li>Every production is <code>A → BC</code> or <code>A → a</code> (plus <code>S → ε</code> allowed). Every CFG can be converted.</li>
 <li><b>Steps:</b> (1) remove ε, unit and useless productions; (2) replace terminals inside mixed/long bodies with new variables (<code>A → bCD</code> becomes <code>A → BCD, B → b</code>); (3) break bodies longer than 2 into chains of binary productions.</li>
 </ul>
-<div class="refs"><b>Read:</b> HMU Ch. 5 “Context-Free Grammars and Languages” (§5.1 CFG, §5.2 Parse Trees, §5.4 Ambiguity) and Ch. 7 “Properties of Context-Free Languages” (§7.1 Normal Forms: eliminating useless symbols, ε- and unit productions, CNF). Sipser Ch. 2 “Context-Free Languages” (§2.1 CFG, Chomsky normal form). Dragon Book §2.2 “Syntax Definition”, §4.2 “Context-Free Grammars”.</div>
-<div class="dive"><b>Go deeper:</b> <a href="topics/cfg-simplification-cnf.html">CFG, simplification &amp; CNF</a> (incl. CFG-design questions)</div>
 </section>
 
 <section id="pda">
 <h2>6. Pushdown Automata (PDA)</h2>
-<p class="src">Slides 342–361</p>
+<p class="read"><b>Read:</b> Slides 342–361 · HMU Ch. 6 “Pushdown Automata” (Definition; Languages of a PDA; Equivalence of PDAs and CFGs; Deterministic PDAs). Sipser Ch. 2 “Context-Free Languages” (§2.2 Pushdown Automata).</p>
+<p class="dd"><a href="topics/pushdown-automata.html">Deep dive: Pushdown automata →</a><span>Designs, ID traces, PDA ⇄ CFG</span></p>
 <ul>
 <li>PDA = finite automaton + <b>stack</b> (LIFO). Recognizes exactly the context-free languages.</li>
 <li><b>7-tuple (Q, Σ, Γ, δ, q₀, Z, F):</b> states, input alphabet, stack alphabet, transition function, start state, initial stack symbol, final states. Each move reads the stack top (and optionally an input symbol or ε), then pushes/pops.</li>
@@ -196,13 +153,12 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 <tr><td>Language class</td><td>DCFL (less powerful)</td><td>All CFLs</td></tr>
 <tr><td>Example</td><td>aⁿbⁿ</td><td>Even-length palindromes wwᴿ</td></tr>
 </table></div>
-<div class="refs"><b>Read:</b> HMU Ch. 6 “Pushdown Automata” (Definition; Languages of a PDA; Equivalence of PDAs and CFGs; Deterministic PDAs). Sipser Ch. 2 “Context-Free Languages” (§2.2 Pushdown Automata).</div>
-<div class="dive"><b>Go deeper:</b> <a href="topics/pushdown-automata.html">Pushdown automata</a> (designs, ID traces, PDA ⇄ CFG)</div>
 </section>
 
 <section id="syn">
 <h2>7. Syntax Analysis (Parsing)</h2>
-<p class="src">Slides 364–428</p>
+<p class="read"><b>Read:</b> Slides 364–428 · Dragon Book Ch. 4 “Syntax Analysis”: §4.1 Introduction (incl. error-recovery strategies), §4.2 Context-Free Grammars, §4.3 Writing a Grammar (ambiguity, left recursion, left factoring), §4.4 Top-Down Parsing (FIRST and FOLLOW, LL(1) Grammars, Nonrecursive Predictive Parsing). Louden Ch. 3 “Context-Free Grammars and Parsing” and Ch. 4 “Top-Down Parsing”. Slide references: GeeksforGeeks “error-detection-recovery-compiler”, TutorialsPoint “compiler_design_error_recovery”.</p>
+<p class="dd"><a href="topics/ll1-parsing.html">Deep dive: Top-down &amp; LL(1) parsing →</a><a href="topics/lr-parsing.html">LR parsing</a><span>LR parsing: in every exam, but only introduced in the slides</span></p>
 <ul>
 <li><b>Role of the parser:</b> check that the token string is generated by the grammar, build the parse tree/AST, detect syntax errors and recover. It <i>cannot</i> catch re-declaration, use before initialization, or type mismatch (semantic phase).</li>
 <li><b>Why CFG not RE:</b> every regular language is context-free, not vice versa. REs suit lexical structure (identifiers, constants); CFGs handle nesting (balanced parentheses, if-else).</li>
@@ -251,13 +207,12 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 <li><b>Global correction:</b> find the closest error-free program with the fewest insertions/deletions/changes; too costly in practice.</li>
 </ul>
 <div class="tip"><b>Exam tip:</b> a typical question gives a grammar, asks you to remove left recursion/factoring, compute FIRST/FOLLOW, fill the LL(1) table, and trace a string with a stack/input/action table.</div>
-<div class="refs"><b>Read:</b> Dragon Book Ch. 4 “Syntax Analysis”: §4.1 Introduction (incl. error-recovery strategies), §4.2 Context-Free Grammars, §4.3 Writing a Grammar (ambiguity, left recursion, left factoring), §4.4 Top-Down Parsing (FIRST and FOLLOW, LL(1) Grammars, Nonrecursive Predictive Parsing). Louden Ch. 3 “Context-Free Grammars and Parsing” and Ch. 4 “Top-Down Parsing”. Slide references: GeeksforGeeks “error-detection-recovery-compiler”, TutorialsPoint “compiler_design_error_recovery”.</div>
-<div class="dive"><b>Go deeper:</b> <a href="topics/ll1-parsing.html">Top-down &amp; LL(1) parsing</a> · <a href="topics/lr-parsing.html">LR parsing</a> (in every exam, but only introduced in the slides)</div>
 </section>
 
 <section id="sem">
 <h2>8. Semantic Analysis &amp; Syntax-Directed Translation</h2>
-<p class="src">Slides 431–451</p>
+<p class="read"><b>Read:</b> Slides 431–451 · Dragon Book Ch. 5 “Syntax-Directed Translation” (§5.1 Syntax-Directed Definitions; §5.2 Evaluation Orders for SDDs, incl. S-attributed and L-attributed; §5.4 Syntax-Directed Translation Schemes). Ch. 2 §2.3–2.5 “Syntax-Directed Translation / Translation Schemes” (infix to postfix). Louden Ch. 6 “Semantic Analysis” (attribute grammars).</p>
+<p class="dd"><a href="topics/sdt-three-address-code.html">Deep dive: SDT &amp; three-address code →</a><span>S/L-attributed, annotated trees, exam SDD</span></p>
 <ul>
 <li>A plain parse tree has no meaning attached. <b>CFG + semantic rules = Syntax-Directed Definition (SDD).</b> Semantic analysis does scope resolution, type checking, array-bound checking.</li>
 <li><b>Semantic errors:</b> type mismatch, undeclared variable, reserved-identifier misuse, multiple declaration in one scope, out-of-scope access, actual/formal parameter mismatch.</li>
@@ -275,13 +230,12 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 <li><b>L-attributed check</b> for A → X Y: X may use A's inherited attributes only; Y may use A and X. Anything depending on a right sibling (e.g. <code>X.i = A.i + Y.i</code>) violates the rule.</li>
 <li><b>Worked examples:</b> desk-calculator evaluation with <code>val</code>; converting infix to postfix with concatenation <code>||</code>: <code>E → E+T { E.val = E.val || T.val || '+' }</code>. The annotated parse tree for <code>3+2-4</code> yields postfix <code>3 2 + 4 -</code>.</li>
 </ul>
-<div class="refs"><b>Read:</b> Dragon Book Ch. 5 “Syntax-Directed Translation” (§5.1 Syntax-Directed Definitions; §5.2 Evaluation Orders for SDDs, incl. S-attributed and L-attributed; §5.4 Syntax-Directed Translation Schemes). Ch. 2 §2.3–2.5 “Syntax-Directed Translation / Translation Schemes” (infix to postfix). Louden Ch. 6 “Semantic Analysis” (attribute grammars).</div>
-<div class="dive"><b>Go deeper:</b> <a href="topics/sdt-three-address-code.html">SDT &amp; three-address code</a> (S/L-attributed, annotated trees, exam SDD)</div>
 </section>
 
 <section id="opt">
 <h2>9. Code Optimization</h2>
-<p class="src">Slides 454–484</p>
+<p class="read"><b>Read:</b> Slides 454–484 · Dragon Book §8.4 “Basic Blocks and Flow Graphs”, §8.5 “Optimization of Basic Blocks” (common subexpressions, dead-code elimination), §8.7 “Peephole Optimization”; Ch. 9 “Machine-Independent Optimizations” (introduction, global CSE). Three-address code and the quick-sort example: Ch. 6 “Intermediate-Code Generation”.</p>
+<p class="dd"><a href="topics/sdt-three-address-code.html#tac">Deep dive: Three-address code &amp; its representations →</a><a href="topics/sdt-three-address-code.html#flow">control-flow translation</a></p>
 <ul>
 <li><b>Goal:</b> use fewer resources (CPU, memory) and run faster <b>without changing program meaning</b>. Methods: remove unneeded code, reorder statements.</li>
 <li><b>Basic blocks:</b> straight-line code with one entry and one exit. <b>Find leaders:</b> the first instruction; any jump target; any instruction right after a jump. A block runs from a leader up to (not including) the next leader. Blocks plus jump edges form the flow graph (the quick-sort 3-address code splits into B1–B6).</li>
@@ -302,13 +256,12 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 <li><b>Common sub-expression elimination (CSE):</b> if an expression (e.g. <code>4 * i</code>) was already computed in the block and its operands are unchanged, reuse the earlier temporary. Applied step by step to the quick-sort blocks B5/B6, which also shows copy propagation.</li>
 <li><b>Dead-code elimination:</b> remove statements whose results are never used; typically cleans up after CSE and copy propagation.</li>
 </ul>
-<div class="refs"><b>Read:</b> Dragon Book §8.4 “Basic Blocks and Flow Graphs”, §8.5 “Optimization of Basic Blocks” (common subexpressions, dead-code elimination), §8.7 “Peephole Optimization”; Ch. 9 “Machine-Independent Optimizations” (introduction, global CSE). Three-address code and the quick-sort example: Ch. 6 “Intermediate-Code Generation”.</div>
-<div class="dive"><b>Go deeper:</b> <a href="topics/sdt-three-address-code.html#tac">Three-address code &amp; its representations</a> · <a href="topics/sdt-three-address-code.html#flow">control-flow translation</a></div>
 </section>
 
 <section id="gen">
 <h2>10. Code Generation</h2>
-<p class="src">Slides 487–499</p>
+<p class="read"><b>Read:</b> Slides 487–499 · Dragon Book Ch. 8 “Code Generation”: §8.1 Issues in the Design of a Code Generator, §8.2 The Target Language (addressing modes, instruction costs), §8.6 A Simple Code Generator.</p>
+<p class="dd"><a href="topics/what-why-how.html#t16">Deep dive: What · Why · How: code generation →</a></p>
 <ul>
 <li>Final phase: takes the (optimized) IR plus symbol-table information and produces the target program. Input is assumed error-free (type-checked). IR forms: postfix, three-address code, stack-machine code, syntax tree, DAG.</li>
 <li><b>Design issues:</b> input to the generator, target program form, memory management, instruction selection, register allocation, evaluation order, code-generation approach.</li>
@@ -329,7 +282,6 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 <li><b>Cost</b> of an instruction = 1 + costs of its operands (register = 0, memory/constant = 1). Program cost = sum. E.g. <code>MOV R0,R1</code> = 1; <code>MOV R0,M</code> = 2; <code>SUB 4(R0),*12(R1)</code> = 3.</li>
 <li><b>Example a = b + c:</b> <code>MOV b,R0; ADD c,R0; MOV R0,a</code> costs 6, but if R0, R1, R2 already hold the addresses of a, b, c then <code>MOV *R1,*R0; ADD *R2,*R0</code> costs 2 (keeping values in registers pays off).</li>
 </ul>
-<div class="refs"><b>Read:</b> Dragon Book Ch. 8 “Code Generation”: §8.1 Issues in the Design of a Code Generator, §8.2 The Target Language (addressing modes, instruction costs), §8.6 A Simple Code Generator.</div>
 </section>
 
 <section id="cheat">
@@ -347,7 +299,7 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 </ul>
 </section>
 
-<footer>Past-paper answers: <a href="solves.html">flc-solves.html</a>. The slides themselves cite only two websites (GeeksforGeeks, TutorialsPoint, on error recovery). The textbook chapters listed above are the standard sources for these topics, matched to your slides by me. Check chapter and section numbers against your edition and the books on your course outline.</footer>
+<footer>Past-paper answers: <a href="solves.html">the solved past papers</a>. The slides themselves cite only two websites (GeeksforGeeks, TutorialsPoint, on error recovery). The textbook chapters listed above are the standard sources for these topics, matched to your slides by me. Check chapter and section numbers against your edition and the books on your course outline.</footer>
 </main>
 </body>
 </html>

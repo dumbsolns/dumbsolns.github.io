@@ -1,0 +1,579 @@
+/* study-4.1.css
+   Shared stylesheet for the semester 4.1 study pages (pattern, soft-computing,
+   flc, dwm, ipe): summaries, solves and deep-dive topic pages.
+
+   Layout of this file
+   1. Tokens          one palette (teal-cyan on blue-slate), light + dark
+   2. Per-course      html[data-course="..."] maps each page's old variable names
+                      onto the tokens, then carries that course's own rules
+                      (scoped, so equal class names in different courses never clash)
+   3. Shared layer    buttons, pill nav, links, headings and small-screen rules
+                      that make every course look and behave the same
+   4. Transitions     the page-to-page fade, at the end of the file (the same block is in
+                      main.css and study-3.2.css) and the name of the sticky top bar
+   Pages set <html data-course="..." data-page="...">. */
+
+/* 1. Tokens ------------------------------------------------------------ */
+:root{
+  color-scheme:light dark;
+  --bg:#f4f7f9; --card:#fff; --text:#13232e; --muted:#4d6170;
+  --accent:#0b6e73; --accent-2:#ddf0f0; --border:#d0dee5;
+  --ref:#fff7e0; --ref-border:#f0d98a;
+  --hint:#0891b2; /* the outline of everything clickable */
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1a26; --card:#152331; --text:#e6eef3; --muted:#9db0bf;
+    --accent:#4cc3c8; --accent-2:#123a40; --border:#24394b;
+    --ref:#2b2616; --ref-border:#6b5a22;
+    --hint:#22d3ee;
+  }
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f1a26; --card:#152331; --text:#e6eef3; --muted:#9db0bf;
+  --accent:#4cc3c8; --accent-2:#123a40; --border:#24394b;
+  --ref:#2b2616; --ref-border:#6b5a22;
+  --hint:#22d3ee;
+}
+
+/* 2. Per-course -------------------------------------------------------- */
+
+
+/* ===== pattern ===== */
+html[data-course="pattern"]{--ink:var(--text);--mute:var(--muted);--line:var(--border);--ac:var(--accent);--ac2:var(--accent);--tint:var(--accent-2);--code:var(--accent-2);--ok:#1d7a3e;--warn:#a85b00}
+@media(prefers-color-scheme:dark){html[data-course="pattern"]:not([data-theme="light"]){--ok:#6fd48f;--warn:#f0b35c}}
+html[data-course="pattern"][data-theme="dark"]{--ok:#6fd48f;--warn:#f0b35c}
+html[data-course="pattern"] .bk i{color:var(--ac2);font-style:normal;font-weight:600}
+html[data-course="pattern"] ul{padding-left:1.2rem;margin:.3rem 0}
+html[data-course="pattern"] code{background:var(--code);padding:1px 5px;border-radius:4px;font:.88em ui-monospace,Menlo,Consolas,monospace}
+html[data-course="pattern"] th{background:var(--tint)}
+html[data-course="pattern"] a:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+html[data-course="pattern"] button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;margin-right:6px}
+html[data-course="pattern"] button:focus-visible,html[data-course="pattern"] a:focus-visible,html[data-course="pattern"] summary:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+html[data-course="pattern"] .ans{border-left:4px solid var(--ok);padding:4px 11px;margin:.6rem 0;background:var(--code);border-radius:0 6px 6px 0;font-weight:600}
+html[data-course="pattern"] ul,html[data-course="pattern"] ol{padding-left:1.2rem;margin:.3rem 0}
+html[data-course="pattern"] .tip{border-left:4px solid var(--ok);background:var(--code);padding:6px 12px;margin:.7rem 0;border-radius:0 6px 6px 0}
+html[data-course="pattern"] .warn{border-left:4px solid var(--warn);background:var(--code);padding:6px 12px;margin:.7rem 0;border-radius:0 6px 6px 0}
+html[data-course="pattern"] a:focus-visible,html[data-course="pattern"] summary:focus-visible,html[data-course="pattern"] input:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+html[data-course="pattern"] .wid{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:1rem 0}
+html[data-course="pattern"] .wid svg text{fill:var(--ink);font:11px system-ui,sans-serif}
+html[data-course="pattern"] .wid input[type=range]{width:100%}
+html[data-course="pattern"] .key span{display:inline-block;margin-right:12px;font-size:.88rem}
+html[data-course="pattern"] .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:2rem}
+html[data-course="pattern"] .links a{padding:8px 14px;border:1px solid var(--hint);border-radius:8px;color:var(--ac);text-decoration:none;font-weight:600}
+html[data-course="pattern"] a:focus-visible,html[data-course="pattern"] summary:focus-visible,html[data-course="pattern"] select:focus-visible,html[data-course="pattern"] button:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+html[data-course="pattern"] .wid select{font:inherit;font-size:14px;width:100%;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+html[data-course="pattern"] .wid button:hover{background:var(--ac);color:var(--bg)}
+html[data-course="pattern"] .tools input[type=search]{flex:1 1 200px;min-width:0;font:inherit;font-size:15px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+html[data-course="pattern"] .tools button{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
+html[data-course="pattern"] #cnt{font-size:.84rem;color:var(--mute)}
+html[data-course="pattern"] h2 a{font:600 .82rem system-ui,sans-serif;margin-left:8px;color:var(--ac2);text-decoration:none;white-space:nowrap}
+html[data-course="pattern"] details>div.b{padding-bottom:10px}
+html[data-course="pattern"] .res{border-left:4px solid var(--ok);background:var(--code);padding:6px 12px;margin:.2rem 0 .7rem;border-radius:0 6px 6px 0;font-weight:600}
+html[data-course="pattern"] p.s{margin:.5rem 0;font-size:.95rem}
+html[data-course="pattern"] .ctx{font-size:.88rem;margin:.6rem 0 .2rem}
+html[data-course="pattern"] .ctx a{color:var(--ac2);margin-right:10px}
+html[data-course="pattern"] a:focus-visible,html[data-course="pattern"] summary:focus-visible,html[data-course="pattern"] input:focus-visible,html[data-course="pattern"] button:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+html[data-course="pattern"] .hide{display:none}
+html[data-course="pattern"] svg .b{fill:var(--tint);stroke:var(--ac);stroke-width:1.5}
+html[data-course="pattern"] svg .a{stroke:var(--ac2);stroke-width:2;fill:none}
+html[data-course="pattern"] #s1{max-width:460px}
+html[data-course="pattern"] #s2{max-width:280px}
+html[data-course="pattern"] a:focus-visible,html[data-course="pattern"] summary:focus-visible,html[data-course="pattern"] button:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+html[data-course="pattern"] a:focus-visible,html[data-course="pattern"] summary:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+html[data-course="pattern"] svg .l{stroke:var(--ac);stroke-width:2}
+html[data-course="pattern"] svg .p{fill:var(--ac2)}
+html[data-course="pattern"] svg .n{fill:none;stroke:var(--ac);stroke-width:2}
+html[data-course="pattern"] .deriv{font-size:.92rem;margin:.2rem 0 1rem}
+html[data-course="pattern"] .deriv a{color:var(--ac2);margin-right:12px;white-space:normal}
+html[data-course="pattern"] h4{margin:1rem 0 .3rem;font-size:1rem}
+html[data-course="pattern"] .how{background:var(--tint);border-left:4px solid var(--ac);padding:8px 14px;border-radius:0 8px 8px 0;margin:1rem 0;font-size:.95rem}
+html[data-course="pattern"] details.q{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:9px 0;padding:0 14px}
+html[data-course="pattern"] details.q>summary{cursor:pointer;padding:11px 0;font-weight:600}
+html[data-course="pattern"] details.q>summary small{display:block;font-weight:400;color:var(--mute);font-size:.82rem;margin-top:2px}
+html[data-course="pattern"] details.q[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+html[data-course="pattern"] .b{padding-bottom:10px}
+html[data-course="pattern"] .sa{border-left:4px solid var(--ok);background:var(--code);padding:7px 12px;margin:.2rem 0 .8rem;border-radius:0 6px 6px 0}
+html[data-course="pattern"] table.dp{min-width:0;width:auto}
+html[data-course="pattern"] table.dp td,html[data-course="pattern"] table.dp th{text-align:center;padding:4px 10px}
+html[data-course="pattern"] table.dp td.pth{background:var(--tint);font-weight:700;color:var(--ac)}
+html[data-course="pattern"] details.fu{background:var(--code);border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:0 10px}
+html[data-course="pattern"] details.fu>summary{cursor:pointer;padding:6px 0;font-weight:600;font-size:.94rem}
+html[data-course="pattern"] details.fu>div{padding:2px 0 8px;font-size:.95rem}
+html[data-course="pattern"] .rel{font-size:.88rem;margin:.8rem 0 .1rem}
+html[data-course="pattern"] .rel a{color:var(--ac2);margin-right:10px}
+html[data-course="pattern"] .qf p{margin:.45rem 0}
+html[data-course="pattern"] figure{margin:.9rem 0;background:var(--code);border-radius:8px;padding:8px}
+html[data-course="pattern"] figcaption{font-size:.85rem;color:var(--mute);margin-top:4px}
+html[data-course="pattern"] svg text.s{font-size:10.5px;fill:var(--mute)}
+html[data-course="pattern"] svg text.c2{fill:var(--ac)}
+html[data-course="pattern"] svg text.c3{fill:var(--warn)}
+html[data-course="pattern"] svg .k{stroke:var(--ink);stroke-width:1.6;fill:none}
+html[data-course="pattern"] svg .dl{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+html[data-course="pattern"] svg .ax{stroke:var(--mute);stroke-width:1.2;fill:none}
+html[data-course="pattern"] svg .a.f{fill:var(--ac2);stroke:none}
+html[data-course="pattern"] svg .a3{stroke:var(--warn);stroke-width:2;fill:none}
+html[data-course="pattern"] svg .a3.f{fill:var(--warn);stroke:none}
+html[data-course="pattern"] svg .l2{stroke:var(--ac);stroke-width:2.6;fill:none}
+html[data-course="pattern"] svg .l3{stroke:var(--warn);stroke-width:2.6;fill:none}
+html[data-course="pattern"] svg .p1{fill:var(--ac2)}
+html[data-course="pattern"] svg .p2{fill:var(--warn)}
+html[data-course="pattern"] svg .g{fill:var(--mute)}
+html[data-course="pattern"] svg .pk{fill:var(--ink)}
+html[data-course="pattern"] svg .sv2{fill:var(--warn);stroke:var(--ink);stroke-width:2.5}
+html[data-course="pattern"] svg .bx{fill:var(--tint);stroke:var(--ac);stroke-width:1.5}
+html[data-course="pattern"] svg .bx2{fill:var(--code);stroke:var(--ac2);stroke-width:1.5}
+html[data-course="pattern"] svg .cell{fill:none;stroke:var(--line);stroke-width:1}
+html[data-course="pattern"] svg .cell0{fill:var(--card);stroke:var(--mute)}
+html[data-course="pattern"] svg .ef{fill:var(--warn);opacity:.35;stroke:none}
+html[data-course="pattern"] svg .ef0{fill:var(--ac);opacity:.12;stroke:var(--ac);stroke-width:1.2}
+html[data-course="pattern"] svg .ef1{fill:var(--ac2);opacity:.18;stroke:var(--ac2)}
+html[data-course="pattern"] svg .ef2{fill:var(--warn);opacity:.18;stroke:var(--warn)}
+html[data-course="pattern"] svg .nd{fill:var(--tint);stroke:var(--ac);stroke-width:1.5}
+html[data-course="pattern"] svg .v1{fill:var(--ac2);opacity:.25;stroke:var(--ac2)}
+html[data-course="pattern"] svg .v2{fill:var(--warn);opacity:.25;stroke:var(--warn)}
+html[data-course="pattern"] svg .amb{fill:var(--warn);opacity:.35;stroke:none}
+@media(max-width:520px){
+html[data-course="pattern"] details.q{padding:0 11px}
+}
+/* pattern: page-specific variants */
+html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="svm"]) h3{font-size:1.03rem;margin:1.2rem 0 .3rem}
+html[data-course="pattern"]:is([data-page="summary"]) h3{font-size:1.02rem;margin:1.1rem 0 .3rem}
+html[data-course="pattern"]:is([data-page="solves"]) .bk{background:var(--tint);border-left:4px solid var(--ac);padding:6px 11px;margin:.2rem 0 .7rem;font-size:.9rem;border-radius:0 6px 6px 0}
+html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="summary"],[data-page="svm"]) li{margin:.25rem 0}
+html[data-course="pattern"]:is([data-page="solves"]) li{margin:.2rem 0}
+html[data-course="pattern"]:is([data-page="theory-questions"]) li{margin:.28rem 0}
+html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="svm"]) .f{background:var(--code);padding:9px 12px;border-radius:6px;margin:.6rem 0;overflow-x:auto;font:.88rem/1.65 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+html[data-course="pattern"]:is([data-page="summary"]) .f{background:var(--code);padding:8px 12px;border-radius:6px;margin:.5rem 0;overflow-x:auto;font:.9rem/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+html[data-course="pattern"]:is([data-page="solves"]) .f{background:var(--code);padding:8px 12px;border-radius:6px;margin:.5rem 0;overflow-x:auto;font:.88rem/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+html[data-course="pattern"]:is([data-page="derivations"]) .f{background:var(--code);padding:9px 12px;border-radius:6px;margin:.5rem 0;overflow-x:auto;font:.88rem/1.65 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:break-word}
+html[data-course="pattern"]:is([data-page="theory-questions"]) .f{background:var(--code);padding:9px 12px;border-radius:6px;margin:.6rem 0;overflow-x:auto;font:.88rem/1.65 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:break-word}
+html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="summary"],[data-page="svm"],[data-page="theory-questions"]) .tw{overflow-x:auto;margin:.6rem 0}
+html[data-course="pattern"]:is([data-page="solves"]) .tw{overflow-x:auto;margin:.5rem 0}
+html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="svm"],[data-page="theory-questions"]) table{border-collapse:collapse;width:100%;min-width:430px;font-size:.9rem}
+html[data-course="pattern"]:is([data-page="summary"]) table{border-collapse:collapse;width:100%;min-width:480px;font-size:.92rem}
+html[data-course="pattern"]:is([data-page="solves"]) table{border-collapse:collapse;width:100%;min-width:420px;font-size:.9rem}
+html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="solves"],[data-page="svm"],[data-page="theory-questions"]) th,html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="solves"],[data-page="svm"],[data-page="theory-questions"]) td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+html[data-course="pattern"]:is([data-page="summary"]) th,html[data-course="pattern"]:is([data-page="summary"]) td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="derivations"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="solves"],[data-page="svm"],[data-page="theory-questions"]) .note{font-size:.88rem}
+html[data-course="pattern"]:is([data-page="summary"]) .note{color:var(--mute);font-size:.88rem}
+html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="derivations"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="svm"]) details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
+html[data-course="pattern"]:is([data-page="solves"]) details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 16px}
+html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="derivations"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="svm"]) summary{cursor:pointer;padding:10px 0;font-weight:600}
+html[data-course="pattern"]:is([data-page="solves"]) summary{cursor:pointer;padding:12px 0;font-weight:600;list-style-position:outside}
+html[data-course="pattern"]:is([data-page="solves"]) summary small{display:block;font-weight:400;color:var(--mute);font-size:.84rem}
+html[data-course="pattern"]:is([data-page="derivations"]) summary small{display:block;font-weight:400;color:var(--mute);font-size:.84rem;margin-top:2px}
+html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="derivations"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="svm"]) details[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+html[data-course="pattern"]:is([data-page="solves"]) details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="svm"]) details>div{padding-bottom:10px}
+html[data-course="pattern"]:is([data-page="solves"]) details>div{padding-bottom:12px}
+@media(max-width:520px){
+html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="derivations"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="svm"]) details{padding:0 11px}
+html[data-course="pattern"]:is([data-page="solves"]) details{padding:0 12px}
+}
+html[data-course="pattern"]:is([data-page="lda"],[data-page="pca"]) .wid svg{width:100%;max-width:440px;height:auto;display:block;margin:6px auto;background:var(--code);border-radius:8px}
+html[data-course="pattern"]:is([data-page="bayesian-decision-theory"]) .wid svg{width:100%;max-width:460px;height:auto;display:block;margin:6px auto;background:var(--code);border-radius:8px}
+html[data-course="pattern"]:is([data-page="clustering"]) .wid svg{width:100%;max-width:440px;background:var(--code);border-radius:8px}
+html[data-course="pattern"]:is([data-page="intro-design-cycle"]) .wid svg{width:100%;max-width:460px;background:var(--code);border-radius:8px}
+html[data-course="pattern"]:is([data-page="model-evaluation"]) .wid svg{width:100%;background:var(--code);border-radius:8px}
+html[data-course="pattern"]:is([data-page="parameter-estimation"]) .wid svg{width:100%;max-width:460px;height:auto;display:block;margin:0 auto;background:var(--code);border-radius:8px}
+html[data-course="pattern"]:is([data-page="perceptron"]) .wid svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto;background:var(--code);border-radius:8px}
+html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="intro-design-cycle"],[data-page="model-evaluation"]) .wid label{display:block;font-size:.92rem;margin:6px 0 0}
+html[data-course="pattern"]:is([data-page="lda"],[data-page="parameter-estimation"],[data-page="pca"]) .wid label{display:block;font-size:.92rem;margin:8px 0 0}
+html[data-course="pattern"]:is([data-page="intro-design-cycle"],[data-page="model-evaluation"],[data-page="pca"]) #rd{font:.86rem/1.6 ui-monospace,Menlo,Consolas,monospace;margin-top:6px;white-space:pre-wrap}
+html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="lda"]) #rd{font:.86rem/1.55 ui-monospace,Menlo,Consolas,monospace;margin-top:6px}
+html[data-course="pattern"]:is([data-page="parameter-estimation"]) #rd{font:.88rem/1.55 ui-monospace,Menlo,Consolas,monospace;margin-top:6px}
+html[data-course="pattern"]:is([data-page="clustering"],[data-page="intro-design-cycle"],[data-page="model-evaluation"],[data-page="reinforcement-learning"],[data-page="svm"]) svg{max-width:100%;height:auto;display:block;margin:.6rem auto}
+html[data-course="pattern"]:is([data-page="theory-questions"]) svg{width:100%;max-width:560px;height:auto;display:block;margin:auto}
+html[data-course="pattern"]:is([data-page="clustering"],[data-page="intro-design-cycle"],[data-page="model-evaluation"],[data-page="svm"],[data-page="theory-questions"]) svg text{fill:var(--ink);font:12px system-ui,sans-serif}
+html[data-course="pattern"]:is([data-page="reinforcement-learning"]) svg text{fill:var(--ink);font:13px system-ui,sans-serif}
+html[data-course="pattern"]:is([data-page="clustering"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="pca"]) .wid button{font:inherit;font-size:14px;padding:6px 12px;margin:8px 6px 0 0;border:1px solid var(--ac);background:var(--card);color:var(--ac);border-radius:8px;cursor:pointer}
+html[data-course="pattern"]:is([data-page="perceptron"]) .wid button{font:inherit;font-size:14px;padding:6px 14px;margin:8px 6px 0 0;border:1px solid var(--ac);background:var(--card);color:var(--ac);border-radius:8px;cursor:pointer}
+html[data-course="pattern"]:is([data-page="clustering"]) #lg{font:.84rem/1.55 ui-monospace,Menlo,Consolas,monospace;margin-top:8px;max-height:170px;overflow:auto;background:var(--code);padding:8px;border-radius:6px}
+html[data-course="pattern"]:is([data-page="perceptron"]) #lg{font:.84rem/1.55 ui-monospace,Menlo,Consolas,monospace;margin-top:8px;max-height:180px;overflow:auto;background:var(--code);padding:8px;border-radius:6px}
+html[data-course="pattern"]:is([data-page="svm"]) svg .d{stroke:var(--ac2);stroke-width:1.5;stroke-dasharray:5 4}
+html[data-course="pattern"]:is([data-page="theory-questions"]) svg .d{stroke:var(--ac);stroke-width:1.8;stroke-dasharray:5 4;fill:none}
+html[data-course="pattern"]:is([data-page="svm"]) svg .sv{stroke:var(--warn);stroke-width:2.5}
+html[data-course="pattern"]:is([data-page="theory-questions"]) svg .sv{fill:var(--ac2);stroke:var(--warn);stroke-width:3}
+
+/* ===== soft-computing ===== */
+html[data-course="soft-computing"]{--tx:var(--text);--mu:var(--muted);--bd:var(--border);--ac:var(--accent);--ac2:var(--accent-2);--refb:var(--ref-border);--ok:#e6f7ee;--bad:#fdeaea}
+@media(prefers-color-scheme:dark){html[data-course="soft-computing"]:not([data-theme="light"]){--ok:#16301f;--bad:#3a1d1d}}
+html[data-course="soft-computing"][data-theme="dark"]{--ok:#16301f;--bad:#3a1d1d}
+html[data-course="soft-computing"] ul{margin:4px 0;padding-left:20px}
+html[data-course="soft-computing"] .scroll{overflow-x:auto}
+html[data-course="soft-computing"] th{background:var(--ac2)}
+html[data-course="soft-computing"] details{border:1px solid var(--bd);border-radius:10px;padding:6px 12px;margin:8px 0;background:var(--bg)}
+html[data-course="soft-computing"] summary{cursor:pointer;font-weight:600}
+html[data-course="soft-computing"] details a{color:var(--ac)}
+html[data-course="soft-computing"] .q{border-top:1px dashed var(--bd);padding-top:8px;margin-top:10px}
+html[data-course="soft-computing"] .q:first-of-type{border-top:0;margin-top:0}
+html[data-course="soft-computing"] h4{font-size:.95rem;margin:0 0 3px}
+html[data-course="soft-computing"] .ans{background:var(--ok);border-radius:8px;padding:6px 10px;margin:6px 0}
+html[data-course="soft-computing"] .sc{overflow-x:auto}
+html[data-course="soft-computing"] ul,html[data-course="soft-computing"] ol{margin:4px 0;padding-left:20px}
+html[data-course="soft-computing"] .ex{background:var(--ok);border-radius:10px;padding:8px 12px;margin:8px 0}
+html[data-course="soft-computing"] .trap{background:var(--bad);border-radius:10px;padding:8px 12px;margin:8px 0}
+html[data-course="soft-computing"] .key{background:var(--ac2);border-radius:10px;padding:8px 12px;margin:8px 0}
+html[data-course="soft-computing"] svg{width:100%;height:auto;max-width:520px;display:block;margin:6px auto}
+html[data-course="soft-computing"] svg text{fill:var(--tx);font-size:10px}
+html[data-course="soft-computing"] svg .ax{stroke:var(--mu);stroke-width:1}
+html[data-course="soft-computing"] svg .c{fill:none;stroke-width:2}
+html[data-course="soft-computing"] .pnav{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin:22px 0 8px}
+html[data-course="soft-computing"] .pnav a,html[data-course="soft-computing"] .rel a{text-decoration:none;color:var(--ac);background:var(--ac2);padding:7px 13px;border:1px solid var(--hint);border-radius:999px;font-weight:600;font-size:14px}
+html[data-course="soft-computing"] .pnav span{padding:8px 14px;color:var(--mu);font-size:14px}
+html[data-course="soft-computing"] .rel{margin:6px 0 24px;font-size:14px;color:var(--mu);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+html[data-course="soft-computing"] .rel a{padding:4px 9px;font-size:13px}
+html[data-course="soft-computing"] button.b{background:var(--ac);color:var(--bg);border:0;border-radius:999px;padding:7px 12px;font-weight:600;font-size:13px;cursor:pointer;margin:2px}
+html[data-course="soft-computing"] textarea,html[data-course="soft-computing"] input.i{width:100%;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:6px}
+html[data-course="soft-computing"] label{font-size:12px;color:var(--mu);display:block;margin-top:6px}
+html[data-course="soft-computing"] td.h,html[data-course="soft-computing"] b.h{background:var(--ok)}
+html[data-course="soft-computing"] select.i{width:100%;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);padding:6px;font-size:14px}
+html[data-course="soft-computing"] input[type=range]{width:100%}
+/* soft-computing: page-specific variants */
+html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) .pg{font-size:12px;color:var(--mu)}
+html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) h3{font-size:1rem;margin:14px 0 2px}
+html[data-course="soft-computing"]:is([data-page="summary"]) h3{font-size:.95rem;margin:12px 0 2px}
+html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="summary"],[data-page="transformer"]) li{margin:3px 0}
+html[data-course="soft-computing"]:is([data-page="solves"]) li{margin:2px 0}
+html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) code,html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) .f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.87em;background:var(--ac2);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+html[data-course="soft-computing"]:is([data-page="summary"]) code,html[data-course="soft-computing"]:is([data-page="summary"]) .f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--ac2);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+html[data-course="soft-computing"]:is([data-page="solves"]) code,html[data-course="soft-computing"]:is([data-page="solves"]) .f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;background:var(--ac2);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) table{border-collapse:collapse;width:100%;min-width:430px;font-size:.88rem}
+html[data-course="soft-computing"]:is([data-page="summary"]) table{border-collapse:collapse;width:100%;min-width:420px;font-size:.9rem}
+html[data-course="soft-computing"]:is([data-page="solves"]) table{border-collapse:collapse;width:100%;min-width:400px;font-size:.88rem}
+html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) th,html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) td{border:1px solid var(--bd);padding:5px 8px;text-align:left;vertical-align:top}
+html[data-course="soft-computing"]:is([data-page="summary"]) th,html[data-course="soft-computing"]:is([data-page="summary"]) td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+html[data-course="soft-computing"]:is([data-page="solves"]) th,html[data-course="soft-computing"]:is([data-page="solves"]) td{border:1px solid var(--bd);padding:5px 7px;text-align:left}
+html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) .y{font-size:11px;color:var(--mu);background:var(--ac2);padding:1px 6px;border-radius:6px;white-space:nowrap}
+html[data-course="soft-computing"]:is([data-page="solves"]) .y{font-weight:500;font-size:11px;color:var(--mu);background:var(--ac2);padding:1px 6px;border-radius:6px;white-space:nowrap}
+html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) p{margin:6px 0}
+html[data-course="soft-computing"]:is([data-page="solves"]) p{margin:4px 0}
+
+/* ===== flc ===== */
+html[data-course="flc"]{--tx:var(--text);--mut:var(--muted);--ac:var(--accent);--acbg:var(--accent-2);--bd:var(--border);--tip:var(--ref);--tipbd:var(--ref-border);--code:var(--accent-2);--c1:#2f5bd8;--c2:#b8791a;--c3:#1f8a5b;--c1b:#eef2ff;--c2b:#fff6e6;--c3b:#e9f7f0}
+@media(prefers-color-scheme:dark){html[data-course="flc"]:not([data-theme="light"]){--c1:#8fb0ff;--c2:#e8b765;--c3:#6fd1a2;--c1b:#222b44;--c2b:#33291a;--c3b:#1d3329}}
+html[data-course="flc"][data-theme="dark"]{--c1:#8fb0ff;--c2:#e8b765;--c3:#6fd1a2;--c1b:#222b44;--c2b:#33291a;--c3b:#1d3329}
+html[data-course="flc"] ul{padding-left:20px;margin:6px 0 12px}
+html[data-course="flc"] li{margin:3px 0}
+html[data-course="flc"] code,html[data-course="flc"] .m{background:var(--code);padding:1px 6px;border-radius:5px;font:0.92em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+html[data-course="flc"] .tip{background:var(--tip);border-left:4px solid var(--tipbd);padding:8px 12px;border-radius:8px;margin:10px 0 14px;font-size:15px}
+html[data-course="flc"] .scroll{overflow-x:auto;margin:8px 0 14px}
+html[data-course="flc"] table{border-collapse:collapse;font-size:14px;min-width:100%}
+html[data-course="flc"] th,html[data-course="flc"] td{border:1px solid var(--bd);padding:5px 9px;text-align:left;vertical-align:top}
+html[data-course="flc"] th{background:var(--acbg)}
+html[data-course="flc"] footer{font-size:13px;color:var(--mut);padding:10px 0}
+html[data-course="flc"] .w{font-size:12px;font-weight:600;color:var(--mut);margin-left:6px}
+html[data-course="flc"] ul,html[data-course="flc"] ol{padding-left:20px;margin:6px 0 12px}
+html[data-course="flc"] pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:8px 0 12px}
+html[data-course="flc"] details{border:1px solid var(--bd);border-radius:8px;padding:6px 12px;margin:8px 0 12px}
+html[data-course="flc"] summary{cursor:pointer;font-weight:600}
+html[data-course="flc"] .topic{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 14px 10px;margin:14px 0}
+html[data-course="flc"] .topic h2{font-size:1.15rem;margin:0 0 2px;line-height:1.3}
+html[data-course="flc"] .meta{font-size:12.5px;color:var(--mut);margin:0 0 8px}
+html[data-course="flc"] .row{border-left:4px solid;border-radius:8px;padding:6px 10px;margin:8px 0;font-size:15px}
+html[data-course="flc"] .row b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1px}
+html[data-course="flc"] .what{border-color:var(--c1);background:var(--c1b)}
+html[data-course="flc"] .what b{color:var(--c1)}
+html[data-course="flc"] .why{border-color:var(--c2);background:var(--c2b)}
+html[data-course="flc"] .why b{color:var(--c2)}
+html[data-course="flc"] .how{border-color:var(--c3);background:var(--c3b)}
+html[data-course="flc"] .how b{color:var(--c3)}
+html[data-course="flc"] .go{font-size:13.5px;margin:4px 0 2px}
+html[data-course="flc"] .go a{color:var(--ac);font-weight:600;text-decoration:none}
+html[data-course="flc"] .go a:hover{text-decoration:underline}
+/* flc: page-specific variants */
+html[data-course="flc"]:is([data-page="automata-conversions"],[data-page="cfg-simplification-cnf"],[data-page="dfa-design"],[data-page="ll1-parsing"],[data-page="lr-parsing"],[data-page="pushdown-automata"],[data-page="regular-expressions"],[data-page="sdt-three-address-code"],[data-page="solves"]) h3{font-size:1rem;margin:14px 0 4px;color:var(--ac)}
+html[data-course="flc"]:is([data-page="summary"]) h3{font-size:1rem;margin:16px 0 4px;color:var(--ac)}
+html[data-course="flc"]:is([data-page="automata-conversions"],[data-page="cfg-simplification-cnf"],[data-page="dfa-design"],[data-page="ll1-parsing"],[data-page="lr-parsing"],[data-page="pushdown-automata"],[data-page="regular-expressions"],[data-page="sdt-three-address-code"],[data-page="solves"]) code{background:var(--code);padding:1px 6px;border-radius:5px;font:0.92em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+html[data-course="flc"]:is([data-page="what-why-how"]) code{background:rgba(127,127,127,.15);padding:1px 5px;border-radius:5px;font:0.92em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+
+/* ===== dwm ===== */
+html[data-course="dwm"]{--surface:var(--card);--ink:var(--text);--line:var(--border);--soft:var(--accent-2);--accent-soft:var(--accent-2);--warn:var(--ref);--warn-ink:var(--text);--bad:#a33a2a}
+@media(prefers-color-scheme:dark){html[data-course="dwm"]:not([data-theme="light"]){--bad:#f0a090}}
+html[data-course="dwm"][data-theme="dark"]{--bad:#f0a090}
+html[data-course="dwm"] .btn:focus-visible,html[data-course="dwm"] summary:focus-visible,html[data-course="dwm"] a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html[data-course="dwm"] details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:8px 0}
+html[data-course="dwm"] summary::-webkit-details-marker{display:none}
+html[data-course="dwm"] summary::after{content:"+";color:var(--accent);font-size:1.3rem;line-height:1}
+html[data-course="dwm"] details[open]>summary::after{content:"\2212"}
+html[data-course="dwm"] .in{padding:2px 14px 14px;border-top:1px solid var(--line)}
+html[data-course="dwm"] .in p{margin:.6em 0}
+html[data-course="dwm"] ul{padding-left:1.15em;margin:.5em 0}
+html[data-course="dwm"][data-layout] .ref{background:none;border:0;border-left:3px solid var(--accent);border-radius:0;padding:0 0 0 8px;margin:.8em 0 0;font-size:.82rem;color:var(--muted);font-style:italic}
+html[data-course="dwm"][data-layout] .ref b{display:inline;margin:0}
+html[data-course="dwm"] .tip{background:var(--warn);color:var(--warn-ink);border-radius:8px;padding:8px 10px;margin:.7em 0;font-size:.92rem}
+html[data-course="dwm"] .tw{overflow-x:auto;margin:.6em 0}
+html[data-course="dwm"] footer{color:var(--muted);font-size:.85rem;margin-top:30px}
+html[data-course="dwm"] .deep a{color:var(--accent)}
+html[data-course="dwm"] ul,html[data-course="dwm"] ol{padding-left:1.15em;margin:.5em 0}
+html[data-course="dwm"] .tag{font:.8rem "Trebuchet MS",system-ui,sans-serif;color:var(--accent);margin:.6em 0 0}
+html[data-course="dwm"] .ans{font-weight:700;color:var(--accent)}
+html[data-course="dwm"] .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:28px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+html[data-course="dwm"] .btn:focus-visible,html[data-course="dwm"] summary:focus-visible,html[data-course="dwm"] a:focus-visible,html[data-course="dwm"] input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html[data-course="dwm"] #q{width:100%;padding:10px 12px;font-size:1rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;margin:0 0 6px}
+html[data-course="dwm"] #cnt{font:.85rem "Trebuchet MS",system-ui,sans-serif;color:var(--muted);margin:0 0 10px}
+html[data-course="dwm"] .tg{font:600 .72rem "Trebuchet MS",system-ui,sans-serif;color:var(--accent);margin-left:6px;white-space:nowrap}
+html[data-course="dwm"] .short{background:var(--soft);border-radius:8px;padding:8px 10px}
+html[data-course="dwm"] .fu{margin:.9em 0 0;font:600 .88rem "Trebuchet MS",system-ui,sans-serif;color:var(--accent)}
+html[data-course="dwm"] td.hl{background:var(--accent);color:var(--bg);font-weight:700}
+html[data-course="dwm"] .dg{width:100%;max-width:560px;height:auto;display:block;margin:8px auto}
+html[data-course="dwm"] .dg text{fill:var(--ink);font:12px "Trebuchet MS",system-ui,sans-serif}
+html[data-course="dwm"] .dg .bx{fill:var(--soft);stroke:var(--accent);stroke-width:1.2}
+html[data-course="dwm"] .dg .hi{fill:var(--accent);stroke:var(--accent)}
+html[data-course="dwm"] .dg text.w{fill:var(--bg)}
+html[data-course="dwm"] .dg text.s{font-size:10px}
+html[data-course="dwm"] .dg text.m{fill:var(--muted)}
+html[data-course="dwm"] .dg .ln{stroke:var(--accent);stroke-width:1.5;fill:none}
+html[data-course="dwm"] .dg .gr{stroke:var(--line);stroke-width:1.2;fill:none}
+html[data-course="dwm"] .dg .ar{stroke:var(--accent);stroke-width:1.5;fill:none;marker-end:url(#ar)}
+html[data-course="dwm"] .dg .dsh{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3;fill:none}
+html[data-course="dwm"] .dg .no{fill:none;stroke:var(--bad);stroke-width:1.5;stroke-dasharray:4 3}
+html[data-course="dwm"] .dg .pt{fill:var(--accent)}
+html[data-course="dwm"] .dg .out{fill:none;stroke:var(--bad);stroke-width:1.6}
+html[data-course="dwm"] .cap{font:.8rem "Trebuchet MS",system-ui,sans-serif;color:var(--muted);text-align:center;margin:0 0 8px}
+html[data-course="dwm"] .hide{display:none}
+html[data-course="dwm"] .btn.go{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+html[data-course="dwm"] .btn:focus-visible,html[data-course="dwm"] summary:focus-visible,html[data-course="dwm"] a:focus-visible,html[data-course="dwm"] textarea:focus-visible,html[data-course="dwm"] input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html[data-course="dwm"] .no{color:var(--bad)}
+html[data-course="dwm"] .calc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+html[data-course="dwm"] textarea{width:100%;min-height:150px;font:.9rem/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+html[data-course="dwm"] .row{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0;align-items:end}
+html[data-course="dwm"] .row label{display:flex;flex-direction:column;font-size:.85rem;gap:4px;color:var(--muted)}
+html[data-course="dwm"] input[type=text]{font:1rem system-ui,sans-serif;width:110px;padding:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+html[data-course="dwm"] .row label.chk{flex-direction:row;align-items:center;color:var(--ink)}
+html[data-course="dwm"] #out h3{font:600 1rem "Trebuchet MS",system-ui,sans-serif;margin:18px 0 4px;color:var(--accent)}
+html[data-course="dwm"] #out .msg{color:var(--muted);font-size:.9rem}
+/* dwm: page-specific variants */
+html[data-course="dwm"]:is([data-page="ch1"],[data-page="ch2"],[data-page="ch3"],[data-page="ch4"],[data-page="ch6"],[data-page="solves"]) summary{cursor:pointer;padding:12px 14px;font-weight:600;font-size:1rem;list-style:none;display:flex;justify-content:space-between;gap:10px}
+html[data-course="dwm"]:is([data-page="apriori"],[data-page="fpgrowth"]) summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+html[data-course="dwm"]:is([data-page="summary"]) summary{cursor:pointer;padding:12px 14px;font:600 1rem "Trebuchet MS",system-ui,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:10px}
+html[data-course="dwm"]:is([data-page="theory"]) summary{cursor:pointer;padding:12px 14px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px;line-height:1.4}
+html[data-course="dwm"]:is([data-page="apriori"],[data-page="ch1"],[data-page="ch2"],[data-page="ch3"],[data-page="ch4"],[data-page="ch6"],[data-page="fpgrowth"],[data-page="solves"],[data-page="summary"]) li{margin:.25em 0}
+html[data-course="dwm"]:is([data-page="theory"]) li{margin:.3em 0}
+html[data-course="dwm"]:is([data-page="apriori"],[data-page="ch1"],[data-page="ch2"],[data-page="ch3"],[data-page="ch4"],[data-page="ch6"],[data-page="fpgrowth"],[data-page="theory"]) .f{font:.85rem/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);border-radius:6px;padding:8px 10px;margin:.5em 0;overflow-x:auto;white-space:pre}
+html[data-course="dwm"]:is([data-page="summary"]) .f{font:.9rem/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--accent-soft);border-radius:6px;padding:8px 10px;margin:.5em 0;overflow-x:auto;white-space:pre}
+html[data-course="dwm"]:is([data-page="solves"]) .f{font:.86rem/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);border-radius:6px;padding:8px 10px;margin:.5em 0;overflow-x:auto;white-space:pre}
+html[data-course="dwm"]:is([data-page="apriori"],[data-page="ch1"],[data-page="ch2"],[data-page="ch3"],[data-page="ch4"],[data-page="ch6"],[data-page="fpgrowth"],[data-page="theory"]) table{border-collapse:collapse;min-width:100%;font-size:.86rem}
+html[data-course="dwm"]:is([data-page="summary"]) table{border-collapse:collapse;min-width:100%;font-size:.9rem}
+html[data-course="dwm"]:is([data-page="solves"]) table{border-collapse:collapse;min-width:100%;font-size:.88rem}
+html[data-course="dwm"]:is([data-page="apriori"],[data-page="ch1"],[data-page="ch2"],[data-page="ch3"],[data-page="ch4"],[data-page="ch6"],[data-page="fpgrowth"],[data-page="solves"],[data-page="theory"]) th,html[data-course="dwm"]:is([data-page="apriori"],[data-page="ch1"],[data-page="ch2"],[data-page="ch3"],[data-page="ch4"],[data-page="ch6"],[data-page="fpgrowth"],[data-page="solves"],[data-page="theory"]) td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+html[data-course="dwm"]:is([data-page="summary"]) th,html[data-course="dwm"]:is([data-page="summary"]) td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+html[data-course="dwm"]:is([data-page="apriori"],[data-page="ch1"],[data-page="ch2"],[data-page="ch3"],[data-page="ch4"],[data-page="ch6"],[data-page="fpgrowth"],[data-page="solves"],[data-page="theory"]) th{background:var(--soft)}
+html[data-course="dwm"]:is([data-page="summary"]) th{background:var(--accent-soft)}
+html[data-course="dwm"]:is([data-page="ch1"],[data-page="ch2"],[data-page="ch3"],[data-page="ch4"],[data-page="ch6"],[data-page="solves"],[data-page="summary"]) .deep{font:600 .88rem "Trebuchet MS",system-ui,sans-serif;margin:.8em 0 0}
+html[data-course="dwm"]:is([data-page="theory"]) .deep{font:600 .88rem "Trebuchet MS",system-ui,sans-serif;margin:.9em 0 0}
+
+/* ===== ipe ===== */
+html[data-course="ipe"]{--ink:var(--text);--mute:var(--muted);--line:var(--border);--acc:var(--accent);--accbg:var(--accent-2);--refl:var(--ref-border);--code:var(--accent-2)}
+html[data-course="ipe"] h2 span{display:inline-block;min-width:1.9em;text-align:center;background:var(--accbg);color:var(--acc);border-radius:8px;margin-right:8px;padding:0 6px}
+html[data-course="ipe"] h3{font-size:1rem;margin:14px 0 4px;color:var(--acc)}
+html[data-course="ipe"] ul{margin:4px 0 8px;padding-left:1.2em}
+html[data-course="ipe"] li{margin:3px 0}
+html[data-course="ipe"] p{margin:6px 0}
+html[data-course="ipe"] .f{background:var(--code);border-left:3px solid var(--acc);padding:7px 10px;border-radius:6px;margin:6px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;overflow-x:auto}
+html[data-course="ipe"] .tw{overflow-x:auto;margin:8px 0}
+html[data-course="ipe"] table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:420px}
+html[data-course="ipe"] th,html[data-course="ipe"] td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+html[data-course="ipe"] th{background:var(--accbg)}
+html[data-course="ipe"] .tip{background:var(--accbg);border-radius:8px;padding:8px 11px;margin:10px 0;font-size:.93rem}
+html[data-course="ipe"] svg{max-width:100%;height:auto;display:block;margin:8px 0}
+html[data-course="ipe"] .q{border-top:1px dashed var(--line);margin-top:14px;padding-top:4px}
+html[data-course="ipe"] .q h3{margin:8px 0 4px}
+html[data-course="ipe"] .tag{font-size:.74rem;background:var(--accbg);color:var(--acc);border-radius:6px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+html[data-course="ipe"] pre.mermaid{background:var(--code);border-radius:8px;padding:8px;overflow-x:auto;font-size:.8rem;margin:8px 0}
+html[data-course="ipe"] .ans{background:var(--accbg);border-radius:8px;padding:7px 11px;margin:8px 0;font-weight:600}
+html[data-course="ipe"] .warn{background:var(--ref);border:1px solid var(--refl);border-radius:8px;padding:6px 10px;margin:8px 0;font-size:.88rem}
+html[data-course="ipe"] .mermaid-diagram{margin-block:4px}
+html[data-course="ipe"] .mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}
+
+/* 3. Shared layer ------------------------------------------------------ */
+html[data-course][data-page]{scroll-behavior:smooth}
+html[data-course][data-page] body{background:var(--bg);color:var(--text)}
+html[data-course][data-page] :is(h1,h2,h3,h4,summary,.btn,nav a,.nav a){font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+
+/* links inside the page text */
+html[data-course][data-page] main a:not([class]){color:var(--accent)}
+
+/* buttons: outlined in the hint colour, fill with the accent on hover */
+html[data-course][data-page] :is(.back,.btn,.deeper a,.dd a,.pnav a){
+  display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;min-height:40px;
+  padding:6px 13px;border:1px solid var(--hint);border-radius:8px;
+  background:transparent;color:var(--accent);
+  font-weight:600;font-size:14px;line-height:1.2;text-decoration:none;cursor:pointer;
+  max-width:100%;text-align:center;
+}
+html[data-course][data-page] :is(.back,.btn){white-space:nowrap}
+html[data-course][data-page] :is(.deeper a,.dd a,.pnav a){white-space:normal}
+html[data-course][data-page] :is(.back,.btn,.deeper a,.dd a,.pnav a):is(:hover,:focus-visible){background:var(--accent);color:var(--bg);opacity:1}
+
+/* pill navigation: a hint outline (the padding is 1px smaller, so the pills keep their size) */
+html[data-course][data-page] :is(nav:not(.toc) a,.nav a){
+  flex:none;display:inline-block;padding:4px 10px;border:1px solid var(--hint);border-radius:999px;
+  background:var(--accent-2);color:var(--accent);
+  font-size:13px;font-weight:600;line-height:1.4;text-decoration:none;white-space:nowrap;
+}
+html[data-course][data-page] :is(nav:not(.toc) a,.nav a):is(:hover,:focus-visible){background:var(--accent);color:var(--bg)}
+
+/* widget buttons and dropdowns in the page text; in the top bar, the search-row buttons and Expand / Collapse all */
+html[data-layout][data-course][data-page] main :is(button,select),html[data-course][data-page] .top :is(.tools button,.end>button){border-color:var(--hint)}
+
+/* keyboard focus */
+html[data-course][data-page] :is(a,button,summary,input,select,textarea):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* small screens */
+@media(max-width:520px){
+  html[data-course][data-page] body{font-size:15.5px}
+  html[data-course][data-page] h1{font-size:1.55rem}
+  html[data-course][data-page] section{padding-left:12px;padding-right:12px}
+}
+
+/* keep the top bar usable when it holds several buttons */
+html[data-course][data-page] .bar{flex-wrap:wrap}
+
+/* 3b. Shared page layout -----------------------------------------------------
+   Pages with <html data-layout="shared"> use one frame: a sticky top bar (Home,
+   a parent or sibling page, in-page pills), a page title and card sections.
+   The per-course sections above keep only what is specific to that course's
+   content (widgets, tables, diagrams, local colours). Courses are moved onto this
+   layer one at a time; it sits last so it wins ties with the older rules. */
+html[data-layout]{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);scroll-padding-top:calc(env(safe-area-inset-top,0px) + 104px);-webkit-text-size-adjust:100%}
+html[data-layout] *,html[data-layout] *::before,html[data-layout] *::after{box-sizing:border-box}
+html[data-layout] body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+html[data-layout] body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:11}
+
+/* top bar: [Home] [parent or sibling page] ... pills ... (the pills drop to a second row on phones) */
+html[data-layout] .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--border)}
+html[data-layout] .top .nav{flex:1 1 0;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
+@media (max-width:720px){
+  html[data-layout] .top .nav{order:3;flex:1 1 100%}
+}
+
+/* page title and card sections */
+html[data-layout] main{max-width:860px;margin:0 auto;padding:16px 14px 48px}
+html[data-layout] .kicker{margin:.5em 0 0;font:700 .76rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+html[data-layout] h1{font-size:1.7rem;line-height:1.2;margin:.3em 0 .2em}
+html[data-layout] .sub{color:var(--muted);margin:0 0 12px}
+html[data-layout] section{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin:14px 0}
+html[data-layout] h2{font-size:1.2rem;line-height:1.3;margin:0 0 6px;color:var(--accent)}
+@media (min-width:700px){
+  html[data-layout] main{padding:24px 20px 64px}
+  html[data-layout] section{padding:20px 24px}
+}
+
+/* reference box and small print */
+html[data-layout] .ref{background:var(--ref);border:1px solid var(--ref-border);border-radius:10px;padding:8px 12px;margin:12px 0 4px;font-size:.88rem}
+html[data-layout] .ref b{display:block;margin-bottom:2px}
+html[data-layout] .note{font-size:.85rem;color:var(--muted)}
+
+/* Read box, Deep-dive button row and Deep-dive library (first used by FLC; every course gets them) */
+html[data-layout] .read{background:var(--accent-2);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;padding:8px 12px;margin:0 0 .9rem;font-size:.92rem}
+html[data-layout] .read b{color:var(--accent)}
+html[data-layout] .dd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 .9rem}
+html[data-layout] .dd span{flex:1 1 100%;color:var(--muted);font-size:.86rem}
+html[data-layout] .lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:10px 0}
+html[data-layout][data-page] main .lib a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--text);border:1px solid color-mix(in srgb,var(--hint) 55%,var(--border));border-radius:12px;padding:10px 12px;background:var(--bg);transition:border-color .12s,transform .12s,box-shadow .12s}
+html[data-layout][data-page] main .lib a:is(:hover,:focus-visible){border-color:var(--hint)}
+@media(hover:hover){html[data-layout][data-page] main .lib a:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.14)}}
+@media(prefers-reduced-motion:reduce){html[data-layout][data-page] main .lib a{transition:none}html[data-layout][data-page] main .lib a:hover{transform:none}}
+html[data-layout] .lib b{color:var(--accent)}
+html[data-layout] .lib span{font-size:.85rem}
+html[data-layout] .lib span::first-letter{text-transform:uppercase}
+html[data-layout] .lib small{color:var(--muted)}
+
+/* top bar utility group on the right (DWM: Expand all) */
+html[data-layout] .top .end{margin-left:auto;display:flex;gap:8px;align-items:center}
+
+/* search / expand row inside the top bar (derivations, theory questions) and the library intro line */
+html[data-layout] .top .tools{flex:1 1 100%;order:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+html[data-layout][data-page="derivations"],html[data-layout][data-page="theory-questions"]{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 150px)}
+html[data-layout] .pg{font-size:12px;color:var(--muted);margin:0 0 8px}
+
+/* theme switch: assets/js/theme.js draws it into <span data-theme-switch> (right end of the top bar) */
+[data-theme-switch]{display:contents}
+html[data-course][data-page] .theme-switch{display:inline-flex;flex:none;margin:0;border:1px solid var(--hint);border-radius:999px;overflow:hidden}
+html[data-course][data-page] .theme-switch button{display:inline-grid;place-items:center;width:34px;height:34px;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--accent);font:inherit;cursor:pointer}
+html[data-course][data-page] .theme-switch button+button{border-left:1px solid color-mix(in srgb,var(--hint) 45%,transparent)}
+html[data-course][data-page] .theme-switch button:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+html[data-course][data-page] .theme-switch button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+html[data-course][data-page] .theme-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html[data-course][data-page] .theme-switch svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ==========================================================================
+   Page transitions
+   Going from one page of this site to another fades the new page in and moves it up 8px, in
+   browsers that support cross-document view transitions. The others load the page as before.
+   The old page stays still underneath, so the screen never dips to the page colour.
+   Both pages have to opt in, and a page loads only its own sheet, so this block is the same in
+   main.css, study-3.2.css and study-4.1.css: change it in all three.
+   Under reduced motion neither page opts in, so nothing runs.
+   Changing the theme or the look on a page fades the same way, in 300ms and without the move:
+   theme.js runs the change as a view transition and marks it with html.vt-swap (under reduced
+   motion it changes at once). Clicks go through that fade to the page, so a second click
+   right after the first still lands.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation-duration: 200ms;
+    }
+
+    ::view-transition-old(root) {
+        animation: none;
+        mix-blend-mode: normal;
+    }
+
+    ::view-transition-new(root) {
+        animation: page-in 200ms ease-out both;
+        mix-blend-mode: normal;
+    }
+
+    @keyframes page-in {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+    }
+
+    html.vt-swap::view-transition-group(*),
+    html.vt-swap::view-transition-old(*),
+    html.vt-swap::view-transition-new(*) {
+        animation-duration: 300ms;
+    }
+
+    html.vt-swap::view-transition-new(root) {
+        animation: swap-in 300ms ease both;
+    }
+
+    html.vt-swap::view-transition {
+        pointer-events: none;
+    }
+
+    @keyframes swap-in {
+        from {
+            opacity: 0;
+        }
+    }
+}
+
+/* The sticky top bar is a group of its own, so it stays where it is while the page moves under it.
+   Only one element per page may carry a name: with two, the browser skips the transition.
+   A theme or look change does not move the page: then the bar fades with it, like the rest of the
+   page, and a click on the bar during that fade reaches its buttons. */
+@media (prefers-reduced-motion: no-preference) {
+    html[data-layout] .top {
+        view-transition-name: top-bar;
+    }
+
+    html.vt-swap[data-layout] .top {
+        view-transition-name: none;
+    }
+}

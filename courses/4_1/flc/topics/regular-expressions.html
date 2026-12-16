@@ -1,56 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-course="flc" data-page="regular-expressions" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deep Dive: Regular Expressions</title>
-<style>
-:root{--bg:#fafaf7;--card:#fff;--tx:#1d2330;--mut:#5b6475;--ac:#2f5bd8;--acbg:#e9efff;--bd:#dfe3ea;--tip:#fff6dc;--tipbd:#e8c766;--code:#f1f3f7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--card:#1c2029;--tx:#e8eaf0;--mut:#9aa3b5;--ac:#8fb0ff;--acbg:#26304a;--bd:#2c3240;--tip:#2e2a18;--tipbd:#8a7430;--code:#252a35;color-scheme:dark}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:110px}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding:8px 12px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-.bar{display:flex;align-items:center;gap:10px;max-width:860px;margin:auto}
-.back{display:inline-flex;padding:8px 14px;border-radius:999px;background:var(--ac);color:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
-.bar b{font-size:14px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-nav{display:flex;gap:6px;overflow-x:auto;max-width:860px;margin:8px auto 0;padding-bottom:4px}
-nav a{flex:none;padding:4px 11px;border-radius:999px;background:var(--acbg);color:var(--ac);text-decoration:none;font-size:13px;font-weight:600}
-main{max-width:860px;margin:auto;padding:16px 14px 60px}
-h1{font-size:1.7rem;line-height:1.25;margin:8px 0}
-.lead{color:var(--mut);margin:0 0 14px}
-section{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 16px 6px;margin:16px 0}
-h2{font-size:1.25rem;margin:0 0 8px}
-h3{font-size:1rem;margin:14px 0 4px;color:var(--ac)}
-.w{font-size:12px;font-weight:600;color:var(--mut);margin-left:6px}
-ul,ol{padding-left:20px;margin:6px 0 12px}
-li{margin:3px 0}
-code{background:var(--code);padding:1px 6px;border-radius:5px;font:0.92em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
-pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:8px 0 12px}
-.tip{background:var(--tip);border-left:4px solid var(--tipbd);padding:8px 12px;border-radius:8px;margin:10px 0 14px;font-size:15px}
-.scroll{overflow-x:auto;margin:8px 0 14px}
-table{border-collapse:collapse;font-size:14px;min-width:100%}
-th,td{border:1px solid var(--bd);padding:5px 9px;text-align:left;vertical-align:top}
-th{background:var(--acbg)}
-details{border:1px solid var(--bd);border-radius:8px;padding:6px 12px;margin:8px 0 12px}
-summary{cursor:pointer;font-weight:600}
-.refs{border-top:1px dashed var(--bd);margin-top:10px;padding:8px 0;font-size:13.5px;color:var(--mut)}
-footer{font-size:13px;color:var(--mut);padding:10px 0}
-@media (min-width:700px){main{padding:24px 20px 80px}h1{font-size:2.1rem}}
-</style>
-</head>
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+<link rel="stylesheet" href="../../../../assets/css/study-4.1.css">
+<script src="../../../../assets/js/theme.js" defer></script></head>
 <body>
-<header>
-<div class="bar"><a class="back" href="../summary.html" aria-label="Back to the summary page">← Back to summary</a><b>Deep dive · regular expressions</b></div>
-<nav><a href="#basics">Basics</a><a href="#laws">Laws</a><a href="#build">Building REs</a><a href="#exam">Exam answers</a><a href="#auto">RE ⇄ automata</a><a href="#lex">In the lexer</a><a href="#prac">Practice</a></nav>
-</header>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="../summary.html">← Summary</a>
+ <nav class="nav" aria-label="On this page"><a href="#basics">Basics</a><a href="#laws">Laws</a><a href="#build">Building REs</a><a href="#exam">Exam answers</a><a href="#auto">RE ⇄ automata</a><a href="#lex">In the lexer</a><a href="#prac">Practice</a></nav>
+ <div class="end"><span data-theme-switch></span></div>
+</div>
 <main>
+<p class="kicker">Deep dive · regular expressions</p>
 <h1>Regular Expressions</h1>
-<p class="lead">Slides 32–38 (alphabets, strings, languages, RE rules) and 285–291 (lexical analysis), plus every “construct regular expressions for…” question from your five papers (Q4b). DFA design from a given regular expression (Q4d) comes in the next page on DFA design. Textbooks: Hopcroft–Motwani–Ullman (HMU), <i>Introduction to Automata Theory, Languages, and Computation</i>, 3rd ed.; Sipser, <i>Introduction to the Theory of Computation</i>; Dragon Book (Aho et al.).</p>
+<p class="sub">Slides 32–38 (alphabets, strings, languages, RE rules) and 285–291 (lexical analysis), plus every “construct regular expressions for…” question from your five papers (Q4b). DFA design from a given regular expression (Q4d) comes in the next page on DFA design. Textbooks: Hopcroft–Motwani–Ullman (HMU), <i>Introduction to Automata Theory, Languages, and Computation</i>, 3rd ed.; Sipser, <i>Introduction to the Theory of Computation</i>; Dragon Book (Aho et al.).</p>
 
 <section id="basics">
 <h2>1. Definition and notation</h2>
+<p class="read"><b>Read:</b> HMU Ch. 3 “Regular Expressions and Languages”, §3.1 “Regular Expressions” (§3.1.1 operators, §3.1.2 building RE’s, §3.1.3 precedence); Sipser Ch. 1 §1.3 “Regular Expressions”; Dragon Book §3.3 “Specification of Tokens”.</p>
 <ul>
 <li><b>Alphabet Σ</b> (finite, non-empty); <b>string</b> = finite sequence of symbols, <code>|w|</code> = its length, <code>ε</code> = empty string (<code>|ε| = 0</code>); <b>Σ*</b> = all strings over Σ including ε; <b>Σ⁺</b> = all non-empty strings; <b>language</b> = any subset of Σ*. A regular expression describes a language; it is <i>not</i> itself a set.</li>
 <li><b>Recursive definition</b> (slides 36–37): the language L(E) of each expression:</li>
@@ -70,11 +41,11 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 <li>Your papers write union as <code>+</code> in some questions and <code>|</code> in others; they mean the same. In a lexer tool (lex/flex) <code>+</code> means “one or more”, not union, so say which convention you use.</li>
 <li><b>Regular language:</b> a language described by some regular expression (equivalently accepted by a DFA/NFA/ε-NFA). Regular languages are closed under union, concatenation and star, as the recursive definition shows.</li>
 </ul>
-<div class="refs"><b>Read:</b> HMU Ch. 3 “Regular Expressions and Languages”, §3.1 “Regular Expressions” (§3.1.1 operators, §3.1.2 building RE’s, §3.1.3 precedence); Sipser Ch. 1 §1.3 “Regular Expressions”; Dragon Book §3.3 “Specification of Tokens”.</div>
 </section>
 
 <section id="laws">
 <h2>2. Algebraic laws (simplifying and checking)</h2>
+<p class="read"><b>Read:</b> HMU §3.4 “Algebraic Laws for Regular Expressions”.</p>
 <div class="scroll"><table>
 <tr><th>Law</th><th>Meaning</th></tr>
 <tr><td><code>R + S = S + R</code>, <code>R + R = R</code>, <code>R + ∅ = R</code></td><td>union is commutative, idempotent, ∅ is its identity</td></tr>
@@ -87,7 +58,6 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 <tr><td><code>(R+S)* = (R*S*)* = (R*+S*)*</code></td><td>all strings over R and S pieces</td></tr>
 </table></div>
 <p>Slide examples: <code>Rε = R</code>; <code>R + ∅ = R</code>; <code>L(1∅) = ∅</code>. <b>Common ways to describe all strings over {0,1}:</b> <code>(0+1)*</code>.</p>
-<div class="refs"><b>Read:</b> HMU §3.4 “Algebraic Laws for Regular Expressions”.</div>
 </section>
 
 <section id="build">
@@ -153,6 +123,7 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 
 <section id="auto">
 <h2>5. Regular expression ⇄ automaton</h2>
+<p class="read"><b>Read:</b> HMU §3.2 “Finite Automata and Regular Expressions” (§3.2.3 converting regular expressions to automata); Sipser Ch. 1 §1.3 (Lemma 1.55 RE → NFA, Lemma 1.60 DFA → RE); Dragon Book §3.7.4.</p>
 <h3>RE → ε-NFA (McNaughton–Yamada–Thompson construction) <span class="w">Dragon Book §3.7.4</span></h3>
 <p>Build the machine by structure; each piece has <b>one start state and one accepting state</b>.</p>
 <div class="scroll"><table>
@@ -170,11 +141,11 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 <li><b>Hence</b> RE, DFA, NFA and ε-NFA describe exactly the same class: the regular languages.</li>
 <li>Languages that need a stack or counting (aⁿbⁿ, balanced parentheses) are <b>not</b> regular; use a CFG or PDA.</li>
 </ul>
-<div class="refs"><b>Read:</b> HMU §3.2 “Finite Automata and Regular Expressions” (§3.2.3 converting regular expressions to automata); Sipser Ch. 1 §1.3 (Lemma 1.55 RE → NFA, Lemma 1.60 DFA → RE); Dragon Book §3.7.4.</div>
 </section>
 
 <section id="lex">
 <h2>6. Regular expressions in the lexical analyzer <span class="w">slides 285–291</span></h2>
+<p class="read"><b>Read:</b> Dragon Book Ch. 3: §3.3.3 “Regular Expressions”, §3.3.5 “Extensions of Regular Expressions”, §3.4 “Recognition of Tokens”; Louden, <i>Compiler Construction: Principles and Practice</i>, Ch. 2 “Scanning”.</p>
 <p>Each token has a <b>pattern</b> written as a regular expression; the lexer matches the longest lexeme and returns <code>&lt;token, attribute&gt;</code>. Typical definitions:</p>
 <div class="scroll"><table>
 <tr><th>Token</th><th>Pattern</th><th>Example lexemes</th></tr>
@@ -190,7 +161,6 @@ footer{font-size:13px;color:var(--mut);padding:10px 0}
 <li>Two rules decide ambiguity: take the <b>longest match</b> (<code>&lt;=</code> not <code>&lt;</code> then <code>=</code>), and if two patterns match equally, the <b>earlier rule</b> wins (keyword before identifier).</li>
 <li>Extended notation in tools: <code>[a-z]</code> (class), <code>R⁺</code> (one or more), <code>R?</code> (optional, = <code>ε+R</code>), <code>R{n}</code>. They are shorthand; the underlying languages are still regular.</li>
 </ul>
-<div class="refs"><b>Read:</b> Dragon Book Ch. 3: §3.3.3 “Regular Expressions”, §3.3.5 “Extensions of Regular Expressions”, §3.4 “Recognition of Tokens”; Louden, <i>Compiler Construction: Principles and Practice</i>, Ch. 2 “Scanning”.</div>
 </section>
 
 <section id="prac">

@@ -1,40 +1,18 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-course="soft-computing" data-page="nn" data-layout="shared"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Neural Networks &amp; Logistic Regression – Deep Dive</title>
-<style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7fb;--card:#fff;--tx:#1d2330;--mu:#5b6478;--ac:#4b3fd6;--ac2:#e8e6ff;--bd:#dfe3ee;--ref:#fff7e0;--refb:#f0d98a;--ok:#e6f7ee;--bad:#fdeaea}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--card:#1b1f2b;--tx:#e8eaf2;--mu:#9aa3b8;--ac:#9d95ff;--ac2:#2a2850;--bd:#2c3244;--ref:#2b2616;--refb:#6b5a22;--ok:#16301f;--bad:#3a1d1d}}
-:root[data-theme="dark"]{--bg:#12141c;--card:#1b1f2b;--tx:#e8eaf2;--mu:#9aa3b8;--ac:#9d95ff;--ac2:#2a2850;--bd:#2c3244;--ref:#2b2616;--refb:#6b5a22;--ok:#16301f;--bad:#3a1d1d}
-html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
-*,*:before,*:after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd);display:flex;gap:8px;align-items:center;padding:8px 12px}
-.back{flex:none;text-decoration:none;color:#fff;background:var(--ac);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px}
-.nav{display:flex;gap:6px;overflow-x:auto}.nav a{flex:none;text-decoration:none;color:var(--ac);background:var(--ac2);padding:5px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
-main{max-width:860px;margin:0 auto;padding:16px 14px 56px}
-h1{font-size:1.7rem;line-height:1.2;margin:.3em 0 .2em}.sub{color:var(--mu);margin:0 0 12px}
-section{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}
-h2{font-size:1.25rem;margin:0 0 6px;color:var(--ac)}h3{font-size:1rem;margin:14px 0 2px}
-p{margin:6px 0}ul,ol{margin:4px 0;padding-left:20px}li{margin:3px 0}
-code,.f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.87em;background:var(--ac2);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
-.ex{background:var(--ok);border-radius:10px;padding:8px 12px;margin:8px 0}
-.trap{background:var(--bad);border-radius:10px;padding:8px 12px;margin:8px 0}
-.key{background:var(--ac2);border-radius:10px;padding:8px 12px;margin:8px 0}
-.ref{background:var(--ref);border:1px solid var(--refb);border-radius:10px;padding:8px 12px;margin-top:12px;font-size:.88rem}
-.pg{font-size:12px;color:var(--mu)}.y{font-size:11px;color:var(--mu);background:var(--ac2);padding:1px 6px;border-radius:6px;white-space:nowrap}
-.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:430px;font-size:.88rem}th,td{border:1px solid var(--bd);padding:5px 8px;text-align:left;vertical-align:top}th{background:var(--ac2)}
-svg{width:100%;height:auto;max-width:520px;display:block;margin:6px auto}svg text{fill:var(--tx);font-size:10px}svg .ax{stroke:var(--mu);stroke-width:1}svg .c{fill:none;stroke-width:2}
-@media(min-width:700px){main{padding:24px 20px 72px}section{padding:20px 26px}}
-button.b{background:var(--ac);color:#fff;border:0;border-radius:999px;padding:7px 12px;font-weight:600;font-size:13px;cursor:pointer;margin:2px}
-textarea,input.i{width:100%;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:6px}
-label{font-size:12px;color:var(--mu);display:block;margin-top:6px}td.h,b.h{background:var(--ok)}
-select.i{width:100%;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);padding:6px;font-size:14px}
-.pnav{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin:22px 0 8px}.pnav a,.rel a{text-decoration:none;color:var(--ac);background:var(--ac2);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px}.pnav span{padding:8px 14px;color:var(--mu);font-size:14px}.rel{margin:6px 0 24px;font-size:14px;color:var(--mu);display:flex;gap:6px;flex-wrap:wrap;align-items:center}.rel a{padding:5px 10px;font-size:13px}
-</style></head><body>
-<div class="top"><a class="back" href="../summary.html">← Summary</a>
-<nav class="nav"><a href="#nn">Neuron</a><a href="#lr">Logistic reg.</a><a href="#loss">Loss</a><a href="#gd">Gradient descent</a><a href="#bp">Backprop</a><a href="#gen">Exam gradients</a><a href="#lab">Explorer</a><a href="#vec">Vectorized</a><a href="#shallow">Shallow NN</a><a href="#act">Activations</a><a href="#ce">Cross-entropy</a><a href="#exam">Exam kit</a></nav></div>
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+<link rel="stylesheet" href="../../../../assets/css/study-4.1.css">
+<script src="../../../../assets/js/theme.js" defer></script></head><body>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="../summary.html">← Summary</a>
+ <nav class="nav" aria-label="On this page"><a href="#nn">Neuron</a><a href="#lr">Logistic reg.</a><a href="#loss">Loss</a><a href="#gd">Gradient descent</a><a href="#bp">Backprop</a><a href="#gen">Exam gradients</a><a href="#lab">Explorer</a><a href="#vec">Vectorized</a><a href="#shallow">Shallow NN</a><a href="#act">Activations</a><a href="#ce">Cross-entropy</a><a href="#exam">Exam kit</a></nav>
+ <div class="end"><span data-theme-switch></span></div>
+</div>
 <main>
+<p class="kicker">Soft Computing · CSE 4137/4237</p>
 <h1>Neural Networks &amp; Logistic Regression – Deep Dive</h1>
 <p class="sub">CSE 4237 · PDF pp. 41–56 (intro), 58–107 (NN basics), 128–158 (cross-entropy), 159–202 (shallow NN, activations); content credit Andrew Ng. Tags: <span class="y">S25</span> <span class="y">F24</span> <span class="y">S24</span> <span class="y">F23</span> <span class="y">S23</span> <span class="y">S22</span> <span class="y">F22</span> mark where a topic was asked. The “dw₁…db” question appeared in <b>every</b> exam.</p>
 
