@@ -23,8 +23,9 @@ import argparse, html, json, os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 DATA = os.path.join(ROOT, 'archive', 'cse2103', 'questions.json')
 
-HEAD_SNIPPET = ('<script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")'
-                'document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>')
+HEAD_SNIPPET = ('<script>(function(){try{var r=document.documentElement,t=localStorage.getItem("theme"),'
+                'l=localStorage.getItem("look");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);'
+                'if(l==="modern")r.setAttribute("data-look","modern")}catch(e){}})()</script>')
 
 
 def e(s):
@@ -33,7 +34,7 @@ def e(s):
 
 def page(title, css, js, body, desc=''):
     return f'''<!doctype html>
-<html lang="en">
+<html lang="en" data-look="legacy">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

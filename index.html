@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-look="legacy">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Dumb Solutions</title>
-    <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
+    <script>(function(){try{var r=document.documentElement,t=localStorage.getItem("theme"),l=localStorage.getItem("look");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);if(l==="modern")r.setAttribute("data-look","modern")}catch(e){}})()</script>
     <link rel="stylesheet" href="assets/css/main.css" />
     <script src="assets/js/theme.js" defer></script>
     <script src="assets/js/library.js" defer></script>

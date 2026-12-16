@@ -476,6 +476,10 @@ html[data-kind][data-page] .theme-switch svg{width:17px;height:17px;fill:none;st
    Both pages have to opt in, and a page loads only its own sheet, so this block is the same in
    main.css, study-3.2.css and study-4.1.css: change it in all three.
    Under reduced motion neither page opts in, so nothing runs.
+   Changing the theme or the look on a page fades the same way, in 300ms and without the move:
+   theme.js runs the change as a view transition and marks it with html.vt-swap (under reduced
+   motion it changes at once). Clicks go through that fade to the page, so a second click
+   right after the first still lands.
    ========================================================================== */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -503,6 +507,26 @@ html[data-kind][data-page] .theme-switch svg{width:17px;height:17px;fill:none;st
         from {
             opacity: 0;
             transform: translateY(8px);
+        }
+    }
+
+    html.vt-swap::view-transition-group(*),
+    html.vt-swap::view-transition-old(*),
+    html.vt-swap::view-transition-new(*) {
+        animation-duration: 300ms;
+    }
+
+    html.vt-swap::view-transition-new(root) {
+        animation: swap-in 300ms ease both;
+    }
+
+    html.vt-swap::view-transition {
+        pointer-events: none;
+    }
+
+    @keyframes swap-in {
+        from {
+            opacity: 0;
         }
     }
 }

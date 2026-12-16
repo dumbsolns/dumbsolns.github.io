@@ -1,4 +1,4 @@
-/* theme.js: the System / Light / Dark switch.
+/* theme.js: the System / Light / Dark switch, and the Legacy / Modern look switch.
 
    The choice is kept in localStorage under "theme": "light" or "dark". No entry means
    System: the stylesheets then follow the device through prefers-color-scheme.
@@ -10,11 +10,24 @@
    keeps them in step, also between tabs. Without JavaScript the span stays empty and the
    page follows the device.
 
+   Look: pages whose <html> carries data-look (the home page, the CSE 2103 pages, Book List and
+   md-index) also get a Legacy | Modern switch, drawn into the same span, before the theme
+   switch. The choice is kept under "look": "modern", or no entry for Legacy (the default).
+   Those pages ship
+   <html data-look="legacy"> and their head script switches to "modern" before first paint, so
+   visitors without JavaScript or storage get Legacy. Pages without data-look get no look switch.
+
+   A click on either switch fades the page over to the new colours or look in 0.3s, in browsers
+   with view transitions (document.startViewTransition). Meanwhile <html> has the class
+   "vt-swap", so the stylesheets can tell it from going to another page. Elsewhere, and under
+   reduced motion, the change is at once.
+
    Pages that build content later (the reader's Library sheet) call window.siteTheme.mount(element). */
 (function () {
   "use strict";
 
   var KEY = "theme";
+  var LOOK_KEY = "look";
   var root = document.documentElement;
   var SVG = "http://www.w3.org/2000/svg";
 
@@ -22,6 +35,11 @@
     { value: "system", label: "System", title: "Match my device" },
     { value: "light", label: "Light", title: "Light" },
     { value: "dark", label: "Dark", title: "Dark" }
+  ];
+
+  var LOOKS = [
+    { value: "legacy", label: "Legacy", title: "The original look of the site" },
+    { value: "modern", label: "Modern", title: "The new look, with cards" }
   ];
 
   var ICONS = {
@@ -63,11 +81,71 @@
     return a === "light" || a === "dark" ? a : "system";
   }
 
+  /* the look: only on pages that carry html[data-look] */
+  function hasLook() {
+    return root.hasAttribute("data-look");
+  }
+
+  function storedLook() {
+    try {
+      return localStorage.getItem(LOOK_KEY) === "modern" ? "modern" : "legacy";
+    } catch (e) {
+      return "legacy";
+    }
+  }
+
+  function saveLook(v) {
+    try {
+      if (v === "modern") localStorage.setItem(LOOK_KEY, "modern");
+      else localStorage.removeItem(LOOK_KEY);
+    } catch (e) {
+      /* storage blocked: the look still applies, but only until the page is left */
+    }
+  }
+
+  function applyLook(v) {
+    root.setAttribute("data-look", v === "modern" ? "modern" : "legacy");
+  }
+
+  /* make a change, faded where the browser can (see the top of this file) */
+  var swapping = null;
+
+  function swap(change) {
+    var still = !document.startViewTransition ||
+      (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (still) {
+      change();
+      return;
+    }
+    var t;
+    root.classList.add("vt-swap");
+    try {
+      t = document.startViewTransition(change);
+    } catch (e) {
+      root.classList.remove("vt-swap");
+      change();
+      return;
+    }
+    swapping = t;
+    var done = function () {
+      if (swapping !== t) return; /* a newer change is running: it keeps the class */
+      swapping = null;
+      root.classList.remove("vt-swap");
+    };
+    if (t && t.finished) t.finished.then(done, done);
+    else done();
+  }
+
   function refresh() {
     var v = current();
-    var buttons = document.querySelectorAll(".theme-switch button");
+    var buttons = document.querySelectorAll(".theme-switch:not(.look-switch) button");
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].setAttribute("aria-pressed", String(buttons[i].getAttribute("data-v") === v));
+    }
+    var look = root.getAttribute("data-look") === "modern" ? "modern" : "legacy";
+    var lb = document.querySelectorAll(".look-switch button");
+    for (var j = 0; j < lb.length; j++) {
+      lb[j].setAttribute("aria-pressed", String(lb[j].getAttribute("data-l") === look));
     }
   }
 
@@ -83,8 +161,32 @@
     return svg;
   }
 
+  function drawLook(host) {
+    var group = document.createElement("span");
+    group.className = "theme-switch theme-switch--labels look-switch";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "Page look");
+    LOOKS.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("data-l", c.value);
+      b.title = c.title;
+      b.textContent = c.label;
+      b.addEventListener("click", function () {
+        saveLook(c.value);
+        swap(function () {
+          applyLook(c.value);
+          refresh();
+        });
+      });
+      group.appendChild(b);
+    });
+    host.appendChild(group);
+  }
+
   function draw(host) {
     if (host.firstChild) return; /* already drawn */
+    if (hasLook()) drawLook(host);
     var labels = host.getAttribute("data-theme-switch") === "labels";
     var group = document.createElement("span");
     group.className = "theme-switch" + (labels ? " theme-switch--labels" : "");
@@ -96,12 +198,19 @@
       b.setAttribute("data-v", c.value);
       b.title = c.title;
       b.appendChild(icon(c.value));
-      if (labels) b.appendChild(document.createTextNode(c.label));
+      if (labels) {
+        var word = document.createElement("span"); /* hidden on phones beside the look switch */
+        word.className = "ts-label";
+        word.textContent = c.label;
+        b.appendChild(word);
+      }
       else b.setAttribute("aria-label", c.title);
       b.addEventListener("click", function () {
         save(c.value);
-        apply(c.value);
-        refresh();
+        swap(function () {
+          apply(c.value);
+          refresh();
+        });
       });
       group.appendChild(b);
     });
@@ -118,6 +227,10 @@
   window.addEventListener("storage", function (e) {
     if (e.key === KEY || e.key === null) {
       apply(stored());
+      refresh();
+    }
+    if (hasLook() && (e.key === LOOK_KEY || e.key === null)) {
+      applyLook(storedLook());
       refresh();
     }
   });
