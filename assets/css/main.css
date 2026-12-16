@@ -380,14 +380,19 @@ body.book-list footer {
     }
 }
 
-/* Home link on the plain pages (Templates, archive, markdown index, Book list) */
+/* Home link on the plain pages (Templates, archive, markdown index, Book list):
+   Home on the left, the theme switch on the right */
 body .homelink {
-    margin: 14px 0 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 16px 0 16px;
     text-align: left;
 }
 
 body .homelink a {
     display: inline-block;
+    margin: 0;
     padding: 6px 13px;
     border: 1px solid var(--accent);
     border-radius: 8px;
@@ -402,4 +407,82 @@ body .homelink a:focus-visible {
     background-color: var(--accent);
     color: var(--on-accent);
     text-decoration: none;
+}
+
+/* ==========================================================================
+   Theme switch. assets/js/theme.js draws it into <span data-theme-switch>;
+   the span itself takes no space, so the switch is laid out by its bar.
+   ========================================================================== */
+
+[data-theme-switch] {
+    display: contents;
+}
+
+.theme-switch {
+    display: inline-flex;
+    flex: none;
+    margin: 0;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.theme-switch button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--accent);
+    font: 600 13px/1 sans-serif;
+    cursor: pointer;
+}
+
+.theme-switch button + button {
+    border-left: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.theme-switch button:hover {
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.theme-switch button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.theme-switch button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+}
+
+.theme-switch svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.theme-switch--labels button {
+    width: auto;
+    padding: 0 12px;
+}
+
+body .homelink .theme-switch {
+    margin-left: auto;
+}
+
+/* Beside the Home button the switch is exactly as tall as that button
+   (15px x 1.3 line + 12px padding + 2px border = 33.5px), so the row does not grow */
+body .homelink a + [data-theme-switch] .theme-switch button {
+    height: 31.5px;
 }

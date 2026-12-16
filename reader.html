@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>PDF Library | Dumb Solutions</title>
     <meta name="description" content="Read the class note PDFs in the browser." />
+    <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
     <link rel="stylesheet" href="assets/css/main.css" />
     <link rel="stylesheet" href="assets/css/reader.css" />
+    <script src="assets/js/theme.js" defer></script>
     <!-- PDF.js 4.10.38 from the jsDelivr CDN. It sets window.pdfjsLib. -->
     <script
       type="module"
@@ -28,6 +30,7 @@
         <button class="rd-btn" id="zin" type="button" aria-label="Zoom in" disabled>+</button>
       </span>
       <a class="rd-btn" id="download" href="#" aria-disabled="true">Download</a>
+      <span data-theme-switch></span>
     </header>
 
     <div class="rd-body">
@@ -76,6 +79,16 @@
           groups.get(e.semester).push(e);
         }
         side.textContent = "";
+        // the theme switch: top of the Library sheet on phones (hidden by CSS on wide screens)
+        const themeRow = document.createElement("div");
+        themeRow.className = "rd-theme";
+        const themeLabel = document.createElement("span");
+        themeLabel.textContent = "Theme";
+        const themeHost = document.createElement("span");
+        themeHost.setAttribute("data-theme-switch", "");
+        themeRow.append(themeLabel, themeHost);
+        side.append(themeRow);
+        if (window.siteTheme) window.siteTheme.mount(themeRow);
         for (const [sem, items] of groups) {
           const h = document.createElement("h2");
           h.textContent = "Semester " + sem;

@@ -451,3 +451,14 @@ html[data-kind][data-page] :is(a,button,summary):focus-visible{outline:2px solid
   html[data-kind][data-page] .chapter{padding-left:.9rem}
 }
 
+
+/* theme switch: assets/js/theme.js draws it into <span data-theme-switch> (right end of the page bar).
+   Its height equals a nav pill (13px x 1.2 line + 12px padding + 2px border = 29.6px), so the bar does not grow. */
+[data-theme-switch]{display:contents}
+html[data-kind][data-page] .theme-switch{display:inline-flex;flex:none;margin:0 0 0 auto;border:1px solid var(--accent);border-radius:999px;overflow:hidden}
+html[data-kind][data-page] .theme-switch button{display:inline-grid;place-items:center;width:30px;height:27.6px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--accent);font:inherit;cursor:pointer}
+html[data-kind][data-page] .theme-switch button+button{border-left:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+html[data-kind][data-page] .theme-switch button:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+html[data-kind][data-page] .theme-switch button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+html[data-kind][data-page] .theme-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+html[data-kind][data-page] .theme-switch svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

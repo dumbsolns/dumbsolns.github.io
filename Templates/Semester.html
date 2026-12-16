@@ -3,10 +3,12 @@
 
 <head>
     <title>Dumb Solutions</title>
+    <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
     <link rel="stylesheet" href="../assets/css/main.css">
+    <script src="../assets/js/theme.js" defer></script>
 </head>
 <body>
-    <p class="homelink"><a href="/">&larr; Home</a></p>
+    <p class="homelink"><a href="/">&larr; Home</a><span data-theme-switch></span></p>
     <div class="gap">
         <br>
     </div>

@@ -297,3 +297,35 @@ body.reader .rd-side a[aria-current="true"] {
         transition: none;
     }
 }
+
+/* Theme switch: at the right end of the toolbar on wide screens. On phones the toolbar keeps
+   its two rows and the switch moves to the top of the Library sheet (.rd-theme, which the
+   script in reader.html adds). */
+.rd-theme {
+    display: none;
+}
+
+.rd-side .rd-theme + h2 {
+    margin-top: 4px;
+}
+
+@media (max-width: 720px) {
+    .rd-bar > [data-theme-switch] {
+        display: none;
+    }
+
+    .rd-theme {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 0 8px 4px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--rd-line);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--rd-hover);
+    }
+}
