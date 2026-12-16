@@ -7,6 +7,8 @@
    2. Per-kind     html[data-kind="guide" | "notes"]: the two page layouts keep their own
                    rules (scoped, so the shared tag names header/nav/.section never clash)
    3. Shared       one body size, the .site-nav bar, small-screen rules
+   4. Transitions  the page-to-page fade, at the end of the file (the same block is in
+                   main.css and study-4.1.css)
    Pages set <html data-kind="..." data-page="course-file">. */
 
 /* 1. Tokens ------------------------------------------------------------ */
@@ -462,3 +464,42 @@ html[data-kind][data-page] .theme-switch button:hover{background:color-mix(in sr
 html[data-kind][data-page] .theme-switch button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
 html[data-kind][data-page] .theme-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 html[data-kind][data-page] .theme-switch svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ==========================================================================
+   Page transitions
+   Going from one page of this site to another fades the new page in and moves it up 8px, in
+   browsers that support cross-document view transitions. The others load the page as before.
+   The old page stays still underneath, so the screen never dips to the page colour.
+   Both pages have to opt in, and a page loads only its own sheet, so this block is the same in
+   main.css, study-3.2.css and study-4.1.css: change it in all three.
+   Under reduced motion neither page opts in, so nothing runs.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation-duration: 200ms;
+    }
+
+    ::view-transition-old(root) {
+        animation: none;
+        mix-blend-mode: normal;
+    }
+
+    ::view-transition-new(root) {
+        animation: page-in 200ms ease-out both;
+        mix-blend-mode: normal;
+    }
+
+    @keyframes page-in {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+    }
+}

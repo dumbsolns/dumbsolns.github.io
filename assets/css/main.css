@@ -790,3 +790,42 @@ body.home .visually-hidden {
         padding-bottom: 24px;
     }
 }
+
+/* ==========================================================================
+   Page transitions
+   Going from one page of this site to another fades the new page in and moves it up 8px, in
+   browsers that support cross-document view transitions. The others load the page as before.
+   The old page stays still underneath, so the screen never dips to the page colour.
+   Both pages have to opt in, and a page loads only its own sheet, so this block is the same in
+   main.css, study-3.2.css and study-4.1.css: change it in all three.
+   Under reduced motion neither page opts in, so nothing runs.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation-duration: 200ms;
+    }
+
+    ::view-transition-old(root) {
+        animation: none;
+        mix-blend-mode: normal;
+    }
+
+    ::view-transition-new(root) {
+        animation: page-in 200ms ease-out both;
+        mix-blend-mode: normal;
+    }
+
+    @keyframes page-in {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+    }
+}
