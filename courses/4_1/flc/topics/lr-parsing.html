@@ -1,21 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-course="flc" data-page="lr-parsing">
+<html lang="en" data-course="flc" data-page="lr-parsing" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deep Dive: LR Parsing</title>
 <link rel="stylesheet" href="../../../../assets/css/study-4.1.css"></head>
 <body>
-<header>
-<div class="bar"><a class="back" href="../summary.html" aria-label="Back to the summary page">← Back to summary</a><b>Deep dive · LR parsing</b></div>
-<nav><a href="#sr">Shift-reduce</a><a href="#items">Items &amp; automaton</a><a href="#tab">Tables</a><a href="#ex1">S→AA</a><a href="#ex2">E,T,F</a><a href="#ex3">R/R conflict</a><a href="#ex4">E→E+T, T→TF</a><a href="#lalr">LR(1)/LALR</a><a href="#theory">Theory Q&amp;A</a><a href="#prac">Practice</a></nav>
-</header>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="../summary.html">← Summary</a>
+ <nav class="nav" aria-label="On this page"><a href="#sr">Shift-reduce</a><a href="#items">Items &amp; automaton</a><a href="#tab">Tables</a><a href="#ex1">S→AA</a><a href="#ex2">E,T,F</a><a href="#ex3">R/R conflict</a><a href="#ex4">E→E+T, T→TF</a><a href="#lalr">LR(1)/LALR</a><a href="#theory">Theory Q&amp;A</a><a href="#prac">Practice</a></nav>
+</div>
 <main>
+<p class="kicker">Deep dive · LR parsing</p>
 <h1>LR Parsing (LR(0), SLR(1), LR(1), LALR)</h1>
-<p class="lead">LR parsing is in <b>every</b> paper (Q2a, 7 marks, plus Q1 and Q3 variants), but your slides only introduce bottom-up/shift-reduce parsing, so this page follows the Dragon Book (Aho, Lam, Sethi, Ullman, <i>Compilers: Principles, Techniques, and Tools</i>, 2nd ed.) and marks the material <b>[book]</b>. It solves the Spring 2025, Spring 2024, Fall 2024, Fall 2023 and Spring 2023 questions.</p>
+<p class="sub">LR parsing is in <b>every</b> paper (Q2a, 7 marks, plus Q1 and Q3 variants), but your slides only introduce bottom-up/shift-reduce parsing, so this page follows the Dragon Book (Aho, Lam, Sethi, Ullman, <i>Compilers: Principles, Techniques, and Tools</i>, 2nd ed.) and marks the material <b>[book]</b>. It solves the Spring 2025, Spring 2024, Fall 2024, Fall 2023 and Spring 2023 questions.</p>
 
 <section id="sr">
 <h2>1. Bottom-up parsing and shift-reduce <span class="w">[book] Dragon Book §4.5</span></h2>
+<p class="read"><b>Read:</b> Dragon Book Ch. 4 “Syntax Analysis”: §4.5 “Bottom-Up Parsing” (§4.5.1 Reductions, §4.5.2 Handle Pruning, §4.5.3 Shift-Reduce Parsing, §4.5.4 Conflicts During Shift-Reduce Parsing); §4.6 “Introduction to LR Parsing: Simple LR” (§4.6.3 The LR-Parsing Algorithm). Louden Ch. 5 “Bottom-Up Parsing”.</p>
 <ul>
 <li><b>Bottom-up</b> parsing builds the parse tree from the leaves up to the start symbol. It is a <b>reverse rightmost derivation</b>: it repeatedly <b>reduces</b> a substring matching the body of a production to its head.</li>
 <li>Example <code>id + id</code> with <code>E→E+T|T, T→T*F|F, F→(E)|id</code>. Rightmost derivation: E ⇒ E+T ⇒ E+F ⇒ E+id ⇒ T+id ⇒ F+id ⇒ id+id. The parser performs these steps <i>backwards</i>.</li>
@@ -43,7 +46,6 @@
 <tr><td>LALR(1)</td><td>per-state lookaheads (merged LR(1) states)</td><td>SLR(1) ⊂ LALR(1)</td></tr>
 <tr><td>LR(1) (canonical)</td><td>exact lookahead per item</td><td>LALR(1) ⊂ LR(1); strongest, biggest tables</td></tr>
 </table></div>
-<div class="refs"><b>Read:</b> Dragon Book Ch. 4 “Syntax Analysis”: §4.5 “Bottom-Up Parsing” (§4.5.1 Reductions, §4.5.2 Handle Pruning, §4.5.3 Shift-Reduce Parsing, §4.5.4 Conflicts During Shift-Reduce Parsing); §4.6 “Introduction to LR Parsing: Simple LR” (§4.6.3 The LR-Parsing Algorithm). Louden Ch. 5 “Bottom-Up Parsing”.</div>
 </section>
 
 <section id="items">
@@ -60,6 +62,7 @@
 
 <section id="tab">
 <h2>3. Filling the table and the conflicts</h2>
+<p class="read"><b>Read:</b> Dragon Book §4.6.4 “Constructing SLR-Parsing Tables”, §4.5.4 “Conflicts During Shift-Reduce Parsing”, §4.8 “Using Ambiguous Grammars”.</p>
 <div class="scroll"><table>
 <tr><th>Item in state i</th><th>LR(0) table</th><th>SLR(1) table</th></tr>
 <tr><td><code>A → α•aβ</code> and goto(i,a)=j</td><td colspan="2">ACTION[i,a] = shift j (a is a terminal)</td></tr>
@@ -74,7 +77,6 @@
 <li>A grammar is <b>LR(0)</b> if no state has a conflict with reduction in all columns; <b>SLR(1)</b> if the FOLLOW-restricted table has no multiple entries. Conflicts that remain mean the grammar is not in that class; use a bigger class (LALR/LR(1)), rewrite the grammar, or give precedence rules (Yacc).</li>
 <li><b>FOLLOW is needed for SLR.</b> Compute FIRST/FOLLOW exactly as in the LL(1) page.</li>
 </ul>
-<div class="refs"><b>Read:</b> Dragon Book §4.6.4 “Constructing SLR-Parsing Tables”, §4.5.4 “Conflicts During Shift-Reduce Parsing”, §4.8 “Using Ambiguous Grammars”.</div>
 </section>
 
 <section id="ex1">
@@ -211,12 +213,12 @@
 
 <section id="lalr">
 <h2>8. LR(1) and LALR(1) in short <span class="w">[book] §4.7</span></h2>
+<p class="read"><b>Read:</b> Dragon Book §4.7 “More Powerful LR Parsers” (§4.7.1 canonical LR(1) items, §4.7.4 canonical LR(1) tables, §4.7.5 LALR tables); §4.9 “Parser Generators” (Yacc).</p>
 <ul>
 <li><b>LR(1) item:</b> <code>[A → α•β, a]</code>, a = lookahead terminal expected after the production is complete. Closure: for <code>[A→α•Bβ, a]</code> add <code>[B→•γ, b]</code> for every b ∈ FIRST(βa). Reduce <code>A→α•</code> only on its own lookahead a (stronger than FOLLOW).</li>
 <li><b>LALR(1):</b> merge LR(1) states with the <b>same core</b> (same LR(0) items), union the lookaheads. Same number of states as SLR/LR(0), almost as powerful as LR(1); merging can introduce reduce/reduce conflicts (never shift/reduce), as in section 6. <b>Yacc/Bison</b> generate LALR(1).</li>
 <li><b>Error handling:</b> blank ACTION cell = error; panic mode pops states until one with a transition on a special <code>error</code> token (Yacc), then discards input until a synchronizing token; phrase-level recovery and error productions are also used.</li>
 </ul>
-<div class="refs"><b>Read:</b> Dragon Book §4.7 “More Powerful LR Parsers” (§4.7.1 canonical LR(1) items, §4.7.4 canonical LR(1) tables, §4.7.5 LALR tables); §4.9 “Parser Generators” (Yacc).</div>
 </section>
 
 <section id="theory">

@@ -1,21 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-course="flc" data-page="regular-expressions">
+<html lang="en" data-course="flc" data-page="regular-expressions" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deep Dive: Regular Expressions</title>
 <link rel="stylesheet" href="../../../../assets/css/study-4.1.css"></head>
 <body>
-<header>
-<div class="bar"><a class="back" href="../summary.html" aria-label="Back to the summary page">← Back to summary</a><b>Deep dive · regular expressions</b></div>
-<nav><a href="#basics">Basics</a><a href="#laws">Laws</a><a href="#build">Building REs</a><a href="#exam">Exam answers</a><a href="#auto">RE ⇄ automata</a><a href="#lex">In the lexer</a><a href="#prac">Practice</a></nav>
-</header>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="../summary.html">← Summary</a>
+ <nav class="nav" aria-label="On this page"><a href="#basics">Basics</a><a href="#laws">Laws</a><a href="#build">Building REs</a><a href="#exam">Exam answers</a><a href="#auto">RE ⇄ automata</a><a href="#lex">In the lexer</a><a href="#prac">Practice</a></nav>
+</div>
 <main>
+<p class="kicker">Deep dive · regular expressions</p>
 <h1>Regular Expressions</h1>
-<p class="lead">Slides 32–38 (alphabets, strings, languages, RE rules) and 285–291 (lexical analysis), plus every “construct regular expressions for…” question from your five papers (Q4b). DFA design from a given regular expression (Q4d) comes in the next page on DFA design. Textbooks: Hopcroft–Motwani–Ullman (HMU), <i>Introduction to Automata Theory, Languages, and Computation</i>, 3rd ed.; Sipser, <i>Introduction to the Theory of Computation</i>; Dragon Book (Aho et al.).</p>
+<p class="sub">Slides 32–38 (alphabets, strings, languages, RE rules) and 285–291 (lexical analysis), plus every “construct regular expressions for…” question from your five papers (Q4b). DFA design from a given regular expression (Q4d) comes in the next page on DFA design. Textbooks: Hopcroft–Motwani–Ullman (HMU), <i>Introduction to Automata Theory, Languages, and Computation</i>, 3rd ed.; Sipser, <i>Introduction to the Theory of Computation</i>; Dragon Book (Aho et al.).</p>
 
 <section id="basics">
 <h2>1. Definition and notation</h2>
+<p class="read"><b>Read:</b> HMU Ch. 3 “Regular Expressions and Languages”, §3.1 “Regular Expressions” (§3.1.1 operators, §3.1.2 building RE’s, §3.1.3 precedence); Sipser Ch. 1 §1.3 “Regular Expressions”; Dragon Book §3.3 “Specification of Tokens”.</p>
 <ul>
 <li><b>Alphabet Σ</b> (finite, non-empty); <b>string</b> = finite sequence of symbols, <code>|w|</code> = its length, <code>ε</code> = empty string (<code>|ε| = 0</code>); <b>Σ*</b> = all strings over Σ including ε; <b>Σ⁺</b> = all non-empty strings; <b>language</b> = any subset of Σ*. A regular expression describes a language; it is <i>not</i> itself a set.</li>
 <li><b>Recursive definition</b> (slides 36–37): the language L(E) of each expression:</li>
@@ -35,11 +38,11 @@
 <li>Your papers write union as <code>+</code> in some questions and <code>|</code> in others; they mean the same. In a lexer tool (lex/flex) <code>+</code> means “one or more”, not union, so say which convention you use.</li>
 <li><b>Regular language:</b> a language described by some regular expression (equivalently accepted by a DFA/NFA/ε-NFA). Regular languages are closed under union, concatenation and star, as the recursive definition shows.</li>
 </ul>
-<div class="refs"><b>Read:</b> HMU Ch. 3 “Regular Expressions and Languages”, §3.1 “Regular Expressions” (§3.1.1 operators, §3.1.2 building RE’s, §3.1.3 precedence); Sipser Ch. 1 §1.3 “Regular Expressions”; Dragon Book §3.3 “Specification of Tokens”.</div>
 </section>
 
 <section id="laws">
 <h2>2. Algebraic laws (simplifying and checking)</h2>
+<p class="read"><b>Read:</b> HMU §3.4 “Algebraic Laws for Regular Expressions”.</p>
 <div class="scroll"><table>
 <tr><th>Law</th><th>Meaning</th></tr>
 <tr><td><code>R + S = S + R</code>, <code>R + R = R</code>, <code>R + ∅ = R</code></td><td>union is commutative, idempotent, ∅ is its identity</td></tr>
@@ -52,7 +55,6 @@
 <tr><td><code>(R+S)* = (R*S*)* = (R*+S*)*</code></td><td>all strings over R and S pieces</td></tr>
 </table></div>
 <p>Slide examples: <code>Rε = R</code>; <code>R + ∅ = R</code>; <code>L(1∅) = ∅</code>. <b>Common ways to describe all strings over {0,1}:</b> <code>(0+1)*</code>.</p>
-<div class="refs"><b>Read:</b> HMU §3.4 “Algebraic Laws for Regular Expressions”.</div>
 </section>
 
 <section id="build">
@@ -118,6 +120,7 @@
 
 <section id="auto">
 <h2>5. Regular expression ⇄ automaton</h2>
+<p class="read"><b>Read:</b> HMU §3.2 “Finite Automata and Regular Expressions” (§3.2.3 converting regular expressions to automata); Sipser Ch. 1 §1.3 (Lemma 1.55 RE → NFA, Lemma 1.60 DFA → RE); Dragon Book §3.7.4.</p>
 <h3>RE → ε-NFA (McNaughton–Yamada–Thompson construction) <span class="w">Dragon Book §3.7.4</span></h3>
 <p>Build the machine by structure; each piece has <b>one start state and one accepting state</b>.</p>
 <div class="scroll"><table>
@@ -135,11 +138,11 @@
 <li><b>Hence</b> RE, DFA, NFA and ε-NFA describe exactly the same class: the regular languages.</li>
 <li>Languages that need a stack or counting (aⁿbⁿ, balanced parentheses) are <b>not</b> regular; use a CFG or PDA.</li>
 </ul>
-<div class="refs"><b>Read:</b> HMU §3.2 “Finite Automata and Regular Expressions” (§3.2.3 converting regular expressions to automata); Sipser Ch. 1 §1.3 (Lemma 1.55 RE → NFA, Lemma 1.60 DFA → RE); Dragon Book §3.7.4.</div>
 </section>
 
 <section id="lex">
 <h2>6. Regular expressions in the lexical analyzer <span class="w">slides 285–291</span></h2>
+<p class="read"><b>Read:</b> Dragon Book Ch. 3: §3.3.3 “Regular Expressions”, §3.3.5 “Extensions of Regular Expressions”, §3.4 “Recognition of Tokens”; Louden, <i>Compiler Construction: Principles and Practice</i>, Ch. 2 “Scanning”.</p>
 <p>Each token has a <b>pattern</b> written as a regular expression; the lexer matches the longest lexeme and returns <code>&lt;token, attribute&gt;</code>. Typical definitions:</p>
 <div class="scroll"><table>
 <tr><th>Token</th><th>Pattern</th><th>Example lexemes</th></tr>
@@ -155,7 +158,6 @@
 <li>Two rules decide ambiguity: take the <b>longest match</b> (<code>&lt;=</code> not <code>&lt;</code> then <code>=</code>), and if two patterns match equally, the <b>earlier rule</b> wins (keyword before identifier).</li>
 <li>Extended notation in tools: <code>[a-z]</code> (class), <code>R⁺</code> (one or more), <code>R?</code> (optional, = <code>ε+R</code>), <code>R{n}</code>. They are shorthand; the underlying languages are still regular.</li>
 </ul>
-<div class="refs"><b>Read:</b> Dragon Book Ch. 3: §3.3.3 “Regular Expressions”, §3.3.5 “Extensions of Regular Expressions”, §3.4 “Recognition of Tokens”; Louden, <i>Compiler Construction: Principles and Practice</i>, Ch. 2 “Scanning”.</div>
 </section>
 
 <section id="prac">

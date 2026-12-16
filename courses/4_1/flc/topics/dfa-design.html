@@ -1,21 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-course="flc" data-page="dfa-design">
+<html lang="en" data-course="flc" data-page="dfa-design" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deep Dive: DFA Design &amp; Regular Expressions → DFA</title>
 <link rel="stylesheet" href="../../../../assets/css/study-4.1.css"></head>
 <body>
-<header>
-<div class="bar"><a class="back" href="../summary.html" aria-label="Back to the summary page">← Back to summary</a><b>Deep dive · DFA design &amp; RE → DFA</b></div>
-<nav><a href="#method">Method</a><a href="#pat">Patterns</a><a href="#re2dfa">RE → DFA</a><a href="#exam">Exam answers</a><a href="#links">DFA ⇄ RE</a><a href="#prac">Practice</a></nav>
-</header>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="../summary.html">← Summary</a>
+ <nav class="nav" aria-label="On this page"><a href="#method">Method</a><a href="#pat">Patterns</a><a href="#re2dfa">RE → DFA</a><a href="#exam">Exam answers</a><a href="#links">DFA ⇄ RE</a><a href="#prac">Practice</a></nav>
+</div>
 <main>
+<p class="kicker">Deep dive · DFA design &amp; RE → DFA</p>
 <h1>DFA Design &amp; Regular Expressions → DFA</h1>
-<p class="lead">The bridge between the two topics: how to <b>design</b> a DFA from a language description or a regular expression, and every such question from your five papers (Q4d: “construct DFAs from the following regular expressions”, plus the Spring 2023 “draw a DFA for…”). Companion pages: <a href="regular-expressions.html">Regular expressions</a> (building REs) and <a href="automata-conversions.html">Automata conversions</a> (NFA → DFA, minimization). Textbooks: Hopcroft–Motwani–Ullman (HMU), <i>Introduction to Automata Theory, Languages, and Computation</i>, 3rd ed.; Sipser, <i>Introduction to the Theory of Computation</i>.</p>
+<p class="sub">The bridge between the two topics: how to <b>design</b> a DFA from a language description or a regular expression, and every such question from your five papers (Q4d: “construct DFAs from the following regular expressions”, plus the Spring 2023 “draw a DFA for…”). Companion pages: <a href="regular-expressions.html">Regular expressions</a> (building REs) and <a href="automata-conversions.html">Automata conversions</a> (NFA → DFA, minimization). Textbooks: Hopcroft–Motwani–Ullman (HMU), <i>Introduction to Automata Theory, Languages, and Computation</i>, 3rd ed.; Sipser, <i>Introduction to the Theory of Computation</i>.</p>
 
 <section id="method">
 <h2>1. The design method</h2>
+<p class="read"><b>Read:</b> HMU Ch. 2 §2.2 “Deterministic Finite Automata” (definition, transition diagrams and tables, extended δ, the language of a DFA); Sipser Ch. 1 §1.1 “Finite Automata” (Designing finite automata, the “reader as automaton” idea).</p>
 <p>A DFA is (Q, Σ, δ, q₀, F) with exactly one move for every state and every symbol. The skill is deciding <b>what each state remembers</b>.</p>
 <ol>
 <li><b>Decide what must be remembered</b> about the prefix read so far: progress through a fixed pattern, the last few symbols, a parity or a count mod n, or “already failed”.</li>
@@ -26,7 +29,6 @@
 <li>Optionally <b>minimize</b>: states that behave the same on every future string can be merged (see the conversions page).</li>
 </ol>
 <div class="tip"><b>For an RE:</b> read it left to right as a sequence of required pieces; draw the chain for the fixed parts, add loops for stars, and branch only where the RE has a union. Build the DFA directly when the RE is small, or first build an NFA and convert it.</div>
-<div class="refs"><b>Read:</b> HMU Ch. 2 §2.2 “Deterministic Finite Automata” (definition, transition diagrams and tables, extended δ, the language of a DFA); Sipser Ch. 1 §1.1 “Finite Automata” (Designing finite automata, the “reader as automaton” idea).</div>
 </section>
 
 <section id="pat">
@@ -140,13 +142,13 @@
 
 <section id="links">
 <h2>5. DFA ⇄ regular expression: checking your answer</h2>
+<p class="read"><b>Read:</b> HMU Ch. 3 §3.2.2 “Converting DFA’s to Regular Expressions by Eliminating States”, Ch. 4 §4.2.1–4.2.2 “Closure under complementation / intersection (product construction)”, §4.4.2 “Testing equivalence of regular languages”; Sipser Ch. 1 §1.1 “The regular operations”.</p>
 <ul>
 <li><b>Describe a DFA in words:</b> name what each state means, then read the final states. That sentence is the “language” you can turn into an RE with the pattern table on the RE page.</li>
 <li><b>DFA → RE:</b> state elimination (HMU §3.2.2). Example: the “ends with 01” DFA gives <code>(0+1)*01</code>.</li>
 <li><b>Compare answers:</b> two DFAs accept the same language iff their minimized forms are identical (HMU §4.4.2); useful for checking that your direct design matches the book answer.</li>
 <li><b>Complement:</b> to get “does <i>not</i> end with 01”, keep the same complete DFA and swap final and non-final states. This does not work on an NFA.</li>
 </ul>
-<div class="refs"><b>Read:</b> HMU Ch. 3 §3.2.2 “Converting DFA’s to Regular Expressions by Eliminating States”, Ch. 4 §4.2.1–4.2.2 “Closure under complementation / intersection (product construction)”, §4.4.2 “Testing equivalence of regular languages”; Sipser Ch. 1 §1.1 “The regular operations”.</div>
 </section>
 
 <section id="prac">

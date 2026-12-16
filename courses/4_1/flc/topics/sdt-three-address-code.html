@@ -1,21 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-course="flc" data-page="sdt-three-address-code">
+<html lang="en" data-course="flc" data-page="sdt-three-address-code" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deep Dive: SDT &amp; Three-Address Code</title>
 <link rel="stylesheet" href="../../../../assets/css/study-4.1.css"></head>
 <body>
-<header>
-<div class="bar"><a class="back" href="../summary.html" aria-label="Back to the summary page">← Back to summary</a><b>Deep dive · SDT &amp; 3-address code</b></div>
-<nav><a href="#why">Why</a><a href="#attr">Attributes</a><a href="#sl">S vs L</a><a href="#ex">Worked SDDs</a><a href="#tac">3-address code</a><a href="#exam">Exam SDD</a><a href="#flow">Control flow</a><a href="#prac">Practice</a></nav>
-</header>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="../summary.html">← Summary</a>
+ <nav class="nav" aria-label="On this page"><a href="#why">Why</a><a href="#attr">Attributes</a><a href="#sl">S vs L</a><a href="#ex">Worked SDDs</a><a href="#tac">3-address code</a><a href="#exam">Exam SDD</a><a href="#flow">Control flow</a><a href="#prac">Practice</a></nav>
+</div>
 <main>
+<p class="kicker">Deep dive · SDT &amp; 3-address code</p>
 <h1>Syntax-Directed Translation &amp; Three-Address Code</h1>
-<p class="lead">Covers semantic analysis, attribute grammars (synthesized, inherited, S- and L-attributed), SDD-driven translation, three-address code and its representations, and the exact exam question “annotate the parse tree and generate code for <code>a := b * -c + b * -c</code>”. Lecture slides 431–451 are the base; the exam parts follow the Dragon Book (Aho, Lam, Sethi, Ullman, <i>Compilers: Principles, Techniques, and Tools</i>, 2nd ed.).</p>
+<p class="sub">Covers semantic analysis, attribute grammars (synthesized, inherited, S- and L-attributed), SDD-driven translation, three-address code and its representations, and the exact exam question “annotate the parse tree and generate code for <code>a := b * -c + b * -c</code>”. Lecture slides 431–451 are the base; the exam parts follow the Dragon Book (Aho, Lam, Sethi, Ullman, <i>Compilers: Principles, Techniques, and Tools</i>, 2nd ed.).</p>
 
 <section id="why">
 <h2>1. Why semantic analysis and SDT?</h2>
+<p class="read"><b>Read:</b> Dragon Book Ch. 5 “Syntax-Directed Translation” (§5.1 Syntax-Directed Definitions; §5.4 Syntax-Directed Translation Schemes); Ch. 2 §2.3 “Syntax-Directed Translation”.</p>
 <ul>
 <li>A parse tree only says the string is <i>well formed</i>. It carries no meaning and no instructions for evaluating anything. The productions of a CFG “do not accommodate how to interpret them” (slides). <b>CFG + semantic rules = Syntax-Directed Definition (SDD).</b></li>
 <li><b>Semantic analysis</b> does scope resolution, type checking and array-bound checking. It must recognize: type mismatch, undeclared variable, reserved-identifier misuse, multiple declarations in one scope, out-of-scope access, and actual/formal parameter mismatch. The parser cannot detect these.</li>
@@ -23,7 +26,6 @@
 <li><b>Expansion vs reduction</b> (slides): expansion replaces a non-terminal using a rule (top-down); reduction replaces a body by its non-terminal (bottom-up). Semantic rules run at reduction in the bottom-up view.</li>
 <li>Typical outputs: values (calculator), postfix strings, syntax trees, <b>three-address code</b> (intermediate code), type information, symbol-table updates.</li>
 </ul>
-<div class="refs"><b>Read:</b> Dragon Book Ch. 5 “Syntax-Directed Translation” (§5.1 Syntax-Directed Definitions; §5.4 Syntax-Directed Translation Schemes); Ch. 2 §2.3 “Syntax-Directed Translation”.</div>
 </section>
 
 <section id="attr">
@@ -168,6 +170,7 @@ a  := t5</pre>
 
 <section id="flow">
 <h2>7. Translating control flow into TAC</h2>
+<p class="read"><b>Read:</b> Dragon Book Ch. 6 “Intermediate-Code Generation”: §6.2 Three-Address Code, §6.4 Translation of Expressions, §6.6 Control Flow (and §6.7 Backpatching). Louden Ch. 6 “Semantic Analysis” (attribute grammars) and Ch. 8 “Code Generation” (TAC and P-code).</p>
 <p>Control statements become labels and jumps. A common scheme: each statement S has an inherited label <b>S.next</b> (where to continue), and conditions B have two jump targets <b>B.true</b> and <b>B.false</b> (Dragon Book §6.6).</p>
 <div class="scroll"><table>
 <tr><th>Statement</th><th>TAC layout</th></tr>
@@ -225,7 +228,6 @@ L5:  i = i + 1
      goto L1
 END:</pre>
 <p>The bounds <code>rows - i</code> and <code>2*i - 1</code> are recomputed every iteration (<code>t1</code> to <code>t3</code> sit <i>inside</i> the loop) because that is what the source says. An optimizer would move them out of the loop since <code>i</code> does not change inside, which is why the exam answer is accepted either way when explained.</p>
-<div class="refs"><b>Read:</b> Dragon Book Ch. 6 “Intermediate-Code Generation”: §6.2 Three-Address Code, §6.4 Translation of Expressions, §6.6 Control Flow (and §6.7 Backpatching). Louden Ch. 6 “Semantic Analysis” (attribute grammars) and Ch. 8 “Code Generation” (TAC and P-code).</div>
 </section>
 
 <section id="prac">

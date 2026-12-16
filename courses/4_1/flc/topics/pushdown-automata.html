@@ -1,21 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-course="flc" data-page="pushdown-automata">
+<html lang="en" data-course="flc" data-page="pushdown-automata" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deep Dive: Pushdown Automata</title>
 <link rel="stylesheet" href="../../../../assets/css/study-4.1.css"></head>
 <body>
-<header>
-<div class="bar"><a class="back" href="../summary.html" aria-label="Back to the summary page">← Back to summary</a><b>Deep dive · pushdown automata</b></div>
-<nav><a href="#def">Definition</a><a href="#idm">IDs &amp; acceptance</a><a href="#design">Design</a><a href="#exam">Exam answers</a><a href="#cfg">PDA ⇄ CFG</a><a href="#theory">Theory Q&amp;A</a><a href="#prac">Practice</a></nav>
-</header>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="../summary.html">← Summary</a>
+ <nav class="nav" aria-label="On this page"><a href="#def">Definition</a><a href="#idm">IDs &amp; acceptance</a><a href="#design">Design</a><a href="#exam">Exam answers</a><a href="#cfg">PDA ⇄ CFG</a><a href="#theory">Theory Q&amp;A</a><a href="#prac">Practice</a></nav>
+</div>
 <main>
+<p class="kicker">Deep dive · pushdown automata</p>
 <h1>Pushdown Automata (PDA)</h1>
-<p class="lead">Slides 342–361: the stack, the 7-tuple, moves (⊢), acceptance, DPDA vs NPDA, and worked designs. Then every PDA question from your papers: Spring 2025 (<code>wwᴿ</code>, input 001100), Spring 2024 (<code>w01wᴿ</code>, input 100101), Spring 2023 (<code>aⁿba²ⁿ</code>, input aabaaaa), plus the theory questions. Textbooks: Hopcroft–Motwani–Ullman (HMU), <i>Introduction to Automata Theory, Languages, and Computation</i>, 3rd ed.; Sipser, <i>Introduction to the Theory of Computation</i>.</p>
+<p class="sub">Slides 342–361: the stack, the 7-tuple, moves (⊢), acceptance, DPDA vs NPDA, and worked designs. Then every PDA question from your papers: Spring 2025 (<code>wwᴿ</code>, input 001100), Spring 2024 (<code>w01wᴿ</code>, input 100101), Spring 2023 (<code>aⁿba²ⁿ</code>, input aabaaaa), plus the theory questions. Textbooks: Hopcroft–Motwani–Ullman (HMU), <i>Introduction to Automata Theory, Languages, and Computation</i>, 3rd ed.; Sipser, <i>Introduction to the Theory of Computation</i>.</p>
 
 <section id="def">
 <h2>1. What a PDA is</h2>
+<p class="read"><b>Read:</b> HMU Ch. 6 “Pushdown Automata”, §6.1 “Definition of the Pushdown Automaton” (§6.1.1 informal introduction, §6.1.2 formal definition, §6.1.3 graphical notation); Sipser Ch. 2 §2.2 “Pushdown Automata” (formal definition, examples).</p>
 <ul>
 <li>A <b>finite automaton + a stack</b> (LIFO, unbounded). The stack gives it memory for counting and matching, which a DFA/NFA does not have. A PDA recognizes exactly the <b>context-free languages</b>.</li>
 <li><b>Formal definition:</b> <code>P = (Q, Σ, Γ, δ, q₀, Z, F)</code>
@@ -34,7 +37,6 @@
 <tr><td>Example</td><td>aⁿbⁿ; <code>w c wᴿ</code> (marked middle)</td><td><code>wwᴿ</code> (the middle must be guessed)</td></tr>
 <tr><td>Link to compilers</td><td>LR parsers behave like DPDAs; deterministic parsing is practical</td><td>general CFG parsing needs backtracking or CYK/Earley</td></tr>
 </table></div>
-<div class="refs"><b>Read:</b> HMU Ch. 6 “Pushdown Automata”, §6.1 “Definition of the Pushdown Automaton” (§6.1.1 informal introduction, §6.1.2 formal definition, §6.1.3 graphical notation); Sipser Ch. 2 §2.2 “Pushdown Automata” (formal definition, examples).</div>
 </section>
 
 <section id="idm">
@@ -126,6 +128,7 @@
 
 <section id="cfg">
 <h2>5. PDA ⇄ CFG</h2>
+<p class="read"><b>Read:</b> HMU §6.3 “Equivalence of PDA’s and CFG’s”, §6.4 “Deterministic Pushdown Automata”; Sipser Ch. 2 §2.2 (Theorem 2.20, equivalence with CFGs); Dragon Book §4.5 “Bottom-Up Parsing” (stack-based parsers).</p>
 <p><b>CFG → PDA (one state, empty-stack acceptance):</b> put the start symbol S on the stack; then
 <br>• for each production <code>A → α</code>: <code>δ(q, ε, A) ∋ (q, α)</code> (replace the variable by its body);
 <br>• for each terminal a: <code>δ(q, a, a) = (q, ε)</code> (match and pop).</p>
@@ -134,7 +137,6 @@
 ⊢ (q,bb,bb) ⊢ (q,b,b) ⊢ (q,ε,ε)   accept (empty stack)</pre>
 <p>This <i>is</i> a top-down (leftmost-derivation) parser: the stack of a predictive LL(1) parser works exactly this way, with a table choosing the production. A bottom-up shift-reduce parser uses the stack the other way round (push input, reduce a handle on top); that is the PDA for LR parsing.</p>
 <p><b>PDA → CFG:</b> variables [pXq] mean “from state p with X on top, reach q with X popped”; the construction is long and only needed for the proof (HMU §6.3.2).</p>
-<div class="refs"><b>Read:</b> HMU §6.3 “Equivalence of PDA’s and CFG’s”, §6.4 “Deterministic Pushdown Automata”; Sipser Ch. 2 §2.2 (Theorem 2.20, equivalence with CFGs); Dragon Book §4.5 “Bottom-Up Parsing” (stack-based parsers).</div>
 </section>
 
 <section id="theory">
