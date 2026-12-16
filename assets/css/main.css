@@ -1,3 +1,67 @@
+/* ==========================================================================
+   Colour tokens
+   Dark is the default and is the navy page this site has always had.
+   Light follows the device (prefers-color-scheme) unless html[data-theme]
+   forces one: "dark" keeps the default, "light" switches to the light set.
+   Keep the two light blocks identical. reader.css uses the same tokens.
+   ========================================================================== */
+
+:root {
+    color-scheme: dark;
+    --bg: rgb(6, 18, 46);
+    --card: rgb(10, 27, 64);
+    --view: rgb(3, 10, 26);
+    --text: white;
+    --muted: rgba(255, 255, 255, 0.65);
+    --faint: rgba(255, 255, 255, 0.55);
+    --fainter: rgba(255, 255, 255, 0.4);
+    --link: white;
+    --link-hover: rgb(177, 231, 231);
+    --accent: rgb(177, 231, 231);
+    --on-accent: rgb(6, 18, 46);
+    --line: rgba(177, 231, 231, 0.3);
+    --dash: rgba(255, 255, 255, 0.2);
+    --shadow: rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+        color-scheme: light;
+        --bg: #f3f6fb;
+        --card: #ffffff;
+        --view: #dfe5f0;
+        --text: #0b1a3a;
+        --muted: #4a5878;
+        --faint: #56627f;
+        --fainter: #5a6684;
+        --link: #0a5c80;
+        --link-hover: #063f59;
+        --accent: #0a5c80;
+        --on-accent: #ffffff;
+        --line: #c9d5e8;
+        --dash: rgba(11, 26, 58, 0.25);
+        --shadow: rgba(11, 26, 58, 0.28);
+    }
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f3f6fb;
+    --card: #ffffff;
+    --view: #dfe5f0;
+    --text: #0b1a3a;
+    --muted: #4a5878;
+    --faint: #56627f;
+    --fainter: #5a6684;
+    --link: #0a5c80;
+    --link-hover: #063f59;
+    --accent: #0a5c80;
+    --on-accent: #ffffff;
+    --line: #c9d5e8;
+    --dash: rgba(11, 26, 58, 0.25);
+    --shadow: rgba(11, 26, 58, 0.28);
+}
+
 * {
     margin: 0px auto;
     font-family: sans-serif;
@@ -5,30 +69,30 @@
 }
 
 body {
-    background-color: rgb(6, 18, 46);
+    background-color: var(--bg);
 }
 
 a:link {
-    color: white;
+    color: var(--link);
     background-color: transparent;
     text-decoration: none;
 }
 
 a:visited {
     /* make it green later */
-    color: white;
+    color: var(--link);
     background-color: transparent;
     text-decoration: none;
 }
 
 a:hover {
-    color: rgb(177,231,231);
+    color: var(--link-hover);
     background-color: transparent;
     text-decoration: underline;
 }
 
 a:active {
-    color: rgb(177,231,231);
+    color: var(--link-hover);
     background-color: transparent;
     text-decoration: underline;
 }
@@ -40,7 +104,7 @@ a:active {
     font-weight: bold;
     font-style: italic;
     font-size: 69px;
-    color: white;
+    color: var(--text);
 }
 
 .semTitle {
@@ -48,7 +112,7 @@ a:active {
     font-weight: bold;
     font-style: italic;
     font-size: 55px;
-    color: white;
+    color: var(--text);
 }
 
 .gap {
@@ -61,7 +125,7 @@ a:active {
     /* font-weight: bold;
     font-style: italic; */
     font-size: 23px;
-    color: white;
+    color: var(--text);
 }
 
 .contents th {
@@ -70,7 +134,7 @@ a:active {
     /* font-weight: bold;
     font-style: italic; */
     font-size: 36px;
-    color: white;
+    color: var(--text);
 }
 
 /* Markdown index (extra/md-index.html) */
@@ -90,7 +154,7 @@ a:active {
 
 .mdnote {
     font-size: 16px;
-    color: rgb(177,231,231);
+    color: var(--accent);
 }
 
 /* ==========================================================================
@@ -121,7 +185,7 @@ body.book-list {
 }
 
 body.book-list a:focus-visible {
-    outline: 2px solid rgb(177, 231, 231);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
 
@@ -131,7 +195,7 @@ body.book-list header {
 
 body.book-list .subtitle-text {
     text-align: center;
-    color: rgba(255, 255, 255, 0.65);
+    color: var(--muted);
     font-size: 18px;
     max-width: 640px;
     margin: 18px auto 0;
@@ -150,14 +214,14 @@ body.book-list .toc a {
     margin: 0;
     display: inline-block;
     padding: 8px 18px;
-    border: 1px solid rgba(177, 231, 231, 0.4);
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
     border-radius: 999px;
     font-size: 15px;
 }
 
 body.book-list .toc a:hover {
-    border-color: rgb(177, 231, 231);
-    background-color: rgba(177, 231, 231, 0.08);
+    border-color: var(--accent);
+    background-color: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
 body.book-list .section {
@@ -171,7 +235,7 @@ body.book-list .subTitle {
     font-weight: bold;
     font-style: italic;
     font-size: 32px;
-    color: white;
+    color: var(--text);
     margin-top: 44px;
     margin-bottom: 18px;
 }
@@ -195,24 +259,24 @@ body.book-list table {
 body.book-list .contents th,
 body.book-list table td {
     padding: 12px 14px;
-    border-bottom: 1px solid rgba(177, 231, 231, 0.18);
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
     vertical-align: top;
 }
 
 body.book-list .contents th {
-    border-bottom: 2px solid rgba(177, 231, 231, 0.45);
+    border-bottom: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
     white-space: nowrap;
 }
 
 body.book-list table td {
     text-align: center;
     font-size: 16px;
-    color: rgba(255, 255, 255, 0.92);
+    color: color-mix(in srgb, var(--text) 92%, transparent);
     transition: background-color 0.15s ease;
 }
 
 body.book-list tbody tr:hover td {
-    background-color: rgba(177, 231, 231, 0.06);
+    background-color: color-mix(in srgb, var(--accent) 6%, transparent);
 }
 
 body.book-list .book-cell {
@@ -224,23 +288,23 @@ body.book-list .tag {
     display: inline-block;
     margin: 2px;
     padding: 3px 10px;
-    border: 1px solid rgba(177, 231, 231, 0.5);
+    border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
     border-radius: 999px;
     font-size: 12px;
     font-style: normal;
     font-weight: 600;
     letter-spacing: 0.03em;
     text-transform: uppercase;
-    color: rgb(177, 231, 231);
+    color: var(--accent);
 }
 
 body.book-list .empty-state {
     text-align: center;
     padding: 28px 20px;
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--faint);
     font-style: italic;
     font-size: 17px;
-    border: 1px dashed rgba(255, 255, 255, 0.2);
+    border: 1px dashed var(--dash);
     border-radius: 10px;
     max-width: 680px;
     margin: 0 auto;
@@ -266,7 +330,7 @@ body.book-list .future-list ol {
 
 body.book-list footer {
     text-align: center;
-    color: rgba(255, 255, 255, 0.4);
+    color: var(--fainter);
     font-size: 14px;
     padding: 72px 0 24px;
 }
@@ -325,9 +389,9 @@ body .homelink {
 body .homelink a {
     display: inline-block;
     padding: 6px 13px;
-    border: 1px solid rgb(177, 231, 231);
+    border: 1px solid var(--accent);
     border-radius: 8px;
-    color: rgb(177, 231, 231);
+    color: var(--accent);
     font-size: 15px;
     font-weight: 600;
     line-height: 1.3;
@@ -335,7 +399,7 @@ body .homelink a {
 
 body .homelink a:hover,
 body .homelink a:focus-visible {
-    background-color: rgb(177, 231, 231);
-    color: rgb(6, 18, 46);
+    background-color: var(--accent);
+    color: var(--on-accent);
     text-decoration: none;
 }
