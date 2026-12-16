@@ -1,20 +1,23 @@
 <!DOCTYPE html>
-<html lang="en" data-course="pattern" data-page="reinforcement-learning">
+<html lang="en" data-course="pattern" data-page="reinforcement-learning" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deep Dive: Reinforcement Learning</title>
 <link rel="stylesheet" href="../../../../assets/css/study-4.1.css"></head>
 <body>
-<header>
- <div class="bar"><a class="back" href="/">← Home</a><a class="back" href="../summary.html#c9">← Summary (ch. 9)</a></div>
- <nav aria-label="Sections"><a href="#why">Why RL</a><a href="#mdp">MDP</a><a href="#ret">Return</a><a href="#val">Value functions</a><a href="#plan">Known model</a><a href="#ql">Q-learning</a><a href="#dqn">Deep RL</a><a href="#ex">Exam kit</a></nav>
-</header>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="../summary.html#c9">← Summary (ch. 9)</a>
+ <nav class="nav" aria-label="On this page"><a href="#why">Why RL</a><a href="#mdp">MDP</a><a href="#ret">Return</a><a href="#val">Value functions</a><a href="#plan">Known model</a><a href="#ql">Q-learning</a><a href="#dqn">Deep RL</a><a href="#ex">Exam kit</a></nav>
+</div>
 <main>
+<p class="kicker">Pattern Recognition · Chapter 9</p>
 <h1>Reinforcement learning: deep dive</h1>
-<p class="lead">From the agent–environment loop to Q-learning and DQN, with every formula built step by step and one example (the car MDP) carried through the whole page.</p>
-<div class="bk"><b>Read:</b> Sutton &amp; Barto, <i>Reinforcement Learning: An Introduction</i> (2nd ed.): Ch. 1 "Introduction", Ch. 3 "Finite Markov Decision Processes" (§3.1 The Agent–Environment Interface, §3.3 Returns and Episodes, §3.5 Policies and Value Functions, §3.6 Optimal Policies and Optimal Value Functions), Ch. 4 §4.4 "Value Iteration", Ch. 2 §2.2 "Action-value Methods" (ε-greedy), Ch. 6 §6.1 "TD Prediction" and §6.5 "Q-learning: Off-policy TD Control". Deep RL: Mnih et al. (2015), "Human-level control through deep reinforcement learning", <i>Nature</i>; S&amp;B Ch. 16 §16.5. Bishop's PRML does not cover RL.</div>
+<p class="sub">From the agent–environment loop to Q-learning and DQN, with every formula built step by step and one example (the car MDP) carried through the whole page.</p>
+<p class="read"><b>Read:</b> Sutton &amp; Barto, <i>Reinforcement Learning: An Introduction</i> (2nd ed.): Ch. 1 "Introduction", Ch. 3 "Finite Markov Decision Processes" (§3.1 The Agent–Environment Interface, §3.3 Returns and Episodes, §3.5 Policies and Value Functions, §3.6 Optimal Policies and Optimal Value Functions), Ch. 4 §4.4 "Value Iteration", Ch. 2 §2.2 "Action-value Methods" (ε-greedy), Ch. 6 §6.1 "TD Prediction" and §6.5 "Q-learning: Off-policy TD Control". Deep RL: Mnih et al. (2015), "Human-level control through deep reinforcement learning", <i>Nature</i>; S&amp;B Ch. 16 §16.5. Bishop's PRML does not cover RL.</p>
 
+<section>
 <h2 id="why">1. Why reinforcement learning?</h2>
 <p>Supervised learning (regression, classification, SVM, Naive Bayes) needs a labelled answer for every input. Often nobody can supply it: what is the "correct" move in chess, or the correct torque for a robot joint? Instead we can tell the learner <b>how well it did</b> afterwards. That is RL: sequential decision making with <b>evaluative feedback</b>.</p>
 <svg viewBox="0 0 520 190" role="img" aria-label="Agent and environment loop">
@@ -33,7 +36,9 @@
 <li><b>Non-stationary data:</b> the states you see depend on your current policy, so the data distribution changes as you learn.</li>
 <li><b>Exploration vs exploitation:</b> repeat the best-known action, or try another that could be better?</li>
 </ul>
+</section>
 
+<section>
 <h2 id="mdp">2. The Markov decision process (MDP)</h2>
 <p>The mathematical model of the loop is a tuple <code>(S, A, T, R, γ)</code>:</p>
 <ul>
@@ -53,7 +58,9 @@
 <tr><td>Warm</td><td>Slow</td><td>Cool (0.5, +1) or Warm (0.5, +1)</td></tr>
 <tr><td>Warm</td><td>Fast</td><td>Overheated (1.0, −10)</td></tr></table></div>
 <p>The slide notes E[R(Cool, Fast, ·)] = 0.5·2 + 0.5·2 = 2. The goal: choose actions so that the total reward is large.</p>
+</section>
 
+<section>
 <h2 id="ret">3. Policy, return and discounting</h2>
 <p>A <b>policy</b> is the agent's strategy: deterministic <code>π(s) = a</code> or stochastic <code>π(a|s) = P(A<sub>t</sub> = a | S<sub>t</sub> = s)</code>. <b>Goal:</b> find the optimal policy, the one with maximal value at every state.</p>
 <p>What should "value" mean? Maximising only the next reward is short-sighted (a big reward now may lead into a trap, like Fast in Warm). Summing all future rewards can diverge for never-ending tasks. The fix is the <b>discounted return</b>:</p>
@@ -64,7 +71,9 @@
 <li>γ = 0: purely greedy. γ → 1: far-sighted. Typical values 0.9–0.99.</li>
 </ul>
 <div class="warn"><b>Problem with raw return:</b> the future is stochastic (random transitions and, if π is stochastic, random actions). The agent cannot compute G<sub>t</sub> before acting because it does not know which trajectory will happen. So we use the <b>expected</b> return, the value function.</div>
+</section>
 
+<section>
 <h2 id="val">4. Value functions and the Bellman equations</h2>
 <h3>State value and action value</h3>
 <div class="f">V_π(s)   = E_π[ G_t | S_t = s ]               how good is it to BE in s, following π
@@ -82,7 +91,9 @@ Q_π(s,a) = E[ R_{t+1} + γ Q_π(S_{t+1}, A_{t+1}) | S_t=s, A_t=a ]</div>
 V*(s)   = max_a Q*(s,a)
 π*(s)   = argmax_a Q*(s,a)</div>
 <div class="tip"><b>Key idea:</b> once you know Q*, the optimal policy is free: in every state pick the action with the highest Q value. So the whole problem becomes "learn Q*".</div>
+</section>
 
+<section>
 <h2 id="plan">5. When the model is known: value iteration</h2>
 <p>If T and R are known we can solve the Bellman optimality equation by repeatedly applying it (S&amp;B §4.4): start with V = 0 and iterate <code>V(s) ← max<sub>a</sub> Σ<sub>s′</sub> T(s,a,s′)[R + γV(s′)]</code>. Car MDP with γ = 0.9 (Overheated has V = 0):</p>
 <div class="tw"><table><tr><th>Iteration</th><th>V(Cool)</th><th>V(Warm)</th></tr><tr><td>1</td><td>2.00</td><td>1.00</td></tr><tr><td>2</td><td>3.35</td><td>2.35</td></tr><tr><td>3</td><td>4.57</td><td>3.57</td></tr><tr><td>→ converged</td><td>15.5</td><td>14.5</td></tr></table></div>
@@ -90,7 +101,9 @@ V*(s)   = max_a Q*(s,a)
 <div class="tw"><table><tr><th>Q*(s,a)</th><th>Slow</th><th>Fast</th></tr><tr><td>Cool</td><td>14.95</td><td><b>15.5</b></td></tr><tr><td>Warm</td><td><b>14.5</b></td><td>−10</td></tr></table></div>
 <p><b>Optimal policy:</b> π*(Cool) = Fast, π*(Warm) = Slow, exactly the policy drawn on the slide. In Warm, Fast would overheat the car (−10), so Slow is better even though it pays less.</p>
 <p class="note">Problem: real problems rarely come with T and R, and the state space can be huge. Hence model-free methods.</p>
+</section>
 
+<section>
 <h2 id="ql">6. Model-free learning: TD and Q-learning</h2>
 <h3>From expectation to samples</h3>
 <p>Without T the expectation in Bellman's equation cannot be computed. But the agent can <b>take a step and observe one actual outcome</b> (s, a, r, s′). Bootstrapping from the current estimate gives a <b>sample target</b> <code>r + γV(s′)</code>. It is noisy (one sample, not the average), so don't overwrite; <b>nudge</b> the old estimate towards it:</p>
@@ -128,7 +141,9 @@ weighted-average form: Q(s,a) ← (1−α) Q(s,a) + α [ r + γ max_{a′} Q(s�
 <tr><td>α</td><td>learns very slowly</td><td>unstable, noisy estimates</td></tr>
 <tr><td>γ</td><td>short-sighted agent</td><td>slow convergence, far horizon</td></tr>
 <tr><td>ε</td><td>under-exploration, stuck in local optimum</td><td>keeps acting randomly, wastes reward</td></tr></table></div>
+</section>
 
+<section>
 <h2 id="dqn">7. Deep RL: from a table to a neural network</h2>
 <p><b>Why tabular Q-learning fails:</b> chess or driving has an astronomical number of states (Atari: raw pixels). You cannot store a table, and you will never visit most states. Even the slide's small grid has 8×7×4 = 224 entries; the table size is |S|·|A|. <b>Solution:</b> <b>function approximation</b>. A network <code>Q(s,a;θ)</code> learns patterns and generalises from visited to similar unvisited states.</p>
 <h3>Turning the TD error into a loss</h3>
@@ -165,7 +180,9 @@ L(θ) = E[ ( y − Q(s,a;θ) )² ]               minimise by gradient descent on
 
 <h3>Class example: combini and lecture hall</h3>
 <p>A 7×8 grid (56 positions). Goal: reach the nearest combini (<b>+1</b>, terminal) while avoiding the lecture hall (<b>−1</b>, terminal); every step to an empty cell costs <b>−0.1</b>. The step penalty makes shorter paths better, so the optimal policy gives the direction to the nearest combini from each cell while steering around the lecture hall. With 4 actions (N, E, S, W) the Q-table has 56×4 entries.</p>
+</section>
 
+<section>
 <h2 id="ex">8. Exam kit</h2>
 <div class="tip"><b>Likely questions (past papers: S23, S23i, F22, S25):</b> Q-learning pseudo-code with the role of each term; MDP vs RL and additive discounted reward; deep RL vs Q-learning; model a robot task as an MDP.</div>
 <h3>Template answer: recycling-robot MDP (S23)</h3>
@@ -188,6 +205,8 @@ L(θ) = E[ ( y − Q(s,a;θ) )² ]               minimise by gradient descent on
 <details><summary>4. What does the TD error measure?</summary><div>The gap between the sample target r + γ max Q(s′,a′) and the current estimate Q(s,a). Zero means the estimate is consistent with what was just observed.</div></details>
 <details><summary>5. Why do DQN's two networks and replay buffer exist?</summary><div>The target network keeps the label y fixed for C steps (stable regression). The replay buffer decorrelates samples and reuses experience.</div></details>
 <details><summary>6. Compute: Q(s,a)=2, r=1, γ=0.9, α=0.1, max Q(s′,·)=4. New Q?</summary><div>Target = 1 + 0.9·4 = 4.6; TD error = 4.6 − 2 = 2.6; Q = 2 + 0.1·2.6 = <b>2.26</b>.</div></details>
+</section>
+
 <div class="links"><a href="/">← Home</a><a href="../summary.html#c9">← Back to summary</a></div>
 </main>
 </body>

@@ -1,25 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" data-course="pattern" data-page="pca">
+<html lang="en" data-course="pattern" data-page="pca" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deep Dive: Principal Component Analysis (PCA)</title>
 <link rel="stylesheet" href="../../../../assets/css/study-4.1.css"></head>
 <body>
-<header>
- <div class="bar"><a class="back" href="/">← Home</a><a class="back" href="../summary.html#c6">← Summary (ch. 6)</a></div>
- <nav aria-label="Sections"><a href="#why">Why</a><a href="#idea">Intuition</a><a href="#bg">Background</a><a href="#der">Derivation</a><a href="#alg">Algorithm</a><a href="#eg">Worked example</a><a href="#demo">Widget</a><a href="#p">Choosing p</a><a href="#rec">Reconstruction</a><a href="#prac">Practical</a><a href="#ex">Exam kit</a></nav>
-</header>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="../summary.html#c6">← Summary (ch. 6)</a>
+ <nav class="nav" aria-label="On this page"><a href="#why">Why</a><a href="#idea">Intuition</a><a href="#bg">Background</a><a href="#der">Derivation</a><a href="#alg">Algorithm</a><a href="#eg">Worked example</a><a href="#demo">Widget</a><a href="#p">Choosing p</a><a href="#rec">Reconstruction</a><a href="#prac">Practical</a><a href="#ex">Exam kit</a></nav>
+</div>
 <main>
+<p class="kicker">Pattern Recognition · Chapter 6</p>
 <h1>Principal component analysis (PCA): deep dive</h1>
-<p class="lead">Dimensionality reduction by keeping the directions of maximum variance: the intuition, the complete Lagrange derivation, the step-by-step algorithm, the lecture's 10-point example and the past-paper example in full, reconstruction error, and the practical traps.</p>
-<div class="bk"><b>Read:</b> Bishop, <i>PRML</i>, §12.1 "Principal Component Analysis": §12.1.1 "Maximum variance formulation", §12.1.2 "Minimum-error formulation", §12.1.3 "Applications of PCA", §12.1.4 "PCA for high-dimensional data". Duda, Hart &amp; Stork, Ch. 3 §3.8.1 "Principal Component Analysis (PCA)". The 10-point worked example matches L. Smith (2002), "A tutorial on principal components analysis". For the Lagrange-multiplier step see Bishop Appendix E. <i>Section numbers follow the usual editions; check your copies.</i></div>
+<p class="sub">Dimensionality reduction by keeping the directions of maximum variance: the intuition, the complete Lagrange derivation, the step-by-step algorithm, the lecture's 10-point example and the past-paper example in full, reconstruction error, and the practical traps.</p>
+<p class="read"><b>Read:</b> Bishop, <i>PRML</i>, §12.1 "Principal Component Analysis": §12.1.1 "Maximum variance formulation", §12.1.2 "Minimum-error formulation", §12.1.3 "Applications of PCA", §12.1.4 "PCA for high-dimensional data". Duda, Hart &amp; Stork, Ch. 3 §3.8.1 "Principal Component Analysis (PCA)". The 10-point worked example matches L. Smith (2002), "A tutorial on principal components analysis". For the Lagrange-multiplier step see Bishop Appendix E. <i>Section numbers follow the usual editions; check your copies.</i></p>
 
+<section>
 <h2 id="why">1. Why reduce dimensions?</h2>
 <p><b>Data compression</b> (slides, credited to Andrew Ng): two features that measure the same thing, such as a length in inches and the same length in centimetres, are redundant. All the points lie almost on a line, so the 2-D data can be reduced to 1-D with little loss. Likewise 3-D points that almost lie in a plane can be reduced to 2-D coordinates on that plane.</p>
 <p><b>Definition (slide):</b> PCA is a method of dimensionality reduction / feature extraction that transforms the data from a d-dimensional space into a new coordinate system of dimension p, where <b>p ≤ d</b> (the worst case is p = d).</p>
 <p>Uses: visualisation (3 genes or 100 genes → a 2-D plot of which samples cluster), less storage and faster learning, removing noise and redundancy, and a defence against overfitting and the curse of dimensionality.</p>
+</section>
 
+<section>
 <h2 id="idea">2. The intuition: a line that fits the spread</h2>
 <p>The slides build PCA with a table of gene measurements for six mice.</p>
 <ul>
@@ -46,7 +51,9 @@
 </ol>
 <h3>How much does each PC explain? The scree plot</h3>
 <p>The variation of a PC is <code>SS(distances)/(n − 1)</code>, which equals the <b>eigenvalue</b> belonging to that PC (slide: "eigenvalues measure the variations"). Example (slide): variation of PC1 = 15 and PC2 = 3, so the total variation around the PCs is 15 + 3 = 18 and PC1 accounts for 15/18 = 83%. A <b>scree plot</b> is the bar chart of these percentages; with 3 genes the slide shows PC1 79%, PC2 15%, PC3 6%.</p>
+</section>
 
+<section>
 <h2 id="bg">3. Background you need</h2>
 <ul>
 <li><b>Mean</b> x̄ = (1/n)Σx<sub>i</sub>. <b>Variance</b> (spread of one variable): s² = Σ(x<sub>i</sub> − x̄)²/(n − 1). Dividing by n − 1 instead of n is <b>Bessel's correction</b> (the ML variance divides by n and is biased, see the parameter-estimation page).</li>
@@ -57,7 +64,9 @@
 <h3>How to find them</h3>
 <p>(A − λI)v = 0 has a non-zero solution only if (A − λI) is <b>not invertible</b> (otherwise multiplying by the inverse would force v = 0, but v must be non-zero, here unit length). A matrix is non-invertible exactly when its determinant is 0, so solve the <b>characteristic equation</b> det(A − λI) = 0 for λ, then solve (A − λI)v = 0 for each λ and normalise.</p>
 <p><b>Mini example:</b> A = [[2,1],[1,2]]: det = (2 − λ)² − 1 = λ² − 4λ + 3 = 0 gives λ = 3 and 1. For λ = 3: (A − 3I)v = 0 gives −v₁ + v₂ = 0, so v = (1,1)/√2. For λ = 1: v = (1,−1)/√2. They are orthogonal.</p>
+</section>
 
+<section>
 <h2 id="der">4. The derivation (why eigenvectors of S)</h2>
 <p><b>Goal:</b> find the direction u₁ along which the projected data have maximum variance. Let X be the centred d × n data matrix. The projection onto u is the row vector <code>y = uᵀX</code> (1 × n).</p>
 <p><b>Variance of the projection.</b> X is centred, so y has mean zero and:</p>
@@ -71,7 +80,9 @@
 variance:  uᵀSu = uᵀ(λu) = λ uᵀu = λ</div>
 <p>So the variance along an eigenvector <b>equals its eigenvalue</b>. To maximise it, pick the eigenvector with the <b>largest eigenvalue</b>: that is <b>PC1</b>. The next components are the next largest eigenvalues; they are mutually orthogonal because S is symmetric. A d × d covariance matrix has d eigenvalue/eigenvector pairs (u₁,λ₁), …, (u<sub>d</sub>,λ<sub>d</sub>) with λ₁ ≥ λ₂ ≥ … ≥ λ<sub>d</sub>; the PCs form an orthonormal basis (at most d of them).</p>
 <div class="tip"><b>Exam wording:</b> "The role of eigenvalues and eigenvectors in PCA: eigenvectors of the covariance matrix are the principal directions; each eigenvalue is the variance of the data along its eigenvector; keep the eigenvectors with the largest eigenvalues."</div>
+</section>
 
+<section>
 <h2 id="alg">5. The algorithm</h2>
 <ol>
 <li><b>Get the data</b> (n observations of d variables).</li>
@@ -93,7 +104,9 @@ Phase 2: testing / inference, for a new sample x_test
   B. project with the stored matrix:        z = W_pᵀ (x − μ_train)
   C. pass z to the classifier → predicted label</div>
 <div class="warn"><b>Never fit PCA on the test data</b> (or on train + test together): the mean and W<sub>p</sub> must come from the training data only and then be re-used unchanged. Otherwise information leaks from the test set, the same mistake discussed on the model-evaluation page.</div>
+</section>
 
+<section>
 <h2 id="eg">6. Worked example: the lecture's 10 points</h2>
 <p>Data (x, y): (2.5, 2.4), (0.5, 0.7), (2.2, 2.9), (1.9, 2.2), (3.1, 3.0), (2.3, 2.7), (2.0, 1.6), (1.0, 1.1), (1.5, 1.6), (1.1, 0.9).</p>
 <ol>
@@ -106,7 +119,9 @@ Phase 2: testing / inference, for a new sample x_test
 <li><b>Using both components</b> (p = d = 2) the projected data are just a rotation of the centred data: nothing is lost.</li>
 </ol>
 <p>Check: the variance of the ten PC1 values is 1.2840 = λ₁, as the derivation says.</p>
+</section>
 
+<section>
 <h2 id="demo">Widget: rotate the line, watch variance and error</h2>
 <div class="wid">
 <p style="margin:0 0 4px"><b>Find PC1 yourself.</b> The ten centred points from the example. Rotate the line through the origin: the segments are the distances to the line (the reconstruction error). The strip shows the 1-D projections.</p>
@@ -124,7 +139,9 @@ Phase 2: testing / inference, for a new sample x_test
 <div id="rd"></div>
 </div>
 <p class="note">At every angle <i>variance along the line + average squared distance to the line = 1.3331</i> (the trace, i.e. total variance). So maximising the first term is the same as minimising the second: the two definitions of "best fit" agree. The maximum, 1.2840, occurs at θ = 47.3° (PC1); the minimum, 0.0491, at 137.3° (PC2).</p>
+</section>
 
+<section>
 <h2 id="p">7. Choosing how many components p</h2>
 <p>Keep as many as are needed to maintain a chosen percentage of the original variance (slide: "choose p based on what percentage of the variance of the original data we would like to maintain"):</p>
 <div class="f">proportion of variance explained by PC i  =  λ_i / (λ₁ + λ₂ + … + λ_d)
@@ -134,12 +151,16 @@ cumulative proportion for p components    =  (λ₁ + … + λ_p) / (λ₁ + …
 <li>Example: eigenvalues 6, 3, 1 give 60%, 30%, 10%; two components keep 90%.</li>
 <li>If the classifier is the goal, choose p by cross-validated accuracy (it is a hyperparameter).</li>
 </ul>
+</section>
 
+<section>
 <h2 id="rec">8. Getting the original data back</h2>
 <p>With the top p components, the approximation of an observation is <code>x̂ = μ + Σ<sub>i≤p</sub> (u<sub>i</sub>ᵀ(x − μ)) u<sub>i</sub> = μ + W<sub>p</sub>W<sub>p</sub>ᵀ(x − μ)</code>. <b>The exact original data are recovered only if all d eigenvectors are used; otherwise information is lost</b> (slide). The loss is exactly the variance you dropped:</p>
 <div class="f">mean squared reconstruction error  =  Σ_{i>p} λ_i        (total squared error over n points = (n − 1) Σ_{i>p} λ_i)</div>
 <p>Check on the example: with p = 1 the dropped variance is λ₂ = 0.0491, so the total squared error is 9 × 0.0491 = 0.442 (computed directly: 0.442). This is also the "minimum-error formulation" of PCA in Bishop §12.1.2: the subspace with maximum variance is the subspace with minimum reconstruction error.</p>
+</section>
 
+<section>
 <h2 id="prac">9. Practical issues and limits</h2>
 <ul>
 <li><b>Scale matters.</b> PCA on the covariance matrix is dominated by the variable with the largest numbers. On the past-paper data (price, weight), if weight were recorded in grams instead of kg the first PC would be essentially (0, 1): all weight. When variables have different units, <b>standardise</b> them (zero mean, unit variance, i.e. PCA on the correlation matrix) first. For the price/weight data PCA on the correlation matrix gives PC1 = (0.707, 0.707) instead of (0.243, 0.970). <i>(Standard practice; the slides do not cover it.)</i></li>
@@ -156,7 +177,9 @@ cumulative proportion for p components    =  (λ₁ + … + λ_p) / (λ₁ + …
 <tr><td>Dimensions</td><td>up to d</td><td>at most C − 1</td></tr>
 <tr><td>Aim</td><td>compression, redundancy removal</td><td>class separability</td></tr></table></div>
 <p class="note">Full treatment of LDA: <a href="lda.html">LDA deep dive</a>.</p>
+</section>
 
+<section>
 <h2 id="ex">10. Exam kit</h2>
 <div class="tip"><b>Past papers:</b> the price/weight PCA (F23, S23i, F22: "show the step-by-step calculation to derive the feature vector"); role of eigenvectors and eigenvalues, and how the covariance matrix helps find the principal components (F24, S23); PCA vs LDA as projection methods (S24).</div>
 <h3>Solved past-paper example: products (price, weight) = (4,7), (5,6), (3,1)</h3>
@@ -193,6 +216,8 @@ cumulative proportion for p components    =  (λ₁ + … + λ_p) / (λ₁ + …
 <details><summary>4. u₁ = (0.6, 0.8) and a centred point (5, 5). Its PC1 coordinate? Reconstruction from PC1 alone?</summary><div>z = 0.6·5 + 0.8·5 = 7. Reconstruction = z·u₁ = (4.2, 5.6) (plus the mean); the error vector is (0.8, −0.6), length 1.</div></details>
 <details><summary>5. 50 samples of 1 000-dimensional data. How many non-zero eigenvalues can S have?</summary><div>At most n − 1 = 49.</div></details>
 <details><summary>6. Why does PCA on raw data in kg and on the same data in grams give different PCs, and what fixes it?</summary><div>The covariance matrix is not scale-invariant: the variable with the largest numbers dominates. Standardise the variables (use the correlation matrix) before PCA.</div></details>
+</section>
+
 <div class="links"><a href="/">← Home</a><a href="../summary.html#c6">← Back to summary</a></div>
 </main>
 <script>

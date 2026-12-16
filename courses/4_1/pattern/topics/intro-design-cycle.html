@@ -1,20 +1,23 @@
 <!DOCTYPE html>
-<html lang="en" data-course="pattern" data-page="intro-design-cycle">
+<html lang="en" data-course="pattern" data-page="intro-design-cycle" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deep Dive: Introduction, Overfitting and the Design Cycle</title>
 <link rel="stylesheet" href="../../../../assets/css/study-4.1.css"></head>
 <body>
-<header>
- <div class="bar"><a class="back" href="/">← Home</a><a class="back" href="../summary.html#c1">← Summary (ch. 1)</a></div>
- <nav aria-label="Sections"><a href="#what">What is PR</a><a href="#repr">Features</a><a href="#fish">Fish example</a><a href="#over">Overfitting</a><a href="#demo">Widget</a><a href="#sys">System</a><a href="#cycle">Design cycle</a><a href="#types">Learning types</a><a href="#map">Roadmap</a><a href="#ex">Exam kit</a></nav>
-</header>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="../summary.html#c1">← Summary (ch. 1)</a>
+ <nav class="nav" aria-label="On this page"><a href="#what">What is PR</a><a href="#repr">Features</a><a href="#fish">Fish example</a><a href="#over">Overfitting</a><a href="#demo">Widget</a><a href="#sys">System</a><a href="#cycle">Design cycle</a><a href="#types">Learning types</a><a href="#map">Roadmap</a><a href="#ex">Exam kit</a></nav>
+</div>
 <main>
+<p class="kicker">Pattern Recognition · Chapter 1</p>
 <h1>Introduction, overfitting and the design cycle: deep dive</h1>
-<p class="lead">What pattern recognition is, how objects become feature vectors, the fish-sorting example, overfitting and bias-variance (with measured numbers), the parts of a recognition system, the design cycle step by step, and a template for the "design a system" exam questions.</p>
-<div class="bk"><b>Read:</b> Duda, Hart &amp; Stork, Ch. 1 "Introduction": §1.1 "Machine Perception", §1.2 "An Example" (the fish), §1.3 "The Sub-problems of Pattern Recognition" (feature extraction, noise, overfitting, model selection, prior knowledge, missing features, segmentation, context, invariances, costs and risks), §1.4 "Learning and Adaptation" (supervised, unsupervised, reinforcement); the design-cycle figure is in the same chapter. Bishop, <i>PRML</i>, Ch. 1 "Introduction": §1.1 "Example: Polynomial Curve Fitting", §1.3 "Model Selection", §1.4 "The Curse of Dimensionality", §1.5 "Decision Theory". Schalkoff, <i>Pattern Recognition: Statistical, Structural and Neural Approaches</i>, Ch. 1. <i>Section numbers follow the usual editions; check your copies.</i></div>
+<p class="sub">What pattern recognition is, how objects become feature vectors, the fish-sorting example, overfitting and bias-variance (with measured numbers), the parts of a recognition system, the design cycle step by step, and a template for the "design a system" exam questions.</p>
+<p class="read"><b>Read:</b> Duda, Hart &amp; Stork, Ch. 1 "Introduction": §1.1 "Machine Perception", §1.2 "An Example" (the fish), §1.3 "The Sub-problems of Pattern Recognition" (feature extraction, noise, overfitting, model selection, prior knowledge, missing features, segmentation, context, invariances, costs and risks), §1.4 "Learning and Adaptation" (supervised, unsupervised, reinforcement); the design-cycle figure is in the same chapter. Bishop, <i>PRML</i>, Ch. 1 "Introduction": §1.1 "Example: Polynomial Curve Fitting", §1.3 "Model Selection", §1.4 "The Curse of Dimensionality", §1.5 "Decision Theory". Schalkoff, <i>Pattern Recognition: Statistical, Structural and Neural Approaches</i>, Ch. 1. <i>Section numbers follow the usual editions; check your copies.</i></p>
 
+<section>
 <h2 id="what">1. What is pattern recognition?</h2>
 <p>Humans are very good at sensing their environment and acting on it: recognising a face, understanding spoken words, reading handwriting, telling fresh food by smell. We want to give machines similar abilities.</p>
 <ul>
@@ -34,7 +37,9 @@
 <li>So "how do we define <b>similarity</b>?" is the central question (the clustering page shows distance and similarity measures).</li>
 </ul>
 <p><b>Applications</b> (slides): machine vision, character recognition (OCR; English handwriting), computer-aided diagnosis (cancer detection and grading from tissue images), speech recognition, face recognition, biometrics (fingerprint classes: arch, tented arch, loop, whorl, …; iris), image-database retrieval, data mining, DNA sequence identification and bioinformatics (clustering microarray data), remote sensing (land-cover classification, building recognition from satellite data), autonomous navigation, license-plate recognition.</p>
+</section>
 
+<section>
 <h2 id="repr">2. Representing patterns: features</h2>
 <p><b>Features</b> are measurable quantities taken from the patterns; they determine how well the classification can be done. A number of features x₁, …, x<sub>l</sub> make up the <b>feature vector</b> <code>x = (x₁, …, x<sub>l</sub>)ᵀ ∈ R<sup>l</sup></code>. Feature vectors are treated as <b>random vectors</b>: two fish of the same species give different measurements.</p>
 <p><b>Example 1 (slides):</b> two image classes that look like textured blobs. Use two features (the plot's axes are μ and σ, presumably the mean and spread of the pixel intensities), and each image becomes a point (σ, μ). The two classes form two clouds that a straight line separates: the classifier is that line.</p>
@@ -46,7 +51,9 @@
 <li>How good is the classifier?</li>
 </ol>
 <p>Each question maps to a chapter: features → PCA and LDA; classifier design → Bayes, perceptron, SVM; how good → model evaluation (see §9).</p>
+</section>
 
+<section>
 <h2 id="fish">3. The fish example</h2>
 <p><b>Task:</b> sort fish on a conveyor belt into sea bass and salmon using optical sensing. <b>Problem analysis:</b> set up a camera, take sample images, and extract candidate features: length, lightness, width, number and shape of fins, position of the mouth, …</p>
 <svg viewBox="0 0 560 70" role="img" aria-label="Fish pipeline">
@@ -73,7 +80,9 @@
 <p>No. Avoid <b>unreliable</b> features; a <b>correlated</b> feature adds nothing and is redundant; consider <b>measurement cost</b> and <b>noise</b>. Too many features lead to the <b>curse of dimensionality</b>: the number of regions of feature space to cover grows exponentially with dimension, so the amount of data needed explodes. Cutting each feature into 10 bins and wanting about 10 samples per cell:</p>
 <div class="tw"><table><tr><th>Features d</th><th>1</th><th>2</th><th>3</th><th>5</th><th>10</th></tr><tr><td>Cells (10<sup>d</sup>)</td><td>10</td><td>100</td><td>1 000</td><td>100 000</td><td>10 000 000 000</td></tr><tr><td>Samples needed (10 per cell)</td><td>100</td><td>1 000</td><td>10 000</td><td>10⁶</td><td>10¹¹</td></tr></table></div>
 <p>With a fixed training set, adding dimensions makes the space sparse: most cells are empty, distances become less meaningful, and classifiers overfit. (Bishop §1.4.)</p>
+</section>
 
+<section>
 <h2 id="over">4. Overfitting, generalisation and bias-variance</h2>
 <p><b>Overfitting versus generalisation.</b> The purpose of machine learning is <b>not</b> "learn the given data as exactly as possible" but "<b>predict unknown data</b> based on the given data". A model that drives the training error to zero may be useless on new data.</p>
 <h3>The slides' story: fitting a polynomial</h3>
@@ -110,7 +119,9 @@
 <li><b>Regularisation:</b> keep all features but reduce the magnitude of the parameters θ<sub>j</sub> by adding a penalty on large weights; works well when many features each contribute a little.</li>
 </ol>
 <p><b>Regularisation in numbers</b> (one data set, M = 9, 10 points): without a penalty the training error is 0 and the test error is 0.41 with weights up to 250 000. Adding the penalty λΣw² with λ = e<sup>−18</sup> brings the largest weight down to 550 (test 0.39); λ = e<sup>−10</sup> gives weights up to 25 and the best test error, 0.345; too large a penalty (λ = 1) underfits again (train 0.45, test 0.60). λ is itself a hyperparameter, chosen on validation data.</p>
+</section>
 
+<section>
 <h2 id="demo">Widget: fit a polynomial and watch it overfit</h2>
 <div class="wid">
 <p style="margin:0 0 4px"><b>Polynomial curve fitting.</b> Dashed grey: the true curve sin(2πx). Blue dots: noisy training points. Green: the fitted polynomial of order M. Try M = 9 with 10 points; then add data or turn on the penalty.</p>
@@ -130,7 +141,9 @@
 <div id="rd"></div>
 </div>
 <p class="note">Compare training and test error as you raise M: training error keeps falling, test error turns upward. The noise level is 0.30, the best any model can do on average. The penalty acts on the weights of a numerically stable polynomial basis, so useful values (about 10⁻² to 1) differ from those quoted above, but the effect is the same: M = 9 with a moderate penalty fits like a gentle curve again.</p>
+</section>
 
+<section>
 <h2 id="sys">5. A pattern recognition system</h2>
 <p>The slide's object/process diagram has two parts: a <b>recognition</b> path, physical environment → data acquisition/sensing → pre-processing → feature extraction → features → classification → post-processing → decision; and a <b>training</b> path, training data → pre-processing → feature extraction/selection → features → model learning/estimation → model, which feeds the classifier.</p>
 <div class="tw"><table><tr><th>Component</th><th>What it does</th><th>Typical issues</th></tr>
@@ -142,7 +155,9 @@
 <tr><td><b>Post-processing</b></td><td>evaluate confidence of decisions; exploit <b>context</b> to improve performance; combine <b>experts</b></td><td>reject option, language models</td></tr></table></div>
 <h3>Challenges for recognition (slides)</h3>
 <p>The same object can look very different: <b>illumination</b> (the same statues under different lighting), <b>viewpoint variation</b> (the same sculpture from different angles), <b>scale</b> (a tall and a short person with the same laptop), <b>deformation</b> (galloping horses), <b>occlusion</b> (a rider partly hidden by trees). Good features must be robust to these.</p>
+</section>
 
+<section>
 <h2 id="cycle">6. The design cycle</h2>
 <svg viewBox="0 0 560 70" role="img" aria-label="The design cycle">
  <rect class="b" x="5" y="15" width="90" height="40" rx="6"/><text x="50" y="39" text-anchor="middle">Collect data</text>
@@ -174,14 +189,18 @@
 <h3>5. Evaluate the classifier</h3>
 <p>How can we estimate performance with the training samples? How can we predict performance on future data? Beware overfitting and generalisation (model-evaluation page).</p>
 <div class="tip"><b>Summary (slide):</b> pattern recognition techniques find applications in many areas (machine learning, statistics, mathematics, computer science, biology, …); there are many sub-problems in the design process; many of them can indeed be solved; more complex learning, searching and optimisation algorithms are being developed with advances in computing; and many fascinating problems remain unsolved.</div>
+</section>
 
+<section>
 <h2 id="types">7. Three kinds of learning</h2>
 <div class="tw"><table><tr><th>Type</th><th>Data</th><th>Feedback</th><th>Example</th><th>Page</th></tr>
 <tr><td><b>Supervised</b></td><td>inputs with labels</td><td>the correct answer for each example</td><td>cat vs dog; fish species</td><td>Bayes, perceptron, SVM</td></tr>
 <tr><td><b>Unsupervised</b></td><td>inputs only</td><td>none; find structure</td><td>cluster customers; group pixels</td><td>clustering, PCA</td></tr>
 <tr><td><b>Reinforcement</b></td><td>actions and consequences</td><td>a reward after the fact</td><td>game playing, robot control</td><td>reinforcement learning</td></tr></table></div>
 <p><b>Unsupervised example (slides):</b> a satellite image has several regions. Computing two features for pixels from each region (x₁, x₂) gives <b>four clusters</b> of points, found without any labels. Only afterwards does a person inspect them and attach the names <i>water, soil, vegetation, forest</i> to the four groups. Clustering discovers the categories; the names come later.</p>
+</section>
 
+<section>
 <h2 id="map">8. Roadmap: where each chapter fits</h2>
 <div class="tw"><table><tr><th>Design-cycle step / question</th><th>Chapter pages</th></tr>
 <tr><td>Select features, reduce dimension</td><td><a href="pca.html">PCA</a> (unsupervised); <a href="lda.html">LDA</a> (uses labels)</td></tr>
@@ -191,7 +210,9 @@
 <tr><td>Train without labels</td><td><a href="clustering.html">k-means and hierarchical clustering</a></td></tr>
 <tr><td>Train from rewards</td><td><a href="reinforcement-learning.html">Reinforcement learning</a></td></tr>
 <tr><td>Evaluate</td><td><a href="model-evaluation.html">Test sets, cross-validation, ROC, significance tests</a></td></tr></table></div>
+</section>
 
+<section>
 <h2 id="ex">9. Exam kit</h2>
 <div class="tip"><b>Past papers:</b> define curse of dimensionality, unsupervised learning and k-fold cross-validation (S25); effect of model complexity on bias and variance (S23, S23i); design a sign-language recognition system (S23 Q1a); build an email spam filter and choose a technique (F23 Q1b); overfitting and the role of the design cycle in explaining your approach.</div>
 <h3>Short definitions</h3>
@@ -229,6 +250,8 @@
 <details><summary>4. Why can a decision that minimises error still be a bad decision?</summary><div>Because errors can have different costs (fish cans, disease screening); the minimum-risk decision weights each mistake by its loss.</div></details>
 <details><summary>5. Name the five steps of the design cycle and one question to ask at each.</summary><div>Collect data (is it representative and large enough?); select features (discriminative, invariant, robust, cheap?); select model (parametric or not, complexity, missing features?); train (supervised, unsupervised or reinforcement?); evaluate (will performance hold on new data, am I overfitting?).</div></details>
 <details><summary>6. In the satellite example, how did the classes get names?</summary><div>The clustering found four groups without labels; a person then looked at the groups and named them water, soil, vegetation and forest.</div></details>
+</section>
+
 <div class="links"><a href="/">← Home</a><a href="../summary.html#c1">← Back to summary</a></div>
 </main>
 <script>

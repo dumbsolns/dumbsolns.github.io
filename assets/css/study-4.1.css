@@ -40,29 +40,11 @@
 html[data-course="pattern"]{--ink:var(--text);--mute:var(--muted);--line:var(--border);--ac:var(--accent);--ac2:var(--accent);--tint:var(--accent-2);--code:var(--accent-2);--ok:#1d7a3e;--warn:#a85b00}
 @media(prefers-color-scheme:dark){html[data-course="pattern"]:not([data-theme="light"]){--ok:#6fd48f;--warn:#f0b35c}}
 html[data-course="pattern"][data-theme="dark"]{--ok:#6fd48f;--warn:#f0b35c}
-html[data-course="pattern"] *{box-sizing:border-box}
-html[data-course="pattern"] header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
-html[data-course="pattern"] .back:hover,html[data-course="pattern"] .back:focus-visible{background:var(--ac);color:var(--bg)}
-html[data-course="pattern"] .bar b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html[data-course="pattern"] nav a{flex:none;padding:3px 11px;border-radius:99px;background:var(--tint);color:var(--ac);text-decoration:none;font-size:14px}
-html[data-course="pattern"] section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px;margin:18px 0}
-html[data-course="pattern"] .lead{color:var(--mute);margin:0 0 1rem}
 html[data-course="pattern"] .bk i{color:var(--ac2);font-style:normal;font-weight:600}
 html[data-course="pattern"] ul{padding-left:1.2rem;margin:.3rem 0}
 html[data-course="pattern"] code{background:var(--code);padding:1px 5px;border-radius:4px;font:.88em ui-monospace,Menlo,Consolas,monospace}
 html[data-course="pattern"] th{background:var(--tint)}
 html[data-course="pattern"] a:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
-html[data-course="pattern"] .deeper{margin:.2rem 0 .9rem}
-html[data-course="pattern"] .deeper a{display:inline-block;padding:6px 12px;border:1px solid var(--ac);border-radius:8px;color:var(--ac);text-decoration:none;font-weight:600;font-size:.92rem}
-html[data-course="pattern"] .deeper a:hover,html[data-course="pattern"] .deeper a:focus-visible{background:var(--ac);color:var(--bg)}
-html[data-course="pattern"] .deeper a+a{margin-left:8px}
-html[data-course="pattern"] .deeper span{color:var(--mute);font-size:.86rem;margin-left:6px}
-@media(max-width:520px){
-html[data-course="pattern"] section{padding:14px 12px}
-html[data-course="pattern"] body{font-size:15.5px}
-}
-html[data-course="pattern"] .bar a.alt{font-size:14px;color:var(--ac2)}
-html[data-course="pattern"] .lead,html[data-course="pattern"] .note{color:var(--mute)}
 html[data-course="pattern"] button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;margin-right:6px}
 html[data-course="pattern"] button:focus-visible,html[data-course="pattern"] a:focus-visible,html[data-course="pattern"] summary:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
 html[data-course="pattern"] .ans{border-left:4px solid var(--ok);padding:4px 11px;margin:.6rem 0;background:var(--code);border-radius:0 6px 6px 0;font-weight:600}
@@ -152,36 +134,8 @@ html[data-course="pattern"] svg .amb{fill:var(--warn);opacity:.35;stroke:none}
 html[data-course="pattern"] details.q{padding:0 11px}
 }
 /* pattern: page-specific variants */
-html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="solves"],[data-page="svm"]){scroll-behavior:smooth;scroll-padding-top:100px}
-html[data-course="pattern"]:is([data-page="derivations"],[data-page="theory-questions"]){scroll-behavior:smooth;scroll-padding-top:150px}
-html[data-course="pattern"]:is([data-page="summary"]){scroll-behavior:smooth;scroll-padding-top:104px}
-html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="derivations"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="svm"],[data-page="theory-questions"]) body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-html[data-course="pattern"]:is([data-page="solves"],[data-page="summary"]) body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="svm"]) .bar{max-width:820px;margin:auto;padding:8px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-html[data-course="pattern"]:is([data-page="summary"]) .bar{max-width:860px;margin:auto;padding:8px 14px;display:flex;align-items:center;gap:12px}
-html[data-course="pattern"]:is([data-page="solves"]) .bar{max-width:860px;margin:auto;padding:8px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-html[data-course="pattern"]:is([data-page="derivations"]) .bar{max-width:820px;margin:auto;padding:8px 14px 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-html[data-course="pattern"]:is([data-page="theory-questions"]) .bar{max-width:840px;margin:auto;padding:8px 14px 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="derivations"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="svm"],[data-page="theory-questions"]) .back{padding:6px 12px;border:1px solid var(--ac);border-radius:8px;color:var(--ac);text-decoration:none;font-weight:600;font-size:14.5px;white-space:nowrap}
-html[data-course="pattern"]:is([data-page="summary"]) .back{display:inline-block;padding:7px 13px;border:1px solid var(--ac);border-radius:8px;color:var(--ac);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
-html[data-course="pattern"]:is([data-page="solves"]) .back{padding:7px 13px;border:1px solid var(--ac);border-radius:8px;color:var(--ac);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
-html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="derivations"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="svm"]) nav{max-width:820px;margin:auto;padding:0 14px 8px;display:flex;gap:6px;overflow-x:auto}
-html[data-course="pattern"]:is([data-page="summary"]) nav{max-width:860px;margin:auto;padding:0 14px 8px;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-html[data-course="pattern"]:is([data-page="solves"]) nav{max-width:860px;margin:auto;padding:0 14px 8px;display:flex;gap:6px;overflow-x:auto}
-html[data-course="pattern"]:is([data-page="theory-questions"]) nav{max-width:840px;margin:auto;padding:0 14px 8px;display:flex;gap:6px;overflow-x:auto}
-html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="derivations"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="svm"]) main{max-width:820px;margin:auto;padding:18px 14px 60px}
-html[data-course="pattern"]:is([data-page="solves"],[data-page="summary"]) main{max-width:860px;margin:auto;padding:18px 14px 60px}
-html[data-course="pattern"]:is([data-page="theory-questions"]) main{max-width:840px;margin:auto;padding:18px 14px 60px}
-html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="derivations"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="solves"],[data-page="svm"],[data-page="theory-questions"]) h1{font:700 1.8rem/1.2 Georgia,serif;margin:.4em 0 .3em}
-html[data-course="pattern"]:is([data-page="summary"]) h1{font:700 1.9rem/1.2 Georgia,"Times New Roman",serif;margin:.4em 0 .3em}
-html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="svm"]) h2{font:700 1.35rem/1.25 Georgia,serif;margin:2.2rem 0 .5rem;color:var(--ac);padding-top:.4rem;border-top:1px solid var(--line)}
-html[data-course="pattern"]:is([data-page="derivations"],[data-page="theory-questions"]) h2{font:700 1.3rem/1.25 Georgia,serif;margin:2rem 0 .5rem;color:var(--ac);padding-top:.4rem;border-top:1px solid var(--line)}
-html[data-course="pattern"]:is([data-page="summary"]) h2{font:700 1.4rem/1.25 Georgia,serif;margin:0 0 .5rem;color:var(--ac)}
-html[data-course="pattern"]:is([data-page="solves"]) h2{font:700 1.35rem/1.25 Georgia,serif;margin:2rem 0 .6rem;color:var(--ac)}
 html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="svm"]) h3{font-size:1.03rem;margin:1.2rem 0 .3rem}
 html[data-course="pattern"]:is([data-page="summary"]) h3{font-size:1.02rem;margin:1.1rem 0 .3rem}
-html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="svm"]) .bk{background:var(--tint);border-left:4px solid var(--ac);padding:7px 12px;margin:.4rem 0 1rem;font-size:.92rem;border-radius:0 6px 6px 0}
-html[data-course="pattern"]:is([data-page="summary"]) .bk{background:var(--tint);border-left:4px solid var(--ac);padding:8px 12px;margin:0 0 .9rem;font-size:.92rem;border-radius:0 6px 6px 0}
 html[data-course="pattern"]:is([data-page="solves"]) .bk{background:var(--tint);border-left:4px solid var(--ac);padding:6px 11px;margin:.2rem 0 .7rem;font-size:.9rem;border-radius:0 6px 6px 0}
 html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="summary"],[data-page="svm"]) li{margin:.25rem 0}
 html[data-course="pattern"]:is([data-page="solves"]) li{margin:.2rem 0}
@@ -200,10 +154,6 @@ html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page
 html[data-course="pattern"]:is([data-page="summary"]) th,html[data-course="pattern"]:is([data-page="summary"]) td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
 html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="derivations"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="solves"],[data-page="svm"],[data-page="theory-questions"]) .note{font-size:.88rem}
 html[data-course="pattern"]:is([data-page="summary"]) .note{color:var(--mute);font-size:.88rem}
-@media(max-width:520px){
-html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="derivations"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="solves"],[data-page="svm"],[data-page="theory-questions"]) h1{font-size:1.5rem}
-html[data-course="pattern"]:is([data-page="summary"]) h1{font-size:1.55rem}
-}
 html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="derivations"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="svm"]) details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 14px}
 html[data-course="pattern"]:is([data-page="solves"]) details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 16px}
 html[data-course="pattern"]:is([data-page="bayesian-decision-theory"],[data-page="clustering"],[data-page="derivations"],[data-page="intro-design-cycle"],[data-page="lda"],[data-page="model-evaluation"],[data-page="parameter-estimation"],[data-page="pca"],[data-page="perceptron"],[data-page="reinforcement-learning"],[data-page="svm"]) summary{cursor:pointer;padding:10px 0;font-weight:600}
@@ -238,8 +188,6 @@ html[data-course="pattern"]:is([data-page="clustering"],[data-page="intro-design
 html[data-course="pattern"]:is([data-page="perceptron"]) .wid button{font:inherit;font-size:14px;padding:6px 14px;margin:8px 6px 0 0;border:1px solid var(--ac);background:var(--card);color:var(--ac);border-radius:8px;cursor:pointer}
 html[data-course="pattern"]:is([data-page="clustering"]) #lg{font:.84rem/1.55 ui-monospace,Menlo,Consolas,monospace;margin-top:8px;max-height:170px;overflow:auto;background:var(--code);padding:8px;border-radius:6px}
 html[data-course="pattern"]:is([data-page="perceptron"]) #lg{font:.84rem/1.55 ui-monospace,Menlo,Consolas,monospace;margin-top:8px;max-height:180px;overflow:auto;background:var(--code);padding:8px;border-radius:6px}
-html[data-course="pattern"]:is([data-page="derivations"]) .tools{max-width:820px;margin:auto;padding:4px 14px 6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-html[data-course="pattern"]:is([data-page="theory-questions"]) .tools{max-width:840px;margin:auto;padding:4px 14px 6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 html[data-course="pattern"]:is([data-page="svm"]) svg .d{stroke:var(--ac2);stroke-width:1.5;stroke-dasharray:5 4}
 html[data-course="pattern"]:is([data-page="theory-questions"]) svg .d{stroke:var(--ac);stroke-width:1.8;stroke-dasharray:5 4;fill:none}
 html[data-course="pattern"]:is([data-page="svm"]) svg .sv{stroke:var(--warn);stroke-width:2.5}
@@ -572,3 +520,8 @@ html[data-layout] .lib small{color:var(--muted)}
 
 /* top bar utility group on the right (DWM: Expand all) */
 html[data-layout] .top .end{margin-left:auto;display:flex;gap:8px;align-items:center}
+
+/* search / expand row inside the top bar (derivations, theory questions) and the library intro line */
+html[data-layout] .top .tools{flex:1 1 100%;order:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+html[data-layout][data-page="derivations"],html[data-layout][data-page="theory-questions"]{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 150px)}
+html[data-layout] .pg{font-size:12px;color:var(--muted);margin:0 0 8px}

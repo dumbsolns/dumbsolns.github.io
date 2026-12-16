@@ -1,21 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-course="pattern" data-page="solves">
+<html lang="en" data-course="pattern" data-page="solves" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pattern Recognition: Solved Past Questions</title>
 <link rel="stylesheet" href="../../../assets/css/study-4.1.css"></head>
 <body>
-<header>
- <div class="bar"><a class="back" href="/">← Back to home</a><a class="alt" href="summary.html">Chapter notes</a></div>
- <nav aria-label="Sections"><a href="#freq">Frequency</a><a href="#calc">Calculations</a><a href="#proof">Derivations</a><a href="#short">Short answers</a></nav>
-</header>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="summary.html">← Summary</a>
+ <nav class="nav" aria-label="On this page"><a href="#freq">Frequency</a><a href="#calc">Calculations</a><a href="#proof">Derivations</a><a href="#short">Short answers</a></nav>
+ <div class="end"><button id="eo">Expand all</button><button id="co">Collapse all</button></div>
+</div>
 <main>
+<p class="kicker">Pattern Recognition</p>
 <h1>Solved past questions (CSE 4113)</h1>
-<p class="lead">Worked answers for the question papers you shared, written with the methods from the chapter notes. Tap a question to open it.</p>
-<p><button id="eo">Expand all</button><button id="co">Collapse all</button></p>
+<p class="sub">Worked answers for the question papers you shared, written with the methods from the chapter notes. Tap a question to open it.</p>
 <p class="note">Exams: S25 = Spring 2025, F24 = Fall 2024, S24 = Spring 2024, F23 = Fall 2023, S23 = Spring 2023, S23i = Spring 2023 improvement, F22 = Fall 2022. Books: (B) Bishop PRML, (D) Duda-Hart-Stork, (SB) Sutton &amp; Barto, (M) Mitchell, (T) Tan et al. Chapter numbers are from the usual editions; check your copy. Variances use 1/n (MLE) unless stated. Blocks with a <b>Deep dive</b> line link to the full topic pages in the <code>pattern</code> folder.</p>
 
+<section>
 <h2 id="freq">What keeps repeating</h2>
 <div class="tw"><table><tr><th>Topic</th><th>Seen in</th></tr>
 <tr><td>Perceptron (batch, single sample, convergence proof)</td><td>F24, S24, F23, F22, S24/S23 (convergence proof)</td></tr>
@@ -31,7 +34,9 @@
 <tr><td>Edit distance, Bellman principle</td><td>F23, S23, S23i, F22</td></tr>
 <tr><td>Q-learning, MDP</td><td>S23, S23i, F22, S25</td></tr>
 <tr><td>Linear regression gradient descent</td><td>S25, F24</td></tr></table></div>
+</section>
 
+<section>
 <h2 id="calc">A. Numerical problems</h2>
 
 <details><summary>A1. k-means, two iterations <small>S25, S23 · 6 points, k=2, C1=(1,1), C2=(5,7)</small></summary><div>
@@ -261,7 +266,9 @@ cos = 20 / (6.78·5.10) = 0.578</div>
 <div class="ans">Predicted y = 1 with and without smoothing.</div>
 <p class="note">Counts were read from a scanned table; recheck them against your paper.</p>
 </div></details>
+</section>
 
+<section>
 <h2 id="proof">B. Derivations and proofs</h2>
 
 <details><summary>B1. Bayes rule minimises average error · zero-one loss rule · minimum-risk rule <small>S25, S24, S23, F24</small></summary><div>
@@ -353,7 +360,9 @@ decision: f(x) = sgn(Σ λ_i y_i (x_i·x) + b)</div>
 <li>Hidden layer: ∂J/∂y_j = −Σ_k (t_k − z_k) f′(net_k) w_kj = −Σ_k w_kj δ_k, so δ_j = f′(net_j) Σ_k w_kj δ_k and Δw_ji = η δ_j x_i.</li>
 <li>The error is propagated back: each hidden sensitivity is the weighted sum of the output sensitivities.</li></ul>
 </div></details>
+</section>
 
+<section>
 <h2 id="short">C. Short answers and reinforcement learning</h2>
 
 <details><summary>C1. Q-learning pseudo-code, MDP, discounted reward <small>S23, S23i, F22, S25 (DRL)</small></summary><div>
@@ -390,6 +399,7 @@ for each episode:
 </div></details>
 
 <p class="note" style="margin-top:2rem">Not worked here: the spam-filter and sign-language system-design questions (answer with the design cycle from chapter 1), MSE-vs-MAE in depth, and the Mahalanobis-distance essay (F24; the calculation is in A6, and B2 covers the covariance-weighted boundary). Lagrangian duality is in B4.</p>
+</section>
 </main>
 <script>
 var d=document.querySelectorAll('details');

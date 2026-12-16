@@ -1,20 +1,23 @@
 <!DOCTYPE html>
-<html lang="en" data-course="pattern" data-page="bayesian-decision-theory">
+<html lang="en" data-course="pattern" data-page="bayesian-decision-theory" data-layout="shared">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deep Dive: Bayesian Decision Theory</title>
 <link rel="stylesheet" href="../../../../assets/css/study-4.1.css"></head>
 <body>
-<header>
- <div class="bar"><a class="back" href="/">← Home</a><a class="back" href="../summary.html#c4">← Summary (ch. 4)</a></div>
- <nav aria-label="Sections"><a href="#basic">Basics</a><a href="#err">Min error</a><a href="#src">Probabilities</a><a href="#risk">Risk &amp; loss</a><a href="#disc">Discriminants</a><a href="#gauss">Gaussian cases</a><a href="#demo">Widget</a><a href="#bound">Error bounds</a><a href="#roc">ROC</a><a href="#more">Extensions</a><a href="#ex">Exam kit</a></nav>
-</header>
+<div class="top">
+ <a class="back" href="/">← Home</a>
+ <a class="back" href="../summary.html#c4">← Summary (ch. 4)</a>
+ <nav class="nav" aria-label="On this page"><a href="#basic">Basics</a><a href="#err">Min error</a><a href="#src">Probabilities</a><a href="#risk">Risk &amp; loss</a><a href="#disc">Discriminants</a><a href="#gauss">Gaussian cases</a><a href="#demo">Widget</a><a href="#bound">Error bounds</a><a href="#roc">ROC</a><a href="#more">Extensions</a><a href="#ex">Exam kit</a></nav>
+</div>
 <main>
+<p class="kicker">Pattern Recognition · Chapter 4</p>
 <h1>Bayesian decision theory: deep dive</h1>
-<p class="lead">The theory of the best possible classifier: posteriors, minimum error, risk and loss, discriminant functions for Gaussian classes (all three cases derived), error bounds, ROC, and the extensions to discrete, missing and compound decisions.</p>
-<div class="bk"><b>Read:</b> Duda, Hart &amp; Stork, Ch. 2 "Bayesian Decision Theory": §2.1 Introduction, §2.2 "Bayesian Decision Theory: Continuous Features" (§2.2.1 two-category), §2.3 "Minimum-Error-Rate Classification", §2.4 "Classifiers, Discriminant Functions, and Decision Surfaces", §2.5 "The Normal Density", §2.6 "Discriminant Functions for the Normal Density" (cases 1–3), §2.7 "Error Probabilities and Integrals", §2.8 "Error Bounds for Normal Densities" (Chernoff, Bhattacharyya, §2.8.3 ROC), §2.9 "Discrete Features", §2.10 "Missing and Noisy Features", §2.12 "Compound Bayesian Decision Theory and Context". Bishop, <i>PRML</i>, §1.5 "Decision Theory" (§1.5.1 misclassification rate, §1.5.2 expected loss, §1.5.3 reject option) and §2.3 "The Gaussian Distribution".</div>
+<p class="sub">The theory of the best possible classifier: posteriors, minimum error, risk and loss, discriminant functions for Gaussian classes (all three cases derived), error bounds, ROC, and the extensions to discrete, missing and compound decisions.</p>
+<p class="read"><b>Read:</b> Duda, Hart &amp; Stork, Ch. 2 "Bayesian Decision Theory": §2.1 Introduction, §2.2 "Bayesian Decision Theory: Continuous Features" (§2.2.1 two-category), §2.3 "Minimum-Error-Rate Classification", §2.4 "Classifiers, Discriminant Functions, and Decision Surfaces", §2.5 "The Normal Density", §2.6 "Discriminant Functions for the Normal Density" (cases 1–3), §2.7 "Error Probabilities and Integrals", §2.8 "Error Bounds for Normal Densities" (Chernoff, Bhattacharyya, §2.8.3 ROC), §2.9 "Discrete Features", §2.10 "Missing and Noisy Features", §2.12 "Compound Bayesian Decision Theory and Context". Bishop, <i>PRML</i>, §1.5 "Decision Theory" (§1.5.1 misclassification rate, §1.5.2 expected loss, §1.5.3 reject option) and §2.3 "The Gaussian Distribution".</p>
 
+<section>
 <h2 id="basic">1. The setting and the vocabulary</h2>
 <p>Bayesian decision theory designs classifiers that make decisions by minimising an expected <b>risk</b>. The simplest risk is the classification error; when some mistakes are worse than others, the risk includes their costs.</p>
 <div class="tw"><table><tr><th>Term</th><th>Symbol</th><th>Meaning (fish example)</th></tr>
@@ -26,7 +29,9 @@
 <div class="f">Bayes' rule:   P(ω_j | x) = p(x | ω_j) P(ω_j) / p(x),      p(x) = Σ_j p(x | ω_j) P(ω_j)
 posterior = likelihood × prior / evidence</div>
 <p>The evidence is the same for all classes, so for <i>comparing</i> classes it only scales the posteriors (they must sum to 1: P(ω₁|x) + P(ω₂|x) = 1).</p>
+</section>
 
+<section>
 <h2 id="err">2. Minimum-error classification</h2>
 <h3>Priors only</h3>
 <p>With no measurement: decide ω₁ if P(ω₁) &gt; P(ω₂), else ω₂. It favours the likelier class and makes the <i>same decision every time</i>; it is optimal when nothing else is known.</p>
@@ -42,7 +47,9 @@ the Bayes rule picks the larger posterior, so  P(error | x) = min[ P(ω₁|x), P
 P(error) = ∫ P(error|x) p(x) dx                        (average error)</div>
 <p>At every x the rule makes P(error|x) as small as it can possibly be; any other rule picks the smaller posterior at some x and increases the error there. Since p(x) ≥ 0, the integral is also minimised. In terms of regions: <code>P(error) = P(ω₂)∫<sub>R₁</sub>p(x|ω₂)dx + P(ω₁)∫<sub>R₂</sub>p(x|ω₁)dx</code>. (Exam: "explain why the Bayes rule minimises the average probability of error".)</p>
 <div class="tip"><b>Priors matter:</b> take p(x|ω₁) = 0.8 and p(x|ω₂) = 0.2 at some x. With equal priors P(ω₁|x) = 0.8. With P(ω₁) = 0.3 and P(ω₂) = 0.7: P(ω₁|x) = 0.24/(0.24 + 0.14) = 0.63. The likelihood is the same; a smaller prior lowers the posterior.</div>
+</section>
 
+<section>
 <h2 id="src">3. Where do the probabilities come from?</h2>
 <ul>
 <li><b>Objective approach:</b> probabilities come only from experiments (frequencies).</li>
@@ -58,7 +65,9 @@ P(error) = ∫ P(error|x) p(x) dx                        (average error)</div>
 </ol>
 <div class="f">P(C₁|x = 1.0) = 0.2081·0.183 / (0.2081·0.183 + 0.0597·0.817) = 0.0381 / 0.0869 = 0.438</div>
 <p>So a car of this height is more likely standard (0.562) even though luxury cars are fairly common at that height: the small luxury prior (0.183) pulls the posterior down.</p>
+</section>
 
+<section>
 <h2 id="risk">4. The general theory: actions, loss and risk</h2>
 <p>Generalise in four ways: use <b>many features</b> (x ∈ R<sup>d</sup>), allow <b>c categories</b>, allow <b>actions other than classifying</b> (such as rejecting), and use a <b>general loss function</b>.</p>
 <ul>
@@ -92,7 +101,9 @@ R(α₂|x) = 100·0.15 + 0·0.85 = 15.00        → minimum risk: α₁, TREAT</
 <div class="warn">The posterior alone says "85% healthy, do nothing", but the expected loss says <b>treat</b>. When errors have unequal costs, the most probable class is not necessarily the best decision.</div>
 <h3>Reject option</h3>
 <p>Add a third action α<sub>r</sub> ("too uncertain, ask a human") with loss λ<sub>r</sub> in every state. Decide the class with the largest posterior unless the minimum risk exceeds λ<sub>r</sub>. With zero-one loss, reject when max<sub>i</sub> P(ω<sub>i</sub>|x) &lt; 1 − λ<sub>r</sub>. Example: λ<sub>r</sub> = 0.3 and posteriors (0.55, 0.45): risk of the best class is 1 − 0.55 = 0.45 &gt; 0.3, so reject. (Bishop §1.5.3.)</p>
+</section>
 
+<section>
 <h2 id="disc">5. Discriminant functions</h2>
 <p>A classifier can be written as c functions g<sub>i</sub>(x): assign x to ω<sub>i</sub> if <code>g<sub>i</sub>(x) &gt; g<sub>j</sub>(x)</code> for all j ≠ i. For the Bayes classifier:</p>
 <ul>
@@ -104,7 +115,9 @@ R(α₂|x) = 100·0.15 + 0·0.85 = 15.00        → minimum risk: α₁, TREAT</
 <p>The log form is used throughout the Gaussian cases. The feature space splits into <b>decision regions</b> R₁…R<sub>c</sub> separated by <b>decision boundaries</b> where g<sub>i</sub>(x) = g<sub>j</sub>(x).</p>
 <p><b>Two categories: a dichotomizer.</b> One function g(x) = g₁(x) − g₂(x): decide ω₁ if g(x) &gt; 0. It gives a simpler rule and a clear geometry (boundary g = 0). With logs:</p>
 <div class="f">g(x) = ln [ p(x|ω₁)/p(x|ω₂) ] + ln [ P(ω₁)/P(ω₂) ]       (log-likelihood ratio + log prior ratio)</div>
+</section>
 
+<section>
 <h2 id="gauss">6. Gaussian class densities N(μ<sub>i</sub>, Σ<sub>i</sub>)</h2>
 <div class="f">g_i(x) = −½ (x − μ_i)ᵀ Σ_i⁻¹ (x − μ_i) − (d/2) ln 2π − ½ ln|Σ_i| + ln P(ω_i)</div>
 <p>The term −(d/2) ln 2π is the same for every class and is dropped. Everything else depends on how much structure we assume for Σ<sub>i</sub>:</p>
@@ -148,7 +161,9 @@ x₀ = ½(μ₁ + μ₂) − { ln[P(ω₁)/P(ω₂)] / [(μ₁ − μ₂)ᵀΣ�
 W_i = −½Σ_i⁻¹,   w_i = Σ_i⁻¹μ_i,   w_i0 = −½μ_iᵀΣ_i⁻¹μ_i − ½ ln|Σ_i| + ln P(ω_i)</div>
 <p>The boundaries are <b>hyperquadrics</b>: hyperplanes, pairs of hyperplanes, hyperspheres, hyperellipsoids, hyperparaboloids and hyperhyperboloids. They are non-linear, and <b>need not pass through the midpoint of the means</b>.</p>
 <p><b>Slide example:</b> μ₁ = (3,6), Σ₁ = diag(½, 2); μ₂ = (3,−2), Σ₂ = diag(2, 2); equal priors. The boundary is the parabola <code>x₂ = 3.514 − 1.125x₁ + 0.1875x₁²</code> (I checked it by solving g₁ = g₂ numerically: e.g. x₁ = 0 → x₂ = 3.514, x₁ = 3 → 1.83). Its lowest point, 1.83 at x₁ = 3, is near the midpoint x₂ = 2, but it curves up to 3.5 at x₁ = 0 and x₁ = 6, far from the straight midpoint line: it bends round ω₁, the class with the smaller spread in x₁, and ω₂ (wider in x₁) owns the region below the parabola.</p>
+</section>
 
+<section>
 <h2 id="demo">Widget: 1-D Gaussian classes and the Bayes boundary</h2>
 <div class="wid">
 <p style="margin:0 0 4px"><b>Two Gaussian classes in one dimension.</b> Class ω₁ is N(0, σ₁²). Curves show p(x|ω<sub>i</sub>)P(ω<sub>i</sub>); the shaded area is the Bayes error (the overlap you cannot remove).</p>
@@ -168,7 +183,9 @@ W_i = −½Σ_i⁻¹,   w_i = Σ_i⁻¹μ_i,   w_i0 = −½μ_iᵀΣ_i⁻¹μ_i 
 <div id="rd"></div>
 </div>
 <p class="note">Try: equal σ and equal priors: the boundary sits at the midpoint of the means (Case I/II in 1-D). Raise P(ω₁): the boundary moves towards ω₂ (away from the likelier class). Make σ₁ ≠ σ₂: you can get <b>two</b> boundaries, because the log densities are quadratic (Case III), and the region of the narrower class becomes an interval.</p>
+</section>
 
+<section>
 <h2 id="bound">7. Error bounds</h2>
 <p>Exact error probabilities require integrating the overlapping densities, which is hard in many dimensions; bounds are easier. Start from min[a, b] ≤ a<sup>β</sup>b<sup>1−β</sup> (for 0 ≤ β ≤ 1):</p>
 <div class="f">P(error) ≤ P(ω₁)^β P(ω₂)^(1−β) ∫ p(x|ω₁)^β p(x|ω₂)^(1−β) dx  =  P(ω₁)^β P(ω₂)^(1−β) e^(−k(β))
@@ -180,7 +197,9 @@ k(β) = [β(1−β)/2] (μ₂ − μ₁)ᵀ[βΣ₁ + (1−β)Σ₂]⁻¹(μ₂ 
 <li>Both are good only for Gaussian densities.</li>
 </ul>
 <p><b>Check on the Case III example</b> (equal priors): with β = 0.5, Σ̄ = diag(1.25, 2), μ₂ − μ₁ = (0, −8): first term 0.125 · 64/2 = 4.0; log term ½ ln(2.5/2) = 0.11; k(0.5) = 4.11 and P(error) ≤ 0.5 · e<sup>−4.11</sup> = 0.0082. The Chernoff optimum is β ≈ 0.503, essentially the same (0.0082). A simulation of 2 million samples gives a true error of about 0.002: the bound is valid but about four times too high. (The slide's own example quotes k(0.5) = 4.06 and P(error) ≤ 0.0087.) Equal-variance 1-D case N(0,1) vs N(2,1): k(0.5) = Δμ²/8 = 0.5, bound 0.30; true error Φ(−1) = 0.159.</p>
+</section>
 
+<section>
 <h2 id="roc">8. Thresholds and ROC curves</h2>
 <p>Every classifier uses some threshold. For the likelihood ratio: <code>a = P(ω₂)/P(ω₁)</code> (zero-one loss) or <code>b = P(ω₂)(λ₁₂ − λ₂₂) / [P(ω₁)(λ₂₁ − λ₁₁)]</code> (general loss). Changing the threshold changes the error rates, and the ROC curve plots the trade-off to compare classifiers.</p>
 <p><b>Slide example: person authentication</b> (biometrics). Two classes: Authentic (A) and Impostor (I). Four outcomes:</p>
@@ -194,7 +213,9 @@ k(β) = [β(1−β)/2] (μ₂ − μ₁)ᵀ[βΣ₁ + (1−β)Σ₂]⁻¹(μ₂ 
 <div class="tw"><table><tr><th>x*</th><th>FAR = P(score &gt; x* | I)</th><th>FRR = P(score &lt; x* | A)</th></tr>
 <tr><td>0.5</td><td>0.309</td><td>0.067</td></tr><tr><td>1.0</td><td>0.159</td><td>0.159</td></tr><tr><td>1.5</td><td>0.067</td><td>0.309</td></tr></table></div>
 <p>Strict thresholds (high x*) reject impostors but also lock out genuine users; x* = 1 gives the equal error rate 0.159. The best operating point depends on the costs: a bank vault wants low FAR, a phone unlock wants low FRR. See the chapter notes (model evaluation) for TPR/FPR and AUC.</p>
+</section>
 
+<section>
 <h2 id="more">9. Extensions: discrete, missing and compound</h2>
 <h3>Discrete features</h3>
 <p>If x takes only discrete values, replace the integral ∫ p(x|ω<sub>j</sub>) dx by a sum Σ<sub>x</sub> P(x|ω<sub>j</sub>); the rule is unchanged: decide the class maximising P(x|ω<sub>j</sub>)P(ω<sub>j</sub>) (Naive Bayes exercises use this).</p>
@@ -204,7 +225,9 @@ k(β) = [β(1−β)/2] (μ₂ − μ₁)ᵀ[βΣ₁ + (1−β)Σ₂]⁻¹(μ₂ 
 <p>Example: equal priors; x₁ ∈ {0,1} missing, x₂ = 1 observed; if the features are independent given the class, then p(x₁, x₂ = 1|ω<sub>i</sub>) = p(x₁|ω<sub>i</sub>)p(x₂ = 1|ω<sub>i</sub>) and the sum over x₁ equals 1, so the missing feature simply drops out. With p(x₂ = 1|ω₁) = 0.3 and p(x₂ = 1|ω₂) = 0.6 the posterior of ω₂ is 0.6/0.9 = 0.67: decide ω₂.</p>
 <h3>Compound decisions</h3>
 <p>Sequential: decide each pattern (each fish) as it arrives. <b>Compound:</b> wait for n patterns X = (x₁…x<sub>n</sub>) and decide all states Ω = (ω<sup>(1)</sup>…ω<sup>(n)</sup>) jointly, where each ω<sup>(i)</sup> takes one of c values. This can <b>improve performance when consecutive states of nature are not statistically independent</b> (e.g. letters in a word, weather on consecutive days), because the prior P(Ω) then carries information that one-at-a-time decisions throw away. Assuming independence given the states, p(X|Ω) = Π p(x<sub>i</sub>|ω<sup>(i)</sup>). (Duda §2.12.)</p>
+</section>
 
+<section>
 <h2 id="ex">10. Exam kit</h2>
 <div class="tip"><b>Past papers:</b>
 <ul>
@@ -243,6 +266,8 @@ k(β) = [β(1−β)/2] (μ₂ − μ₁)ᵀ[βΣ₁ + (1−β)Σ₂]⁻¹(μ₂ 
 <details><summary>4. 1-D, N(0,1) vs N(2,1), equal priors. Boundary and Bayes error?</summary><div>Boundary x = 1 (the midpoint). Error = Φ(−1) = 0.159.</div></details>
 <details><summary>5. Why does minimising risk with zero-one loss reduce to maximising the posterior?</summary><div>R(α<sub>i</sub>|x) = Σ<sub>j≠i</sub> P(ω<sub>j</sub>|x) = 1 − P(ω<sub>i</sub>|x); the smallest risk is the largest posterior.</div></details>
 <details><summary>6. Why can two Gaussian classes with different variances give two decision boundaries in 1-D?</summary><div>g₁ − g₂ contains the terms (x − μ<sub>i</sub>)²/(2σ<sub>i</sub>²) with different coefficients, so it is a quadratic in x and can have two roots (Case III): the narrower class owns an interval, the wider class both tails.</div></details>
+</section>
+
 <div class="links"><a href="/">← Home</a><a href="../summary.html#c4">← Back to summary</a></div>
 </main>
 <script>
