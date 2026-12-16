@@ -537,22 +537,6 @@ html[data-course="dwm"]:is([data-page="theory"]) nav{display:flex;flex-wrap:wrap
 
 /* ===== ipe ===== */
 html[data-course="ipe"]{--ink:var(--text);--mute:var(--muted);--line:var(--border);--acc:var(--accent);--accbg:var(--accent-2);--refl:var(--ref-border);--code:var(--accent-2)}
-html[data-course="ipe"]{box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
-html[data-course="ipe"]{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 104px);scroll-behavior:smooth}
-html[data-course="ipe"] *,html[data-course="ipe"] *:before,html[data-course="ipe"] *:after{box-sizing:border-box}
-html[data-course="ipe"] body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-html[data-course="ipe"] body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:11}
-html[data-course="ipe"] .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
-html[data-course="ipe"] .bar{display:flex;align-items:center;gap:12px;padding:10px 14px;max-width:960px;margin:0 auto}
-html[data-course="ipe"] .back{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap}
-html[data-course="ipe"] .bar b{font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html[data-course="ipe"] .nav{display:flex;gap:8px;overflow-x:auto;padding:0 14px 10px;max-width:960px;margin:0 auto;scrollbar-width:thin}
-html[data-course="ipe"] .nav a{flex:none;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:.85rem;background:var(--bg)}
-html[data-course="ipe"] main{max-width:960px;margin:0 auto;padding:18px 14px 48px}
-html[data-course="ipe"] h1{font-size:1.6rem;line-height:1.25;margin:.3em 0 .2em}
-html[data-course="ipe"] .lead{color:var(--mute);margin:0 0 16px}
-html[data-course="ipe"] section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;margin:0 0 18px}
-html[data-course="ipe"] h2{font-size:1.25rem;margin:0 0 4px;line-height:1.3}
 html[data-course="ipe"] h2 span{display:inline-block;min-width:1.9em;text-align:center;background:var(--accbg);color:var(--acc);border-radius:8px;margin-right:8px;padding:0 6px}
 html[data-course="ipe"] h3{font-size:1rem;margin:14px 0 4px;color:var(--acc)}
 html[data-course="ipe"] ul{margin:4px 0 8px;padding-left:1.2em}
@@ -564,14 +548,6 @@ html[data-course="ipe"] table{border-collapse:collapse;width:100%;font-size:.88r
 html[data-course="ipe"] th,html[data-course="ipe"] td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
 html[data-course="ipe"] th{background:var(--accbg)}
 html[data-course="ipe"] .tip{background:var(--accbg);border-radius:8px;padding:8px 11px;margin:10px 0;font-size:.93rem}
-html[data-course="ipe"] .ref{background:var(--ref);border:1px solid var(--refl);border-radius:8px;padding:8px 11px;margin:12px 0 4px;font-size:.88rem}
-html[data-course="ipe"] .ref b{display:block;margin-bottom:2px}
-html[data-course="ipe"] .note{font-size:.85rem;color:var(--mute)}
-@media (min-width:700px){
-html[data-course="ipe"] main{padding:26px 20px 64px}
-html[data-course="ipe"] section{padding:20px 22px 14px}
-html[data-course="ipe"] h1{font-size:2rem}
-}
 html[data-course="ipe"] svg{max-width:100%;height:auto;display:block;margin:8px 0}
 html[data-course="ipe"] .q{border-top:1px dashed var(--line);margin-top:14px;padding-top:4px}
 html[data-course="ipe"] .q h3{margin:8px 0 4px}
@@ -623,3 +599,37 @@ html[data-course][data-page] :is(a,button,summary,input,select,textarea):focus-v
 /* keep the top bar usable when it holds several buttons */
 html[data-course][data-page] .bar{flex-wrap:wrap}
 
+/* 3b. Shared page layout -----------------------------------------------------
+   Pages with <html data-layout="shared"> use one frame: a sticky top bar (Home,
+   a parent or sibling page, in-page pills), a page title and card sections.
+   The per-course sections above keep only what is specific to that course's
+   content (widgets, tables, diagrams, local colours). Courses are moved onto this
+   layer one at a time; it sits last so it wins ties with the older rules. */
+html[data-layout]{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);scroll-padding-top:calc(env(safe-area-inset-top,0px) + 104px);-webkit-text-size-adjust:100%}
+html[data-layout] *,html[data-layout] *::before,html[data-layout] *::after{box-sizing:border-box}
+html[data-layout] body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+html[data-layout] body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:11}
+
+/* top bar: [Home] [parent or sibling page] ... pills ... (the pills drop to a second row on phones) */
+html[data-layout] .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--border)}
+html[data-layout] .top .nav{flex:1 1 0;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
+@media (max-width:720px){
+  html[data-layout] .top .nav{order:3;flex:1 1 100%}
+}
+
+/* page title and card sections */
+html[data-layout] main{max-width:860px;margin:0 auto;padding:16px 14px 48px}
+html[data-layout] .kicker{margin:.5em 0 0;font:700 .76rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+html[data-layout] h1{font-size:1.7rem;line-height:1.2;margin:.3em 0 .2em}
+html[data-layout] .sub{color:var(--muted);margin:0 0 12px}
+html[data-layout] section{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin:14px 0}
+html[data-layout] h2{font-size:1.2rem;line-height:1.3;margin:0 0 6px;color:var(--accent)}
+@media (min-width:700px){
+  html[data-layout] main{padding:24px 20px 64px}
+  html[data-layout] section{padding:20px 24px}
+}
+
+/* reference box and small print */
+html[data-layout] .ref{background:var(--ref);border:1px solid var(--ref-border);border-radius:10px;padding:8px 12px;margin:12px 0 4px;font-size:.88rem}
+html[data-layout] .ref b{display:block;margin-bottom:2px}
+html[data-layout] .note{font-size:.85rem;color:var(--muted)}
