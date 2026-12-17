@@ -1,1 +1,78 @@
-# dumbsolns.github.io
+# Dumb Solutions
+
+Class notes, course overviews and lab resources for CSE courses, published as a static website:
+**https://dumbsolns.github.io/**
+
+The home page has three parts:
+
+- **Class Notes**: the class notes as PDFs, by semester. They open in the site's own PDF reader, the Library (`reader.html`).
+- **Claude Overviews**: course pages written with Claude: summaries, solve sheets and topic pages for semester 4.1, full guides and short notes for semester 3.2.
+- **Lab Resources**: links to the lab repositories on GitHub.
+
+The site is plain HTML, CSS and JavaScript. GitHub Pages serves the files as they are, with no build step.
+
+## Folders
+
+| Path | What it holds |
+|---|---|
+| `index.html` | the home page |
+| `reader.html` | the Library: reads the PDFs in the browser (with PDF.js) |
+| `404.html` | the page GitHub Pages shows at any address that has no page |
+| `notes/<semester>/` | the PDFs, one folder per semester (`2_1`, `4_1`) |
+| `courses/<semester>/<course>/` | the Claude overview pages |
+| `archive/cse2103/` | the CSE 2103 (Data Structures Codes) pages, and their data in `questions.json` |
+| `assets/css/` | `main.css` (home page, Book List, markdown index, CSE 2103 and 404 pages), `reader.css`, `study-4.1.css`, `study-3.2.css` |
+| `assets/js/` | `theme.js` (the theme and look switches), `library.js` (the notes picker on the home page) |
+| `assets/data/` | `pdfs.json` (the notes), `extras.json` (other pages listed with the notes) |
+| `tools/` | the scripts described below |
+| `extra/`, `thesis/` | pages not linked from the home page: Book List, the markdown index, thesis notes and older pages |
+| `pages/`, `CSE2103/` | redirect pages: old addresses that send visitors on to the new ones |
+| `Templates/` | an example CSE 2103 semester page |
+| `robots.txt`, `sitemap.xml` | for search engines |
+| `.nojekyll` | tells GitHub Pages to serve the files as they are (no Jekyll) |
+
+## Adding notes
+
+1. Put the PDF in its semester folder, for example `notes/4_1/`.
+2. Run `python3 tools/make-manifest.py`. It adds the new PDF to `assets/data/pdfs.json`, with a title guessed from the file name.
+3. Fix the new entry's `title` and `course` in `pdfs.json` by hand.
+4. Run `python3 tools/make-manifest.py --home`. It rewrites the plain list of notes in `index.html` (between the `notes-list` markers). Visitors without JavaScript see that list; `library.js` turns it into the semester buttons and note cards.
+5. Commit the PDF, `pdfs.json` and `index.html`.
+
+Pages that are not PDFs but belong with a semester's notes (such as Data Structures Codes) go in `assets/data/extras.json`. Run step 4 after editing it.
+
+## Adding a CSE 2103 semester
+
+The CSE 2103 pages are built from `archive/cse2103/questions.json`, so edit that file, not the pages:
+
+- `python3 tools/build-cse2103.py --new "Fall 2023"` adds an empty semester to the data file and builds the pages.
+- Fill in its questions in `questions.json` (copy an existing question), then run `python3 tools/build-cse2103.py`.
+- `python3 tools/build-cse2103.py --check` only reports what would change.
+
+## Theme and look
+
+Every page except the four in `extra/shifted/` and `thesis/` has a System / Light / Dark switch. The home page, the CSE 2103 pages, Book List, the markdown index and the 404 page also have a Legacy / Modern switch: Legacy is the site's original look, Modern the newer one with cards. Visitors' choices are kept in their browser.
+
+A new page gets the switches from three things, all to copy from an existing page:
+
+- the one-line script in `<head>` that applies the stored choice before the page shows;
+- `<script src="…/assets/js/theme.js" defer></script>`, which draws the buttons into `<span data-theme-switch></span>` (`data-theme-switch="labels"` adds the words);
+- for a page with both looks, `data-look="legacy"` on `<html>` (`main.css` holds the two looks).
+
+The top of `assets/js/theme.js` explains the details.
+
+## Search engines
+
+`robots.txt` lets every page be crawled and points at `sitemap.xml`. Run `python3 tools/make-sitemap.py` after adding, moving or first linking a page: it lists the pages a visitor can reach from the home page. With `--check` it only says whether the sitemap is up to date.
+
+## Old addresses
+
+The pages in `pages/` and `CSE2103/` are the site's old addresses. Each one only sends visitors on to its new page, so old links keep working. `python3 tools/remove-redirects.py` lists them and anything that still links to them. With `--apply` it deletes them (with `git rm`) once nothing links to them any more.
+
+## Trying changes locally
+
+From the top folder of the repo, run `python3 -m http.server 8000` and open <http://localhost:8000/>. Most pages also work straight from disk, but use the server for the Library: some browsers will not let it load `pdfs.json` and the PDFs from disk. The 404 page only appears on GitHub; locally, open <http://localhost:8000/404.html>.
+
+## Publishing
+
+GitHub Pages publishes the `main` branch, from its top folder. A change is live a few minutes after it reaches `main`.
