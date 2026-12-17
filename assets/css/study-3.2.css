@@ -164,6 +164,10 @@ html[data-kind="guide"]:is([data-page="ai-full-guide"],[data-page="cn-full-guide
 html[data-kind="guide"]:is([data-page="hum-full-guide"],[data-page="isd-full-guide"]) .ch-badge{font-family:var(--font-mono);font-size:.68rem;padding:.2rem .55rem;border-radius:4px;white-space:nowrap;font-weight:600}
 html[data-kind="guide"]:is([data-page="ai-full-guide"],[data-page="cn-full-guide"],[data-page="os-full-guide"]) .ch-head h2{font-size:1.2rem;font-weight:700;color:var(--heading)}
 html[data-kind="guide"]:is([data-page="hum-full-guide"]) .ch-head h2{font-size:1.1rem;font-weight:700;color:var(--heading)}
+/* phones: a chapter head with no room for its week tag puts the tag on a line of its own; the title
+   takes the room that is left, as before, so heads that fit do not change (after the rules above,
+   so that its row gap is the one used) */
+@media(max-width:600px){html[data-kind="guide"][data-page] .ch-head{flex-wrap:wrap;row-gap:.4rem}html[data-kind="guide"][data-page] .ch-head>:is(h2,h3){flex:1 1 0}}
 html[data-kind="guide"]:is([data-page="ai-full-guide"],[data-page="os-full-guide"]) .sec{margin-bottom:2.5rem}
 html[data-kind="guide"]:is([data-page="cn-full-guide"]) .sec{margin-bottom:2.5rem;padding-left:.1rem}
 html[data-kind="guide"]:is([data-page="hum-full-guide"]) .sec{margin-bottom:2rem}

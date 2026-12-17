@@ -249,6 +249,9 @@ html[data-course="soft-computing"]:is([data-page="summary"]) th,html[data-course
 html[data-course="soft-computing"]:is([data-page="solves"]) th,html[data-course="soft-computing"]:is([data-page="solves"]) td{border:1px solid var(--bd);padding:5px 7px;text-align:left}
 html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) .y{font-size:11px;color:var(--mu);background:var(--ac2);padding:1px 6px;border-radius:6px;white-space:nowrap}
 html[data-course="soft-computing"]:is([data-page="solves"]) .y{font-weight:500;font-size:11px;color:var(--mu);background:var(--ac2);padding:1px 6px;border-radius:6px;white-space:nowrap}
+/* phones: an exam tag too long for the line wraps inside its pill instead of running off the page
+   (shorter ones stay as they are: whole, on one line) */
+@media(max-width:720px){html[data-course="soft-computing"][data-page] .y{display:inline-block;max-width:100%;white-space:normal;line-height:normal}}
 html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) p{margin:6px 0}
 html[data-course="soft-computing"]:is([data-page="solves"]) p{margin:4px 0}
 
@@ -383,6 +386,9 @@ html[data-course="ipe"] svg{max-width:100%;height:auto;display:block;margin:8px 
 html[data-course="ipe"] .q{border-top:1px dashed var(--line);margin-top:14px;padding-top:4px}
 html[data-course="ipe"] .q h3{margin:8px 0 4px}
 html[data-course="ipe"] .tag{font-size:.74rem;background:var(--accbg);color:var(--acc);border-radius:6px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+/* phones: an exam tag too long for the line wraps like text, each line its own pill, so the question
+   title after it fits */
+@media(max-width:720px){html[data-course="ipe"][data-page] .tag{white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
 html[data-course="ipe"] pre.mermaid{background:var(--code);border-radius:8px;padding:8px;overflow-x:auto;font-size:.8rem;margin:8px 0}
 html[data-course="ipe"] .ans{background:var(--accbg);border-radius:8px;padding:7px 11px;margin:8px 0;font-weight:600}
 html[data-course="ipe"] .warn{background:var(--ref);border:1px solid var(--refl);border-radius:8px;padding:6px 10px;margin:8px 0;font-size:.88rem}
