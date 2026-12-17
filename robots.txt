@@ -1,0 +1,6 @@
+# Crawlers may read every page. sitemap.xml lists the pages linked from the home page
+# (tools/make-sitemap.py writes it).
+User-agent: *
+Allow: /
+
+Sitemap: https://dumbsolns.github.io/sitemap.xml
