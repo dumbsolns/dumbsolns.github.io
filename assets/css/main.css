@@ -1782,3 +1782,64 @@ html[data-look="modern"] body.md-index .mdlist .alt a:focus-visible {
         }
     }
 }
+
+/* ==========================================================================
+   404 page (404.html): body.home.not-found
+   GitHub Pages shows 404.html at any address that has no page, so its links start with /.
+   It reuses the home page blocks (bar, title, card, buttons), with the card centred.
+   The drawing (.nf-art) shows once assets/img/404.webp exists (404-still.png under reduced
+   motion); until then the page takes it out.
+   ========================================================================== */
+
+body.not-found .home-card {
+    text-align: center;
+}
+
+body.not-found .home-sub {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body.not-found .nf-art {
+    display: block;
+    width: 240px;
+    max-width: 100%;
+    margin: 12px auto 16px;
+}
+
+body.not-found .nf-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+body.not-found .home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+body.not-found .nf-path {
+    margin-top: 14px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+body.not-found .nf-path code {
+    font-size: 12.5px;
+}
+
+/* Legacy: the home page's Legacy rules outweigh the ones above; these weigh the same and come after them */
+html[data-look="legacy"] body.not-found .home-actions {
+    gap: 28px;
+}
+
+html[data-look="legacy"] body.not-found .nf-path {
+    margin-top: 23px;
+    font-size: 16px;
+}
+
+html[data-look="legacy"] body.not-found .nf-path code {
+    font-size: 15px;
+}

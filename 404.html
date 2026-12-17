@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-look="legacy">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found | Dumb Solutions</title>
+    <meta name="robots" content="noindex" />
+    <script>(function(){try{var r=document.documentElement,t=localStorage.getItem("theme"),l=localStorage.getItem("look");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);if(l==="modern")r.setAttribute("data-look","modern")}catch(e){}})()</script>
+    <link rel="stylesheet" href="/assets/css/main.css" />
+    <script src="/assets/js/theme.js" defer></script>
+  </head>
+
+  <body class="home not-found">
+    <div class="home-bar"><span data-theme-switch="labels"></span></div>
+
+    <header class="home-head">
+      <h1 class="headTitle">Dumb Solutions</h1>
+    </header>
+
+    <main class="home-main">
+      <section class="home-card" aria-labelledby="nf-h">
+        <h2 id="nf-h">Page not found</h2>
+        <!-- the drawing: assets/img/404.webp (still or animated) and assets/img/404-still.png (one frame,
+             for people who turn on "reduce motion"; without it they see no drawing). Draw at 480 x 360 px;
+             it shows at 240 x 180. Until the files exist nothing shows here. -->
+        <picture class="nf-art">
+          <source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/404-still.png" />
+          <img src="/assets/img/404.webp" width="240" height="180" alt="" onerror="this.parentNode.remove()" />
+        </picture>
+        <div class="home-intro">
+          <p class="home-sub">There is no page at this address. It may have moved when the site was
+            reorganised, or the link has a typo.</p>
+        </div>
+        <p class="home-actions">
+          <a class="home-btn" href="/">Home</a>
+          <a class="home-btn" href="/reader.html">Library</a>
+        </p>
+        <p class="home-sub nf-path">You asked for <code id="nf-path"></code></p>
+      </section>
+    </main>
+    <script>document.getElementById("nf-path").textContent = location.pathname;</script>
+  </body>
+</html>
