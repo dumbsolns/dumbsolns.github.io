@@ -794,6 +794,31 @@ body.home .note-card span {
     font-size: 13px;
 }
 
+/* a note's course code after its link, <span class="note-code">: seen in the plain list and in
+   the Legacy look; the Modern card shows the code inside it, before "Open in library".
+   A code is never split, and a line breaks after its dot, never before it. */
+body.home .notes-picker li {
+    white-space: nowrap;
+}
+
+body.home .notes-picker li > a {
+    white-space: normal;
+}
+
+body.home .note-code {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+body.home .note-code::before {
+    content: "\00b7\0020";
+    white-space: normal;
+}
+
+body.home .cards .note-code {
+    display: none;
+}
+
 body.home a.note-card:hover,
 body.home a.note-card:focus-visible {
     border-color: var(--hint);
@@ -1209,6 +1234,16 @@ html[data-look="legacy"] body.home .note-card span {
     display: none;
 }
 
+/* the course code after the link, as big as the titles (in the plain list: the list's size) */
+html[data-look="legacy"] body.home .note-code {
+    font-size: inherit;
+}
+
+html[data-look="legacy"] body.home .cards .note-code {
+    display: inline;
+    font-size: 23px;
+}
+
 html[data-look="legacy"] body.home .notes-picker ul:not(.cards) {
     width: fit-content;
     margin: 0 auto;
@@ -1296,6 +1331,7 @@ html[data-look="legacy"] body.codes .q-none {
     html[data-look="legacy"] body.home .home-main a.home-btn:link,
     html[data-look="legacy"] body.home .home-main a.home-btn:visited,
     html[data-look="legacy"] body.home .note-card strong,
+    html[data-look="legacy"] body.home .cards .note-code,
     html[data-look="legacy"] body.codes .q,
     html[data-look="legacy"] body.codes .q-same a:link,
     html[data-look="legacy"] body.codes .q-same a:visited,

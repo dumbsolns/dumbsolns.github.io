@@ -15,6 +15,11 @@
    marked data-extra. They are kept out of pdfs.json, because the reader lists every entry
    of that file. Their cards come after the notes of their semester.
 
+   A course code ("code" in either file, such as "CSE 4113") goes on the card, before "Open in
+   library", and in the plain list after the link, as <span class="note-code">. The cards carry
+   that span too: main.css shows the code inside the card in the Modern look, and after the
+   link, as in the plain list, in the Legacy look.
+
    Everything is put in the page with textContent, never as HTML. */
 (function () {
   "use strict";
@@ -58,11 +63,16 @@
     }
   }
 
+  /* a course code such as "CSE 4113", or "" */
+  function codeOf(e) {
+    return text(e.code) ? e.code.trim() : "";
+  }
+
   function signature(list, extras) {
     return list.filter(usable).map(function (e) {
-      return [e.semester, e.file, e.title].join("\u0001");
+      return [e.semester, e.file, e.title, codeOf(e)].join("\u0001");
     }).concat(extras.filter(usableExtra).map(function (e) {
-      return ["x", e.semester, e.href, e.title, e.code || ""].join("\u0001");
+      return ["x", e.semester, e.href, e.title, codeOf(e)].join("\u0001");
     })).join("\u0002");
   }
 
@@ -79,8 +89,8 @@
   }
 
   /* the plain list that ships in the page, read back as data:
-     <h3>Semester 4.1</h3><ul><li><a href="reader.html?file=4_1/x.pdf">Title</a></li>...</ul>
-     plus <a href="archive/cse2103/index.html" data-extra data-code="CSE 2103">Title</a> for extras */
+     <h3>Semester 4.1</h3><ul><li><a href="reader.html?file=4_1/x.pdf">Title</a> <span class="note-code">CSE 4113</span></li>...</ul>
+     plus <li><a href="archive/cse2103/index.html" data-extra>Title</a> <span class="note-code">CSE 2103</span></li> for extras */
   function readPage() {
     var list = [];
     var extras = [];
@@ -90,9 +100,10 @@
         semester = node.textContent.replace(/^\s*Semester\s+/i, "").trim();
       } else if (node.tagName === "UL" && semester) {
         Array.prototype.forEach.call(node.querySelectorAll("a[href]"), function (a) {
+          var c = a.parentNode.querySelector(".note-code");
+          var code = c ? c.textContent.trim() : "";
           if (a.hasAttribute("data-extra")) {
-            extras.push({ title: a.textContent.trim(), href: a.getAttribute("href"), semester: semester,
-              code: a.getAttribute("data-code") || "" });
+            extras.push({ title: a.textContent.trim(), href: a.getAttribute("href"), semester: semester, code: code });
             return;
           }
           var file = null;
@@ -101,7 +112,7 @@
           } catch (err) {
             /* not a usable link: skip it */
           }
-          if (file) list.push({ title: a.textContent.trim(), file: file, semester: semester });
+          if (file) list.push({ title: a.textContent.trim(), file: file, semester: semester, code: code });
         });
       }
     });
@@ -143,16 +154,21 @@
         var e = item.e;
         var li = el("li");
         var a = el("a", "note-card");
+        var code = codeOf(e);
         a.appendChild(el("strong", null, e.title));
         if (item.kind === "extra") {
           a.href = e.href;
           a.classList.add("note-card--extra");
-          a.appendChild(el("span", null, (text(e.code) ? e.code + " \u00b7 " : "") + "Open the code list"));
         } else {
           a.href = readerHref(e.file);
-          a.appendChild(el("span", null, "Open in library"));
         }
+        a.appendChild(el("span", null, (code ? code + " \u00b7 " : "") +
+          (item.kind === "extra" ? "Open the code list" : "Open in library")));
         li.appendChild(a);
+        if (code) {
+          li.appendChild(document.createTextNode(" "));
+          li.appendChild(el("span", "note-code", code));
+        }
         cards.appendChild(li);
       });
       status.textContent = items.length + (items.length === 1 ? " entry" : " entries") + " in semester " + name;

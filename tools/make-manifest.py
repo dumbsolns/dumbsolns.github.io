@@ -4,15 +4,18 @@
 Run from the repo root:  python3 tools/make-manifest.py
 Existing entries are never changed. A PDF that is not in the manifest yet gets a
 new entry with a title guessed from its file name, the semester taken from its
-folder (4_1 -> 4.1), and the course set to the same guessed title. Edit those
-by hand afterwards, then commit assets/data/pdfs.json.
-Reports (and ignores) PDFs listed in the manifest that no longer exist.
+folder (4_1 -> 4.1), the course set to the same guessed title, and an empty course
+code. Edit those by hand afterwards (the code, such as "CSE 4113", shows on the
+note card), then commit assets/data/pdfs.json.
+Reports (and ignores) PDFs listed in the manifest that no longer exist, and lists
+the entries that have no course code yet.
 
   python3 tools/make-manifest.py --home
 
 rewrites the plain list of notes inside index.html (between the notes-list markers) from the
 manifest and from assets/data/extras.json (pages that are not PDFs, such as the CSE 2103
 "Data Structures Codes" page; they come after the notes of their semester, marked data-extra).
+Each link is followed by its course code, if it has one: <span class="note-code">.
 That list is what visitors see without JavaScript; assets/js/library.js builds the chips and
 cards from it. Run it after editing either file, then commit index.html too.
 """
@@ -39,13 +42,15 @@ def home_list(entries, extras):
         out.append('          <h3 class="home-semester">Semester %s</h3>' % html.escape(sem))
         out.append("          <ul>")
         for kind, e in items:
+            code = str(e.get("code") or "").strip()
+            code = ' <span class="note-code">%s</span>' % html.escape(code, quote=False) if code else ""
             if kind == "pdf":
                 href = "reader.html?file=" + quote(e["file"], safe="/!~*'()")
-                out.append('            <li><a href="%s">%s</a></li>' % (href, html.escape(e["title"], quote=False)))
+                out.append('            <li><a href="%s">%s</a>%s</li>'
+                           % (href, html.escape(e["title"], quote=False), code))
             else:
-                code = ' data-code="%s"' % html.escape(e["code"]) if e.get("code") else ""
-                out.append('            <li><a href="%s" data-extra%s>%s</a></li>'
-                           % (html.escape(e["href"]), code, html.escape(e["title"], quote=False)))
+                out.append('            <li><a href="%s" data-extra>%s</a>%s</li>'
+                           % (html.escape(e["href"]), html.escape(e["title"], quote=False), code))
         out.append("          </ul>")
     return "\n".join(out)
 
@@ -77,6 +82,7 @@ for pdf in sorted((root / "notes").glob("*/*.pdf")):
         "title": title,
         "file": rel,
         "course": title,
+        "code": "",
         "semester": pdf.parent.name.replace("_", "."),
     })
     added.append(rel)
@@ -84,12 +90,15 @@ for pdf in sorted((root / "notes").glob("*/*.pdf")):
 for e in manifest:
     if not (root / "notes" / e["file"]).exists():
         print("MISSING file for entry:", e["file"])
+    if not str(e.get("code") or "").strip():
+        print("no course code yet:", e["file"])
 
 if added:
-    lines = ",\n".join("  " + json.dumps(e, ensure_ascii=False) for e in manifest)
+    # one entry per line, spaced like the rest of the file: { "title": ..., "semester": "4.1" }
+    lines = ",\n".join("  { " + json.dumps(e, ensure_ascii=False)[1:-1] + " }" for e in manifest)
     manifest_path.write_text("[\n" + lines + "\n]\n", encoding="utf-8")
     print("added:", *added, sep="\n  ")
-    print("Now edit the title/course of the new entries in assets/data/pdfs.json,")
+    print("Now edit the title, course and code of the new entries in assets/data/pdfs.json,")
     print("then run this tool again with --home to refresh the plain list on the home page.")
 else:
     print("manifest is up to date")

@@ -35,11 +35,11 @@ The site is plain HTML, CSS and JavaScript. GitHub Pages serves the files as the
 
 1. Put the PDF in its semester folder, for example `notes/4_1/`.
 2. Run `python3 tools/make-manifest.py`. It adds the new PDF to `assets/data/pdfs.json`, with a title guessed from the file name.
-3. Fix the new entry's `title` and `course` in `pdfs.json` by hand.
+3. Fix the new entry's `title` and `course` in `pdfs.json` by hand, and fill in its `code`: the course code, such as `CSE 4113`, shown on the note card.
 4. Run `python3 tools/make-manifest.py --home`. It rewrites the plain list of notes in `index.html` (between the `notes-list` markers). Visitors without JavaScript see that list; `library.js` turns it into the semester buttons and note cards.
 5. Commit the PDF, `pdfs.json` and `index.html`.
 
-Pages that are not PDFs but belong with a semester's notes (such as Data Structures Codes) go in `assets/data/extras.json`. Run step 4 after editing it.
+Pages that are not PDFs but belong with a semester's notes (such as Data Structures Codes) go in `assets/data/extras.json`, with a `code` like the notes. Run step 4 after editing it.
 
 ## Adding a CSE 2103 semester
 
