@@ -25,6 +25,7 @@ The site is plain HTML, CSS and JavaScript. GitHub Pages serves the files as the
 | `assets/css/` | `main.css` (home page, Book List, markdown index, CSE 2103 and 404 pages), `reader.css`, `study-4.1.css`, `study-3.2.css` |
 | `assets/js/` | `theme.js` (the theme and look switches, and the one-row top bar of the 4.1 pages on phones), `library.js` (the notes picker on the home page) |
 | `assets/data/` | `pdfs.json` (the notes), `extras.json` (other pages listed with the notes) |
+| `assets/img/` | the drawings: the Library's loading picture and the 404 page's picture (see Drawings below) |
 | `tools/` | the scripts described below |
 | `extra/`, `thesis/` | pages not linked from the home page: Book List, the markdown index, thesis notes and older pages |
 | `pages/`, `CSE2103/` | redirect pages: old addresses that send visitors on to the new ones |
@@ -66,6 +67,17 @@ A new page gets the switches from three things, all to copy from an existing pag
 - for a page with both looks, `data-look="legacy"` on `<html>` (`main.css` holds the two looks).
 
 The top of `assets/js/theme.js` explains the details.
+
+## Drawings
+
+Two pictures are meant to be drawn by hand: the Library's loading picture, shown while a note loads (only when that takes longer than about 0.3 seconds), and the 404 page's picture. Until a drawing exists, the Library shows three turning pages instead and the 404 page shows none. Both pages already ask for the file, so a drawing needs no change to them; while it is missing, that costs one small request.
+
+To add one, draw its frames as PNG files of one size, named in order (`01.png`, `02.png`, ...), or make one GIF, then run:
+
+- the loading picture, shown at 128 x 128 px (square frames): `python3 tools/make-anim.py FRAMES assets/img/loading`
+- the 404 picture, shown at 240 x 180 px (frames 4 wide by 3 high): `python3 tools/make-anim.py FRAMES assets/img/404 --width 480`
+
+`FRAMES` is the folder of PNG files, or the GIF. The tool writes the animation (`.webp`, one file that loops) at twice the size it is shown, and its first frame as a still picture (`-still.png`), which visitors whose device asks for less motion see instead. `--fps` sets the speed of PNG frames (10 a second if not given); a GIF keeps its own timing. Keep each animation under about 200 KB (the tool warns): it loads while the visitor waits, so a heavy one slows the very wait it is meant to fill. Commit both files. The tool needs Pillow (`python3 -m pip install pillow`).
 
 ## Search engines
 

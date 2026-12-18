@@ -280,6 +280,131 @@ body.reader .rd-side a[aria-current="true"] {
     text-decoration: underline;
 }
 
+/* The loading block (#load in reader.html). It is see-through, and an animation brings it in after
+   0.3 s, so a note that opens fast does not blink (hiding and showing it again starts the 0.3 s
+   anew). The picture shows once it has loaded (.has-art); until assets/img/loading.webp exists,
+   three turning pages stand in. */
+.rd-load {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 17px;
+    color: color-mix(in srgb, var(--text) 80%, transparent);
+    opacity: 0;
+    animation: rd-load-in 0.2s ease-out 0.3s forwards;
+}
+
+.rd-load[hidden],
+.rd-load-bar[hidden] {
+    display: none;
+}
+
+@keyframes rd-load-in {
+    to {
+        opacity: 1;
+    }
+}
+
+.rd-load-art {
+    display: none;
+}
+
+.rd-load.has-art .rd-load-art {
+    display: block;
+}
+
+.rd-load-art img {
+    display: block;
+    width: 128px;
+    height: 128px;
+    object-fit: contain;
+}
+
+.rd-load.has-art .rd-load-flip {
+    display: none;
+}
+
+.rd-load-flip {
+    position: relative;
+    width: 64px;
+    height: 78px;
+}
+
+.rd-load-flip i {
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--rd-hint);
+    border-radius: 6px;
+    background: var(--card);
+    transform-origin: left center;
+    animation: rd-flip 1.6s ease-in-out infinite;
+}
+
+.rd-load-flip i:nth-child(2) {
+    animation-delay: 0.25s;
+    opacity: 0.7;
+}
+
+.rd-load-flip i:nth-child(3) {
+    animation-delay: 0.5s;
+    opacity: 0.45;
+}
+
+/* three lines of text on each page */
+.rd-load-flip i::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 22px;
+    height: 2px;
+    background: var(--muted);
+    box-shadow: 0 10px 0 var(--muted), 0 20px 0 var(--muted);
+}
+
+@keyframes rd-flip {
+    0%,
+    20% {
+        transform: rotateY(0);
+    }
+    60%,
+    100% {
+        transform: rotateY(-160deg);
+        opacity: 0;
+    }
+}
+
+.rd-load-bar {
+    display: block;
+    width: min(260px, 70vw);
+    height: 6px;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--rd-hint) 25%, transparent);
+    overflow: hidden;
+}
+
+.rd-load-bar b {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: 99px;
+    background: var(--rd-hint);
+}
+
+/* Less motion: the pages stand still, and the block still waits 0.3 s but then shows at once */
+@media (prefers-reduced-motion: reduce) {
+    .rd-load {
+        animation-duration: 0s;
+    }
+
+    .rd-load-flip i {
+        animation: none;
+    }
+}
+
 .rd-backdrop {
     display: none;
 }

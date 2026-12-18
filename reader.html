@@ -45,13 +45,26 @@
       <div class="rd-backdrop" id="backdrop"></div>
       <main class="rd-view" id="view" tabindex="-1">
         <div class="rd-pages" id="pages"></div>
-        <p class="rd-status" id="status">Loading the library&hellip;</p>
+        <!-- Shown while the library or a note loads, from 0.3 s on (reader.css), so a fast load does not blink.
+             The picture is assets/img/loading.webp (tools/make-anim.py makes it; loading-still.png under "less
+             motion"); until that file exists, three turning pages stand in. -->
+        <div class="rd-load" id="load">
+          <picture class="rd-load-art">
+            <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/loading-still.png" />
+            <img src="assets/img/loading.webp" width="128" height="128" alt="" onload="this.closest('.rd-load').classList.add('has-art')" onerror="this.parentNode.remove()" />
+          </picture>
+          <span class="rd-load-flip" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="rd-load-bar" hidden><b id="loadbar"></b></span>
+          <span id="loadtext">Loading the library&hellip;</span>
+        </div>
+        <p class="rd-status" id="status" hidden></p>
       </main>
     </div>
 
     <script type="module">
       const $ = (id) => document.getElementById(id);
       const side = $("side"), view = $("view"), pagesEl = $("pages"), statusEl = $("status");
+      const loadEl = $("load"), loadText = $("loadtext"), loadBar = $("loadbar");
       const toggleBtn = $("toggle"), backdrop = $("backdrop"), pick = $("pick");
       const mobile = window.matchMedia("(max-width: 720px)");
       const ZOOMS = [0.5, 0.75, 1, 1.25, 1.5, 2, 3];
@@ -61,6 +74,8 @@
       let zoomIndex = 2, pageEls = [], baseRatio = 1.414, gen = 0, queue = [], busy = false;
       let nearObs = null, farObs = null;
       let openSeq = 0; // counts openFile calls: when several overlap, the newest one wins
+      let docWorker = null; // the open note's PDF.js worker: each note has its own (see closeCurrent)
+      let nextWorker = null; // the first note's worker, started with the page (at the end of this script)
 
       /* --- sidebar ------------------------------------------------------ */
       function setSide(open) {
@@ -295,17 +310,31 @@
       view.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(updateInfo); } }, { passive: true });
 
       /* --- opening a file ------------------------------------------------ */
-      function showStatus(html) { statusEl.innerHTML = html; statusEl.hidden = !html; }
+      // #load while something loads (frac: the share of the file that has arrived, 0 to 1, when its size is known;
+      // it fills the bar), #status for a message. showStatus("") hides both.
+      function showLoading(text, frac) {
+        const known = typeof frac === "number" && isFinite(frac);
+        statusEl.hidden = true;
+        loadText.innerHTML = text;
+        loadBar.parentNode.hidden = !known;
+        if (known) loadBar.style.width = Math.round(Math.min(1, Math.max(0, frac)) * 100) + "%";
+        loadEl.hidden = false;
+      }
+      function showStatus(html) { loadEl.hidden = true; statusEl.innerHTML = html; statusEl.hidden = !html; }
 
+      // Closing a note does not wait for PDF.js: PDF.js 4.10 can wait for ever to close a note while one of its pages
+      // still waits for data (closing stops the download, so that data never comes), and the next note would never
+      // open. So each note has its own worker, stopped once PDF.js has closed the note, or after 3 s.
       async function closeCurrent() {
         gen++; queue = [];
         if (nearObs) nearObs.disconnect();
         if (farObs) farObs.disconnect();
         pagesEl.textContent = "";
         pageEls = [];
-        const t = task, p = pdf;
-        task = null; pdf = null;
-        try { if (t) await t.destroy(); else if (p) await p.destroy(); } catch (e) { /* ignore */ }
+        const t = task, p = pdf, w = docWorker;
+        task = null; pdf = null; docWorker = null;
+        const closed = (t ? t.destroy() : p ? p.destroy() : Promise.resolve()).catch(() => {});
+        if (w) Promise.race([closed, new Promise((r) => setTimeout(r, 3000))]).then(() => w.destroy());
         updateZoomButtons();
         updateInfo();
       }
@@ -332,15 +361,19 @@
         syncPicker();
         zoomIndex = 2;
         const url = "notes/" + entry.file;
-        showStatus("Loading&hellip;");
+        showLoading("Loading&hellip;");
+        docWorker = nextWorker || new pdfjsLib.PDFWorker();
+        nextWorker = null;
+        const worker = docWorker;
         // The reader shows the light copy in notes-lite/ (tools/shrink-pdfs.py makes it): the same pages in about
         // half the bytes. Download keeps the original. A note without a light copy opens from notes/ as before.
         const load = (src) => {
-          const t = pdfjsLib.getDocument({ url: src });
+          const t = pdfjsLib.getDocument({ url: src, worker });
           task = t;
           t.onProgress = (p) => {
             if (task !== t) return;
-            showStatus(p.total ? "Loading&hellip; " + Math.round((p.loaded / p.total) * 100) + "%" : "Loading&hellip;");
+            const frac = p.total ? p.loaded / p.total : null;
+            showLoading(frac === null ? "Loading&hellip;" : "Loading&hellip; " + Math.round(frac * 100) + "%", frac);
           };
           return t;
         };
@@ -373,6 +406,9 @@
           }
           layout();
           view.scrollTop = 0;
+          // PDF.js goes on fetching the rest of the file and telling how far it got: the note is open, so that no
+          // longer shows (it used to put "Loading... 100%" under the last page)
+          myTask.onProgress = null;
           showStatus("");
           setupObservers();
           updateZoomButtons();
@@ -405,6 +441,8 @@
       try {
         if (typeof pdfjsLib === "undefined") throw new Error("PDF.js did not load");
         pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+        // the first note's worker starts now, so that it downloads while pdfs.json loads
+        nextWorker = new pdfjsLib.PDFWorker();
         const res = await fetch("assets/data/pdfs.json");
         if (!res.ok) throw new Error("manifest " + res.status);
         manifest = await res.json();
