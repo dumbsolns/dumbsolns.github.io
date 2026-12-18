@@ -211,7 +211,7 @@ solution: eigenvectors of S_W<sup>-1</sup> S_B ;  two classes: w* &prop; S_W<sup
 <section id="c9">
 <h2>9. Reinforcement learning</h2>
 <p class="read"><b>Read:</b> SB Ch. 3 "Finite Markov Decision Processes" (returns, value functions, Bellman equations, optimal policies); SB Ch. 6 "Temporal-Difference Learning" (&sect;6.5 Q-learning); Mnih et al. (2015) "Human-level control through deep reinforcement learning" for DQN. Not covered by the three course textbooks.</p>
-<p class="dd"><a href="topics/reinforcement-learning.html">Deep dive: Reinforcement learning &rarr;</a><a href="topics/derivations.html#ch9">Derivations</a><span>MDPs, Bellman equations, Q-learning, DQN, the car example worked through</span></p>
+<p class="dd"><a href="topics/reinforcement-learning.html">Deep dive: Reinforcement learning &rarr;</a><a href="topics/derivations.html#ch9">Derivations</a><a href="extra/rl-guide.html">Alt guide</a><span>MDPs, Bellman equations, Q-learning, DQN, the car example worked through</span></p>
 <ul>
 <li><b>Idea:</b> when labelled examples are unavailable, an <b>agent</b> takes <b>actions</b> in an <b>environment</b> and receives a <b>new state</b> and a <b>reward</b> (chess, robots, driving).</li>
 <li><b>MDP:</b> states S, actions A, transition probability <code>T(s,a,s')</code>, reward <code>R(s,a,s')</code>, discount &gamma;. A <b>policy</b> &pi;(a|s) is the strategy; goal = optimal policy.</li>

@@ -51,7 +51,7 @@ The CSE 2103 pages are built from `archive/cse2103/questions.json`, so edit that
 
 ## Theme and look
 
-Every page except the four in `extra/shifted/` and `thesis/` has a System / Light / Dark switch. The home page, the CSE 2103 pages, Book List, the markdown index and the 404 page also have a Legacy / Modern switch: Legacy is the site's original look, Modern the newer one with cards. Visitors' choices are kept in their browser.
+Every page except four has a System / Light / Dark switch: the two in `thesis/`, and the IPE working papers and the Pattern RL guide (in `courses/4_1/ipe/extra/` and `courses/4_1/pattern/extra/`), which keep their own look. The home page, the CSE 2103 pages, Book List, the markdown index and the 404 page also have a Legacy / Modern switch: Legacy is the site's original look, Modern the newer one with cards. Visitors' choices are kept in their browser.
 
 A new page gets the switches from three things, all to copy from an existing page:
 
