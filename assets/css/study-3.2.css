@@ -83,10 +83,6 @@ html[data-kind="guide"] .hl2{color:var(--green);font-weight:600}
 html[data-kind="guide"] .hl3{color:var(--accent);font-weight:600}
 html[data-kind="guide"] .hl4{color:var(--purple);font-weight:600}
 html[data-kind="guide"] footer{text-align:center;padding:2rem;color:var(--subtle);font-size:.75rem;border-top:1px solid var(--border);font-family:var(--font-mono)}
-@media(max-width:600px){
-html[data-kind="guide"] .cmp{grid-template-columns:1fr}
-html[data-kind="guide"] .cards{grid-template-columns:1fr}
-}
 html[data-kind="guide"] .concept{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem 1.1rem;margin:.75rem 0}
 html[data-kind="guide"] .concept-title{font-size:.72rem;font-family:var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.5rem}
 html[data-kind="guide"] .hl5{color:var(--orange);font-weight:600}
@@ -240,10 +236,6 @@ html[data-kind="guide"]:is([data-page="isd-full-guide"]) .tip-lbl{font-family:va
 
 /* ===== notes pages ===== */
 html[data-kind="notes"] ul,html[data-kind="notes"] ol{margin-left:1.3rem;margin-bottom:.7rem}
-@media(max-width:600px){
-html[data-kind="notes"] .compare{grid-template-columns:1fr}
-html[data-kind="notes"] .terms{grid-template-columns:1fr}
-}
 html[data-kind="notes"] .hl4{color: var(--purple); font-weight: 600;}
 html[data-kind="notes"] ul,html[data-kind="notes"] ol{margin-left: 1.3rem; margin-bottom: 0.7rem;}
 html[data-kind="notes"] .chapter.active{border-left-color:var(--accent)}
@@ -458,6 +450,12 @@ html[data-kind][data-page] :is(a,button,summary):focus-visible{outline:2px solid
   html[data-kind][data-page] nav:not(.site-nav){padding-left:1rem;padding-right:1rem}
   html[data-kind][data-page] :is(.wrap,.container){padding-left:1rem;padding-right:1rem}
   html[data-kind][data-page] .chapter{padding-left:.9rem}
+  /* comparison grids in one column (these rules sat higher up, where the page rules outranked them) */
+  html[data-kind="guide"][data-page] :is(.cmp,.cards),html[data-kind="notes"][data-page] :is(.compare,.terms){grid-template-columns:minmax(0,1fr)}
+  /* a long word (a formula without spaces) breaks rather than run past the edge; the code boxes keep
+     their lines and scroll, as before */
+  html[data-kind][data-page] body{overflow-wrap:break-word}
+  html[data-kind][data-page] .code{overflow-wrap:normal}
 }
 
 
