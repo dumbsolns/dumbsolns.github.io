@@ -8,7 +8,8 @@ folder (4_1 -> 4.1), the course set to the same guessed title, and an empty cour
 code. Edit those by hand afterwards (the code, such as "CSE 4113", shows on the
 note card), then commit assets/data/pdfs.json.
 Reports (and ignores) PDFs listed in the manifest that no longer exist, and lists
-the entries that have no course code yet.
+the entries that have no course code yet and those without an up-to-date light copy
+in notes-lite/ (tools/shrink-pdfs.py makes them).
 
   python3 tools/make-manifest.py --home
 
@@ -19,14 +20,24 @@ Each link is followed by its course code, if it has one: <span class="note-code"
 That list is what visitors see without JavaScript; assets/js/library.js builds the chips and
 cards from it. Run it after editing either file, then commit index.html too.
 """
-import html, json, pathlib, re, sys
+import hashlib, html, json, pathlib, re, sys
 from urllib.parse import quote
 
 root = pathlib.Path(__file__).resolve().parents[1]
 manifest_path = root / "assets" / "data" / "pdfs.json"
 extras_path = root / "assets" / "data" / "extras.json"
+lite_sources_path = root / "notes-lite" / "sources.json"
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 known = {e["file"] for e in manifest}
+
+
+def checksum(path):
+    """SHA-256 of a file, as tools/shrink-pdfs.py records it in notes-lite/sources.json"""
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
 
 
 def home_list(entries, extras):
@@ -87,9 +98,13 @@ for pdf in sorted((root / "notes").glob("*/*.pdf")):
     })
     added.append(rel)
 
+made_from = json.loads(lite_sources_path.read_text(encoding="utf-8")) if lite_sources_path.exists() else {}
 for e in manifest:
-    if not (root / "notes" / e["file"]).exists():
+    pdf = root / "notes" / e["file"]
+    if not pdf.exists():
         print("MISSING file for entry:", e["file"])
+    elif not (root / "notes-lite" / e["file"]).is_file() or made_from.get(e["file"]) != checksum(pdf):
+        print("no up-to-date light copy (run tools/shrink-pdfs.py):", e["file"])
     if not str(e.get("code") or "").strip():
         print("no course code yet:", e["file"])
 

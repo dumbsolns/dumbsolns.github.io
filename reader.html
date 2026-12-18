@@ -333,14 +333,28 @@
         zoomIndex = 2;
         const url = "notes/" + entry.file;
         showStatus("Loading&hellip;");
-        const myTask = pdfjsLib.getDocument({ url });
-        task = myTask;
-        myTask.onProgress = (p) => {
-          if (task !== myTask) return;
-          showStatus(p.total ? "Loading&hellip; " + Math.round((p.loaded / p.total) * 100) + "%" : "Loading&hellip;");
+        // The reader shows the light copy in notes-lite/ (tools/shrink-pdfs.py makes it): the same pages in about
+        // half the bytes. Download keeps the original. A note without a light copy opens from notes/ as before.
+        const load = (src) => {
+          const t = pdfjsLib.getDocument({ url: src });
+          task = t;
+          t.onProgress = (p) => {
+            if (task !== t) return;
+            showStatus(p.total ? "Loading&hellip; " + Math.round((p.loaded / p.total) * 100) + "%" : "Loading&hellip;");
+          };
+          return t;
         };
+        let myTask = load("notes-lite/" + entry.file);
         try {
-          const doc = await myTask.promise;
+          let doc;
+          try {
+            doc = await myTask.promise;
+          } catch (e) {
+            if (task !== myTask) return; // another note was opened meanwhile
+            myTask.destroy().catch(() => {});
+            myTask = load(url);
+            doc = await myTask.promise;
+          }
           if (task !== myTask) { doc.destroy(); return; }
           pdf = doc;
           const first = await doc.getPage(1);

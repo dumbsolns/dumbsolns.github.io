@@ -19,6 +19,7 @@ The site is plain HTML, CSS and JavaScript. GitHub Pages serves the files as the
 | `reader.html` | the Library: reads the PDFs in the browser (with PDF.js) |
 | `404.html` | the page GitHub Pages shows at any address that has no page |
 | `notes/<semester>/` | the PDFs, one folder per semester (`2_1`, `4_1`) |
+| `notes-lite/<semester>/` | the light copies of the PDFs, which the Library shows (`tools/shrink-pdfs.py` makes them); Download gives the originals |
 | `courses/<semester>/<course>/` | the Claude overview pages |
 | `archive/cse2103/` | the CSE 2103 (Data Structures Codes) pages, and their data in `questions.json` |
 | `assets/css/` | `main.css` (home page, Book List, markdown index, CSE 2103 and 404 pages), `reader.css`, `study-4.1.css`, `study-3.2.css` |
@@ -34,12 +35,17 @@ The site is plain HTML, CSS and JavaScript. GitHub Pages serves the files as the
 ## Adding notes
 
 1. Put the PDF in its semester folder, for example `notes/4_1/`.
-2. Run `python3 tools/make-manifest.py`. It adds the new PDF to `assets/data/pdfs.json`, with a title guessed from the file name.
-3. Fix the new entry's `title` and `course` in `pdfs.json` by hand, and fill in its `code`: the course code, such as `CSE 4113`, shown on the note card.
-4. Run `python3 tools/make-manifest.py --home`. It rewrites the plain list of notes in `index.html` (between the `notes-list` markers). Visitors without JavaScript see that list; `library.js` turns it into the semester buttons and note cards.
-5. Commit the PDF, `pdfs.json` and `index.html`.
+2. Run `python3 tools/shrink-pdfs.py`. It makes the light copy that the Library shows, in `notes-lite/4_1/`: the same pages with the scans at 150 dpi, about half the size, so the note opens sooner. It needs Ghostscript (`sudo apt install ghostscript`) and takes about 10 seconds a note.
+3. Run `python3 tools/make-manifest.py`. It adds the new PDF to `assets/data/pdfs.json`, with a title guessed from the file name. It also names any note whose light copy is missing or out of date.
+4. Fix the new entry's `title` and `course` in `pdfs.json` by hand, and fill in its `code`: the course code, such as `CSE 4113`, shown on the note card.
+5. Run `python3 tools/make-manifest.py --home`. It rewrites the plain list of notes in `index.html` (between the `notes-list` markers). Visitors without JavaScript see that list; `library.js` turns it into the semester buttons and note cards.
+6. Commit the PDF, its light copy, `notes-lite/sources.json`, `pdfs.json` and `index.html`.
 
-Pages that are not PDFs but belong with a semester's notes (such as Data Structures Codes) go in `assets/data/extras.json`, with a `code` like the notes. Run step 4 after editing it.
+To replace a note with a new version, put the new PDF in place of the old one, run step 2 again, and commit the PDF, its light copy and `notes-lite/sources.json`. That file records which version of each PDF its light copy was made from; `python3 tools/shrink-pdfs.py --check` only lists the copies that are missing or out of date. The originals in `notes/` are never changed.
+
+Pages that are not PDFs but belong with a semester's notes (such as Data Structures Codes) go in `assets/data/extras.json`, with a `code` like the notes. Run step 5 after editing it.
+
+**Room on GitHub.** GitHub Pages serves sites up to 1 GB. This one is about 350 MB with the light copies, and each new note adds its own size plus about half of that for its light copy. A PDF that is replaced stays in the repo's history for good, so the repo grows with every new version of a note even when the site does not. If it ever gets tight, the originals can move to a repo of their own, with Download pointing there.
 
 ## Adding a CSE 2103 semester
 
@@ -63,7 +69,7 @@ The top of `assets/js/theme.js` explains the details.
 
 ## Search engines
 
-`robots.txt` lets every page be crawled and points at `sitemap.xml`. Run `python3 tools/make-sitemap.py` after adding, moving or first linking a page: it lists the pages a visitor can reach from the home page. With `--check` it only says whether the sitemap is up to date.
+`robots.txt` lets every page be crawled, except the light copies in `notes-lite/` (searches should find the originals), and points at `sitemap.xml`. Run `python3 tools/make-sitemap.py` after adding, moving or first linking a page: it lists the pages a visitor can reach from the home page. With `--check` it only says whether the sitemap is up to date.
 
 ## Old addresses
 
