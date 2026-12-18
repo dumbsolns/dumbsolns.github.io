@@ -472,16 +472,19 @@ html[data-kind][data-page] .theme-switch svg{width:17px;height:17px;fill:none;st
 
 /* ==========================================================================
    Page transitions
-   Going from one page of this site to another fades the new page in and moves it up 8px, in
-   browsers that support cross-document view transitions. The others load the page as before.
-   The old page stays still underneath, so the screen never dips to the page colour.
+   Going from one page of this site to another, in browsers that support cross-document view
+   transitions: the old page fades out (100ms), then the new one fades in and moves up 8px
+   (120ms), so the two pages never show at the same time; in between the screen shows the page
+   colour for a moment. A part that only one of the two pages has (the 4.1 top bar, going to or
+   from another kind of page) goes and comes with its page; a 4.1 top bar on both pages stays
+   where it is. Other browsers load the page as before.
    Both pages have to opt in, and a page loads only its own sheet, so this block is the same in
    main.css, study-3.2.css and study-4.1.css: change it in all three.
    Under reduced motion neither page opts in, so nothing runs.
-   Changing the theme or the look on a page fades the same way, in 300ms and without the move:
-   theme.js runs the change as a view transition and marks it with html.vt-swap (under reduced
-   motion it changes at once). Clicks go through that fade to the page, so a second click
-   right after the first still lands.
+   Changing the theme or the look on a page fades the new look in over the old one, in 300ms
+   and without the move: theme.js runs the change as a view transition and marks it with
+   html.vt-swap (under reduced motion it changes at once). Clicks go through that fade to the
+   page, so a second click right after the first still lands.
    ========================================================================== */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -495,14 +498,31 @@ html[data-kind][data-page] .theme-switch svg{width:17px;height:17px;fill:none;st
         animation-duration: 200ms;
     }
 
+    /* the old page goes first, then the new one comes */
     ::view-transition-old(root) {
-        animation: none;
+        animation: page-out 100ms ease-in both;
         mix-blend-mode: normal;
     }
 
     ::view-transition-new(root) {
-        animation: page-in 200ms ease-out both;
+        animation: page-in 120ms ease-out 100ms both;
         mix-blend-mode: normal;
+    }
+
+    /* a part only one page has goes or comes with its page (rules of their own: a browser that
+       does not know :only-child here drops only these) */
+    ::view-transition-old(*):only-child {
+        animation: page-out 100ms ease-in both;
+    }
+
+    ::view-transition-new(*):only-child {
+        animation: page-in 120ms ease-out 100ms both;
+    }
+
+    @keyframes page-out {
+        to {
+            opacity: 0;
+        }
     }
 
     @keyframes page-in {
@@ -516,6 +536,10 @@ html[data-kind][data-page] .theme-switch svg{width:17px;height:17px;fill:none;st
     html.vt-swap::view-transition-old(*),
     html.vt-swap::view-transition-new(*) {
         animation-duration: 300ms;
+    }
+
+    html.vt-swap::view-transition-old(root) {
+        animation: none;
     }
 
     html.vt-swap::view-transition-new(root) {
