@@ -593,6 +593,166 @@ body.home .headTitle {
     line-height: 1.15;
 }
 
+/* the three section links (index.html, nav.home-nav): a row of pills under the title. On phones
+   assets/js/home-nav.js makes them a side drawer (html.has-drawer, below) and adds its parts:
+   the menu button in the top row, the drawer's head (Sections, close) and the backdrop. They
+   show only there. Without JavaScript phones keep the row. The Legacy look has its own rules. */
+body.home .home-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 1040px;
+    margin: -14px auto 24px;
+}
+
+body.home .home-nav a:link,
+body.home .home-nav a:visited {
+    padding: 5px 14px;
+    border: 1px solid var(--hint);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+body.home .home-nav a:hover,
+body.home .home-nav a:focus-visible {
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: var(--text);
+}
+
+body.home .home-menu,
+body.home .home-nav-head,
+body.home .home-nav-back {
+    display: none;
+}
+
+/* phones: the drawer slides in from the left over a backdrop; the page behind stays still */
+@media (max-width: 720px) {
+    html.has-drawer body.home .home-menu {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 36px;
+        margin: 0 auto 0 0; /* at the left of the top row, the switches stay on the right */
+        padding: 0;
+        border: 1px solid var(--hint);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text);
+        font: 600 18px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        cursor: pointer;
+    }
+
+    html.has-drawer body.home .home-nav {
+        position: fixed;
+        z-index: 40;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 8px;
+        width: min(80vw, 300px);
+        margin: 0;
+        padding: 16px 14px;
+        overflow-y: auto;
+        border-right: 1px solid var(--line);
+        background: var(--card);
+        box-shadow: 8px 0 30px rgba(0, 0, 0, 0.35);
+        transform: translateX(-105%);
+        visibility: hidden;
+        transition: transform 0.22s ease, visibility 0s linear 0.22s;
+    }
+
+    html.has-drawer body.home .home-nav.is-open {
+        transform: none;
+        visibility: visible;
+        transition: transform 0.22s ease;
+    }
+
+    html.has-drawer body.home .home-nav a:link,
+    html.has-drawer body.home .home-nav a:visited {
+        display: block;
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-size: 16px;
+    }
+
+    html.has-drawer body.home .home-nav-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0 0 8px;
+        padding-left: 4px;
+        color: var(--accent);
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    html.has-drawer body.home .home-nav-close {
+        width: 36px;
+        height: 36px;
+        margin: 0;
+        border: 1px solid var(--hint);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text);
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    html.has-drawer body.home .home-nav-back {
+        display: block;
+        position: fixed;
+        z-index: 39;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.22s, visibility 0s linear 0.22s;
+    }
+
+    html.has-drawer body.home .home-nav-back.is-open {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.22s;
+    }
+
+    html.drawer-open {
+        overflow: hidden;
+    }
+}
+
+/* very narrow phones (320px): the top row would be 14px short of room for the menu button beside
+   the two switches and break into two rows, so its gaps and the look switch's sides are smaller */
+@media (max-width: 340px) {
+    html.has-drawer body.home .home-bar {
+        gap: 4px;
+    }
+
+    html.has-drawer body.home .home-bar .look-switch button {
+        padding: 0 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.has-drawer body.home .home-nav,
+    html.has-drawer body.home .home-nav.is-open,
+    html.has-drawer body.home .home-nav-back,
+    html.has-drawer body.home .home-nav-back.is-open {
+        transition: none;
+    }
+}
+
 /* sections, stacked */
 body.home .home-main {
     display: grid;
@@ -1204,6 +1364,58 @@ body.codes .q-none {
 html[data-look="legacy"] body.home .headTitle {
     padding: 70px 0;
     font-size: clamp(38px, 10vw, 69px);
+}
+
+/* the section links: plain links, like the rest of the old page (in the phone drawer too) */
+html[data-look="legacy"] body.home .home-nav {
+    gap: 10px 28px;
+}
+
+html[data-look="legacy"] body.home .home-nav a:link,
+html[data-look="legacy"] body.home .home-nav a:visited {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--link);
+    font-size: 20px;
+    font-weight: normal;
+    text-decoration: underline;
+}
+
+html[data-look="legacy"] body.home .home-nav a:hover {
+    background: none;
+    color: var(--link-hover);
+}
+
+@media (max-width: 720px) {
+    html[data-look="legacy"].has-drawer body.home .home-menu {
+        border: 0;
+        color: var(--text);
+        font-size: 26px;
+        font-weight: normal;
+    }
+
+    html[data-look="legacy"].has-drawer body.home .home-nav {
+        gap: 14px;
+        padding: 18px 22px;
+        background: var(--bg);
+    }
+
+    html[data-look="legacy"].has-drawer body.home .home-nav a:link,
+    html[data-look="legacy"].has-drawer body.home .home-nav a:visited {
+        padding: 4px 0;
+        font-size: 22px;
+    }
+
+    html[data-look="legacy"].has-drawer body.home .home-nav-head {
+        color: var(--text);
+    }
+
+    html[data-look="legacy"].has-drawer body.home .home-nav-close {
+        border: 0;
+        font-size: 26px;
+    }
 }
 
 html[data-look="legacy"] body.home .home-main {

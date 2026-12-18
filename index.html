@@ -11,10 +11,14 @@
     <meta property="og:description" content="Class notes, course overviews and lab resources for CSE courses: PDF notes by semester, summaries and solved past papers written with Claude, and lab work." />
     <meta property="og:url" content="https://dumbsolns.github.io/" />
     <script>(function(){try{var r=document.documentElement,t=localStorage.getItem("theme"),l=localStorage.getItem("look");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);if(l==="modern")r.setAttribute("data-look","modern")}catch(e){}})()</script>
+    <!-- On phones the section links under the title are a side drawer (assets/js/home-nav.js).
+         Saying so here, before the page shows, keeps them from showing as a row for a moment. -->
+    <script>document.documentElement.classList.add("has-drawer")</script>
     <link rel="stylesheet" href="assets/css/main.css" />
     <script src="assets/js/theme.js" defer></script>
     <script src="assets/js/zip.js" defer></script>
     <script src="assets/js/library.js" defer></script>
+    <script src="assets/js/home-nav.js" defer></script>
   </head>
 
   <body class="home">
@@ -23,6 +27,15 @@
     <header class="home-head">
       <h1 class="headTitle">Dumb Solutions</h1>
     </header>
+
+    <!-- The three sections: a row under the title on computers and tablets. On phones
+         assets/js/home-nav.js makes it a side drawer, opened by the menu button it adds at the
+         left of the top row. Without JavaScript phones get the row too. -->
+    <nav class="home-nav" id="home-nav" aria-label="Sections">
+      <a href="#notes">Class Notes</a>
+      <a href="#courses">Claude Overviews</a>
+      <a href="#labs">Lab Resources</a>
+    </nav>
 
     <main class="home-main">
       <!-- Class notes. The plain list inside #notes-picker is what visitors see without
