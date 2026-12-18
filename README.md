@@ -5,7 +5,7 @@ Class notes, course overviews and lab resources for CSE courses, published as a 
 
 The home page has three parts:
 
-- **Class Notes**: the class notes as PDFs, by semester. They open in the site's own PDF reader, the Library (`reader.html`).
+- **Class Notes**: the class notes as PDFs, by semester. They open in the site's own PDF reader, the Library (`reader.html`). Each one can also be downloaded (the original PDF), and so can a semester's notes or all of them: as one zip file on a computer, one file after another on a phone or tablet.
 - **Claude Overviews**: course pages written with Claude: summaries, solve sheets and topic pages for semester 4.1, full guides and short notes for semester 3.2.
 - **Lab Resources**: links to the lab repositories on GitHub.
 
@@ -23,8 +23,8 @@ The site is plain HTML, CSS and JavaScript. GitHub Pages serves the files as the
 | `courses/<semester>/<course>/` | the Claude overview pages |
 | `archive/cse2103/` | the CSE 2103 (Data Structures Codes) pages, and their data in `questions.json` |
 | `assets/css/` | `main.css` (home page, Book List, markdown index, CSE 2103 and 404 pages), `reader.css`, `study-4.1.css`, `study-3.2.css` |
-| `assets/js/` | `theme.js` (the theme and look switches, and the one-row top bar of the 4.1 pages on phones), `library.js` (the notes picker on the home page) |
-| `assets/data/` | `pdfs.json` (the notes), `extras.json` (other pages listed with the notes) |
+| `assets/js/` | `theme.js` (the theme and look switches, and the one-row top bar of the 4.1 pages on phones), `library.js` (the notes picker on the home page, with its Download buttons), `zip.js` (makes the zip file of "Download all notes" and "Download x.y notes" in the browser) |
+| `assets/data/` | `pdfs.json` (the notes, with their sizes), `extras.json` (other pages listed with the notes) |
 | `assets/img/` | the drawings: the Library's loading picture and the 404 page's picture (see Drawings below) |
 | `tools/` | the scripts described below |
 | `extra/`, `thesis/` | pages not linked from the home page: Book List, the markdown index, thesis notes and older pages |
@@ -37,14 +37,14 @@ The site is plain HTML, CSS and JavaScript. GitHub Pages serves the files as the
 
 1. Put the PDF in its semester folder, for example `notes/4_1/`.
 2. Run `python3 tools/shrink-pdfs.py`. It makes the light copy that the Library shows, in `notes-lite/4_1/`: the same pages with the scans at 150 dpi, about half the size, so the note opens sooner. It needs Ghostscript (`sudo apt install ghostscript`) and takes about 10 seconds a note.
-3. Run `python3 tools/make-manifest.py`. It adds the new PDF to `assets/data/pdfs.json`, with a title guessed from the file name. It also names any note whose light copy is missing or out of date.
+3. Run `python3 tools/make-manifest.py`. It adds the new PDF to `assets/data/pdfs.json`, with a title guessed from the file name, and writes every note's size there (the home page shows it on the Download buttons). Then it rewrites the plain list of notes in `index.html` (between the `notes-list` markers): visitors without JavaScript see that list, and `library.js` turns it into the semester buttons and note cards. It also names any note whose light copy is missing or out of date.
 4. Fix the new entry's `title` and `course` in `pdfs.json` by hand, and fill in its `code`: the course code, such as `CSE 4113`, shown on the note card.
-5. Run `python3 tools/make-manifest.py --home`. It rewrites the plain list of notes in `index.html` (between the `notes-list` markers). Visitors without JavaScript see that list; `library.js` turns it into the semester buttons and note cards.
+5. Run `python3 tools/make-manifest.py` again, so the plain list gets the title and code.
 6. Commit the PDF, its light copy, `notes-lite/sources.json`, `pdfs.json` and `index.html`.
 
-To replace a note with a new version, put the new PDF in place of the old one, run step 2 again, and commit the PDF, its light copy and `notes-lite/sources.json`. That file records which version of each PDF its light copy was made from; `python3 tools/shrink-pdfs.py --check` only lists the copies that are missing or out of date. The originals in `notes/` are never changed.
+To replace a note with a new version, put the new PDF in place of the old one, run steps 2 and 3 again (the light copy, and the new size), and commit the PDF, its light copy, `notes-lite/sources.json`, `pdfs.json` and `index.html`. `notes-lite/sources.json` records which version of each PDF its light copy was made from; `python3 tools/shrink-pdfs.py --check` only lists the copies that are missing or out of date. The originals in `notes/` are never changed.
 
-Pages that are not PDFs but belong with a semester's notes (such as Data Structures Codes) go in `assets/data/extras.json`, with a `code` like the notes. Run step 5 after editing it.
+Pages that are not PDFs but belong with a semester's notes (such as Data Structures Codes) go in `assets/data/extras.json`, with a `code` like the notes. Run `python3 tools/make-manifest.py` after editing it (`--home` only rewrites the plain list).
 
 **Room on GitHub.** GitHub Pages serves sites up to 1 GB. This one is about 350 MB with the light copies, and each new note adds its own size plus about half of that for its light copy. A PDF that is replaced stays in the repo's history for good, so the repo grows with every new version of a note even when the site does not. If it ever gets tight, the originals can move to a repo of their own, with Download pointing there.
 
