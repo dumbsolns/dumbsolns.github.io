@@ -21,6 +21,7 @@ Only the standard library is used. All text is HTML-escaped.
 import argparse, html, json, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+SITE = 'https://dumbsolns.github.io/'
 DATA = os.path.join(ROOT, 'archive', 'cse2103', 'questions.json')
 
 HEAD_SNIPPET = ('<script>(function(){try{var r=document.documentElement,t=localStorage.getItem("theme"),'
@@ -32,14 +33,26 @@ def e(s):
     return html.escape(str(s), quote=True)
 
 
-def page(title, css, js, body, desc=''):
+def meta(title, desc, url):
+    """the description, and the Open Graph tags a chat app reads to show a link card"""
+    tags = ['<meta name="description" content="' + e(desc) + '" />'] if desc else []
+    if url:
+        tags += ['<meta property="og:type" content="website" />',
+                 '<meta property="og:site_name" content="Dumb Solutions" />',
+                 '<meta property="og:title" content="' + e(title) + '" />']
+        tags += ['<meta property="og:description" content="' + e(desc) + '" />'] if desc else []
+        tags += ['<meta property="og:url" content="' + e(url) + '" />']
+    return ''.join(t + chr(10) + '    ' for t in tags)
+
+
+def page(title, css, js, body, desc='', url=''):
     return f'''<!doctype html>
 <html lang="en" data-look="legacy">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{e(title)}</title>
-    {('<meta name="description" content="' + e(desc) + '" />' + chr(10) + '    ') if desc else ''}{HEAD_SNIPPET}
+    {meta(title, desc, url)}{HEAD_SNIPPET}
     <link rel="stylesheet" href="{css}" />
     <script src="{js}" defer></script>
   </head>
@@ -138,12 +151,16 @@ def build(d):
     sem = os.path.join('archive', 'cse2103')
     out[os.path.join(sem, 'index.html')] = page(d['course'] + ' · ' + d['title'], '../../assets/css/main.css',
                                                 '../../assets/js/theme.js', index_body(d, '/'),
-                                                'Previous semester questions of ' + d['course'] + ', solved in C++.')
+                                                'Previous semester questions of ' + d['course'] + ', solved in C++.',
+                                                SITE + 'archive/cse2103/')
     for s in d['semesters']:
         if not re.fullmatch(r'[A-Za-z0-9_-]+', s['page']):
             sys.exit('page name may only hold letters, digits, - and _: %r' % s['page'])
         out[os.path.join(sem, s['page'] + '.html')] = page(s['title'] + ' · ' + d['course'], '../../assets/css/main.css',
-                                                           '../../assets/js/theme.js', semester_body(d, s, "/", "index.html"))
+                                                           '../../assets/js/theme.js', semester_body(d, s, "/", "index.html"),
+                                                           count(len(s['questions'])) + ' from the ' + s['title'] + ' ' + d['course']
+                                                           + ' exam, each solved in C++, with links to the code on GitHub.',
+                                                           SITE + 'archive/cse2103/' + s['page'] + '.html')
     out[os.path.join('Templates', 'Semester.html')] = page('Semester Name · ' + d['course'], '../assets/css/main.css',
                                                            '../assets/js/theme.js',
                                                            semester_body(d, TEMPLATE_SEMESTER, "/", "../archive/cse2103/index.html"))

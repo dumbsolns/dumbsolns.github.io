@@ -249,11 +249,14 @@ html[data-course="soft-computing"]:is([data-page="summary"]) th,html[data-course
 html[data-course="soft-computing"]:is([data-page="solves"]) th,html[data-course="soft-computing"]:is([data-page="solves"]) td{border:1px solid var(--bd);padding:5px 7px;text-align:left}
 html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) .y{font-size:11px;color:var(--mu);background:var(--ac2);padding:1px 6px;border-radius:6px;white-space:nowrap}
 html[data-course="soft-computing"]:is([data-page="solves"]) .y{font-weight:500;font-size:11px;color:var(--mu);background:var(--ac2);padding:1px 6px;border-radius:6px;white-space:nowrap}
+/* phones: an exam tag too long for the line wraps inside its pill instead of running off the page
+   (shorter ones stay as they are: whole, on one line) */
+@media(max-width:720px){html[data-course="soft-computing"][data-page] .y{display:inline-block;max-width:100%;white-space:normal;line-height:normal}}
 html[data-course="soft-computing"]:is([data-page="aco"],[data-page="cnn"],[data-page="fuzzy"],[data-page="generalization"],[data-page="hmm"],[data-page="intro"],[data-page="nlp"],[data-page="nn"],[data-page="optimizers"],[data-page="rnn"],[data-page="transformer"]) p{margin:6px 0}
 html[data-course="soft-computing"]:is([data-page="solves"]) p{margin:4px 0}
 
 /* ===== flc ===== */
-html[data-course="flc"]{--tx:var(--text);--mut:var(--muted);--ac:var(--accent);--acbg:var(--accent-2);--bd:var(--border);--tip:var(--ref);--tipbd:var(--ref-border);--code:var(--accent-2);--c1:#2f5bd8;--c2:#b8791a;--c3:#1f8a5b;--c1b:#eef2ff;--c2b:#fff6e6;--c3b:#e9f7f0}
+html[data-course="flc"]{--tx:var(--text);--mut:var(--muted);--ac:var(--accent);--acbg:var(--accent-2);--bd:var(--border);--tip:var(--ref);--tipbd:var(--ref-border);--code:var(--accent-2);--c1:#2f5bd8;--c2:#9a6515;--c3:#1c7d52;--c1b:#eef2ff;--c2b:#fff6e6;--c3b:#e9f7f0}
 @media(prefers-color-scheme:dark){html[data-course="flc"]:not([data-theme="light"]){--c1:#8fb0ff;--c2:#e8b765;--c3:#6fd1a2;--c1b:#222b44;--c2b:#33291a;--c3b:#1d3329}}
 html[data-course="flc"][data-theme="dark"]{--c1:#8fb0ff;--c2:#e8b765;--c3:#6fd1a2;--c1b:#222b44;--c2b:#33291a;--c3b:#1d3329}
 html[data-course="flc"] ul{padding-left:20px;margin:6px 0 12px}
@@ -274,7 +277,7 @@ html[data-course="flc"] .topic{background:var(--card);border:1px solid var(--bd)
 html[data-course="flc"] .topic h2{font-size:1.15rem;margin:0 0 2px;line-height:1.3}
 html[data-course="flc"] .meta{font-size:12.5px;color:var(--mut);margin:0 0 8px}
 html[data-course="flc"] .row{border-left:4px solid;border-radius:8px;padding:6px 10px;margin:8px 0;font-size:15px}
-html[data-course="flc"] .row b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1px}
+html[data-course="flc"] .row>b:first-child{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1px}
 html[data-course="flc"] .what{border-color:var(--c1);background:var(--c1b)}
 html[data-course="flc"] .what b{color:var(--c1)}
 html[data-course="flc"] .why{border-color:var(--c2);background:var(--c2b)}
@@ -316,6 +319,8 @@ html[data-course="dwm"] .btn:focus-visible,html[data-course="dwm"] summary:focus
 html[data-course="dwm"] #q{width:100%;padding:10px 12px;font-size:1rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;margin:0 0 6px}
 html[data-course="dwm"] #cnt{font:.85rem "Trebuchet MS",system-ui,sans-serif;color:var(--muted);margin:0 0 10px}
 html[data-course="dwm"] .tg{font:600 .72rem "Trebuchet MS",system-ui,sans-serif;color:var(--accent);margin-left:6px;white-space:nowrap}
+/* phones: the tag may go to the next line on its own (it was glued to the question's last word) */
+@media(max-width:720px){html[data-course="dwm"][data-page] .tg{display:inline-block;max-width:100%;white-space:normal}}
 html[data-course="dwm"] .short{background:var(--soft);border-radius:8px;padding:8px 10px}
 html[data-course="dwm"] .fu{margin:.9em 0 0;font:600 .88rem "Trebuchet MS",system-ui,sans-serif;color:var(--accent)}
 html[data-course="dwm"] td.hl{background:var(--accent);color:var(--bg);font-weight:700}
@@ -383,6 +388,9 @@ html[data-course="ipe"] svg{max-width:100%;height:auto;display:block;margin:8px 
 html[data-course="ipe"] .q{border-top:1px dashed var(--line);margin-top:14px;padding-top:4px}
 html[data-course="ipe"] .q h3{margin:8px 0 4px}
 html[data-course="ipe"] .tag{font-size:.74rem;background:var(--accbg);color:var(--acc);border-radius:6px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+/* phones: an exam tag too long for the line wraps like text, each line its own pill, so the question
+   title after it fits */
+@media(max-width:720px){html[data-course="ipe"][data-page] .tag{white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
 html[data-course="ipe"] pre.mermaid{background:var(--code);border-radius:8px;padding:8px;overflow-x:auto;font-size:.8rem;margin:8px 0}
 html[data-course="ipe"] .ans{background:var(--accbg);border-radius:8px;padding:7px 11px;margin:8px 0;font-weight:600}
 html[data-course="ipe"] .warn{background:var(--ref);border:1px solid var(--refl);border-radius:8px;padding:6px 10px;margin:8px 0;font-size:.88rem}
@@ -449,6 +457,8 @@ html[data-layout] .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:
 html[data-layout] .top .nav{flex:1 1 0;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
 @media (max-width:720px){
   html[data-layout] .top .nav{order:3;flex:1 1 100%}
+  /* a long word (a formula without spaces) breaks rather than run past the edge */
+  html[data-layout] main{overflow-wrap:break-word}
 }
 
 /* page title and card sections */
@@ -501,18 +511,50 @@ html[data-course][data-page] .theme-switch button[aria-pressed="true"]{backgroun
 html[data-course][data-page] .theme-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 html[data-course][data-page] .theme-switch svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
+/* phones: the top bar in one row, Home, More and the theme switch. assets/js/theme.js adds the More button and
+   html.bar-more, so without JavaScript the bar stays as above. More shows the rest in the same row, which then
+   scrolls sideways under the theme switch, pinned at the right end: the other links, then the page's tools (search,
+   Expand all), then the section pills. The bar slides away while the page scrolls down (.is-away) and comes back
+   when it scrolls up. The bar's right padding moves into the switch's span, which has the bar's colour, so the
+   pinned switch covers the row up to the edge. Wider than 720px, and on paper: no More button, the bar as above. */
+html[data-layout] .top-more{display:none}
+@media screen and (max-width:720px){
+  html.bar-more[data-layout][data-page]{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 66px)}
+  html.bar-more[data-layout] .top{flex-wrap:nowrap;padding-right:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-padding-left:12px;scroll-padding-right:136px;transition:transform .22s ease}
+  html.bar-more[data-layout] .top::-webkit-scrollbar{display:none}
+  html.bar-more[data-layout] .top>*,html.bar-more[data-layout] .top .end>*{flex:0 0 auto}
+  html.bar-more[data-layout] .top :is(a,button,span){white-space:nowrap}
+  html.bar-more[data-layout] .top-more{display:inline-flex;align-items:center;gap:5px;min-height:31px;margin:0;padding:4px 12px;border:1px solid var(--hint);border-radius:999px;background:transparent;color:var(--accent);font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer}
+  html.bar-more[data-layout] .top-more[aria-expanded="true"]{background:var(--accent-2)}
+  html.bar-more[data-layout] .top:not(.is-open)>:is(.back:not(:first-child),.nav,.tools){display:none}
+  html.bar-more[data-layout] .top .end{display:contents}
+  html.bar-more[data-layout] .top:not(.is-open) .end>:not([data-theme-switch]){display:none}
+  html.bar-more[data-layout] .top :is(.tools,.end>:not([data-theme-switch])){order:1}
+  html.bar-more[data-layout] .top .nav{order:2;overflow:visible}
+  html.bar-more[data-layout] .top .tools{flex-wrap:nowrap}
+  html.bar-more[data-layout] .top .tools input{flex:0 0 190px;width:190px}
+  html.bar-more[data-layout] .top [data-theme-switch]{order:3;position:sticky;right:0;z-index:1;display:flex;align-items:center;align-self:stretch;margin-left:auto;padding-right:12px;background:var(--card)}
+  html.bar-more[data-layout] .top.is-open [data-theme-switch]{padding-left:16px;background:linear-gradient(to right,transparent,var(--card) 16px)}
+  html.bar-more[data-layout] .top.is-away{transform:translateY(calc(-100% - 2px))}
+}
+@media screen and (max-width:720px) and (hover:hover){html.bar-more[data-layout] .top-more:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}}
+@media screen and (max-width:720px) and (prefers-reduced-motion:reduce){html.bar-more[data-layout] .top{transition:none}}
+
 /* ==========================================================================
    Page transitions
-   Going from one page of this site to another fades the new page in and moves it up 8px, in
-   browsers that support cross-document view transitions. The others load the page as before.
-   The old page stays still underneath, so the screen never dips to the page colour.
+   Going from one page of this site to another, in browsers that support cross-document view
+   transitions: the old page fades out (100ms), then the new one fades in and moves up 8px
+   (120ms), so the two pages never show at the same time; in between the screen shows the page
+   colour for a moment. A part that only one of the two pages has (the 4.1 top bar, going to or
+   from another kind of page) goes and comes with its page; a 4.1 top bar on both pages stays
+   where it is. Other browsers load the page as before.
    Both pages have to opt in, and a page loads only its own sheet, so this block is the same in
    main.css, study-3.2.css and study-4.1.css: change it in all three.
    Under reduced motion neither page opts in, so nothing runs.
-   Changing the theme or the look on a page fades the same way, in 300ms and without the move:
-   theme.js runs the change as a view transition and marks it with html.vt-swap (under reduced
-   motion it changes at once). Clicks go through that fade to the page, so a second click
-   right after the first still lands.
+   Changing the theme or the look on a page fades the new look in over the old one, in 300ms
+   and without the move: theme.js runs the change as a view transition and marks it with
+   html.vt-swap (under reduced motion it changes at once). Clicks go through that fade to the
+   page, so a second click right after the first still lands.
    ========================================================================== */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -526,14 +568,31 @@ html[data-course][data-page] .theme-switch svg{width:17px;height:17px;fill:none;
         animation-duration: 200ms;
     }
 
+    /* the old page goes first, then the new one comes */
     ::view-transition-old(root) {
-        animation: none;
+        animation: page-out 100ms ease-in both;
         mix-blend-mode: normal;
     }
 
     ::view-transition-new(root) {
-        animation: page-in 200ms ease-out both;
+        animation: page-in 120ms ease-out 100ms both;
         mix-blend-mode: normal;
+    }
+
+    /* a part only one page has goes or comes with its page (rules of their own: a browser that
+       does not know :only-child here drops only these) */
+    ::view-transition-old(*):only-child {
+        animation: page-out 100ms ease-in both;
+    }
+
+    ::view-transition-new(*):only-child {
+        animation: page-in 120ms ease-out 100ms both;
+    }
+
+    @keyframes page-out {
+        to {
+            opacity: 0;
+        }
     }
 
     @keyframes page-in {
@@ -547,6 +606,10 @@ html[data-course][data-page] .theme-switch svg{width:17px;height:17px;fill:none;
     html.vt-swap::view-transition-old(*),
     html.vt-swap::view-transition-new(*) {
         animation-duration: 300ms;
+    }
+
+    html.vt-swap::view-transition-old(root) {
+        animation: none;
     }
 
     html.vt-swap::view-transition-new(root) {

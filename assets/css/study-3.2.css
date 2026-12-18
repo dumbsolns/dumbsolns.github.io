@@ -83,10 +83,6 @@ html[data-kind="guide"] .hl2{color:var(--green);font-weight:600}
 html[data-kind="guide"] .hl3{color:var(--accent);font-weight:600}
 html[data-kind="guide"] .hl4{color:var(--purple);font-weight:600}
 html[data-kind="guide"] footer{text-align:center;padding:2rem;color:var(--subtle);font-size:.75rem;border-top:1px solid var(--border);font-family:var(--font-mono)}
-@media(max-width:600px){
-html[data-kind="guide"] .cmp{grid-template-columns:1fr}
-html[data-kind="guide"] .cards{grid-template-columns:1fr}
-}
 html[data-kind="guide"] .concept{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem 1.1rem;margin:.75rem 0}
 html[data-kind="guide"] .concept-title{font-size:.72rem;font-family:var(--font-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.5rem}
 html[data-kind="guide"] .hl5{color:var(--orange);font-weight:600}
@@ -164,6 +160,10 @@ html[data-kind="guide"]:is([data-page="ai-full-guide"],[data-page="cn-full-guide
 html[data-kind="guide"]:is([data-page="hum-full-guide"],[data-page="isd-full-guide"]) .ch-badge{font-family:var(--font-mono);font-size:.68rem;padding:.2rem .55rem;border-radius:4px;white-space:nowrap;font-weight:600}
 html[data-kind="guide"]:is([data-page="ai-full-guide"],[data-page="cn-full-guide"],[data-page="os-full-guide"]) .ch-head h2{font-size:1.2rem;font-weight:700;color:var(--heading)}
 html[data-kind="guide"]:is([data-page="hum-full-guide"]) .ch-head h2{font-size:1.1rem;font-weight:700;color:var(--heading)}
+/* phones: a chapter head with no room for its week tag puts the tag on a line of its own; the title
+   takes the room that is left, as before, so heads that fit do not change (after the rules above,
+   so that its row gap is the one used) */
+@media(max-width:600px){html[data-kind="guide"][data-page] .ch-head{flex-wrap:wrap;row-gap:.4rem}html[data-kind="guide"][data-page] .ch-head>:is(h2,h3){flex:1 1 0}}
 html[data-kind="guide"]:is([data-page="ai-full-guide"],[data-page="os-full-guide"]) .sec{margin-bottom:2.5rem}
 html[data-kind="guide"]:is([data-page="cn-full-guide"]) .sec{margin-bottom:2.5rem;padding-left:.1rem}
 html[data-kind="guide"]:is([data-page="hum-full-guide"]) .sec{margin-bottom:2rem}
@@ -236,10 +236,6 @@ html[data-kind="guide"]:is([data-page="isd-full-guide"]) .tip-lbl{font-family:va
 
 /* ===== notes pages ===== */
 html[data-kind="notes"] ul,html[data-kind="notes"] ol{margin-left:1.3rem;margin-bottom:.7rem}
-@media(max-width:600px){
-html[data-kind="notes"] .compare{grid-template-columns:1fr}
-html[data-kind="notes"] .terms{grid-template-columns:1fr}
-}
 html[data-kind="notes"] .hl4{color: var(--purple); font-weight: 600;}
 html[data-kind="notes"] ul,html[data-kind="notes"] ol{margin-left: 1.3rem; margin-bottom: 0.7rem;}
 html[data-kind="notes"] .chapter.active{border-left-color:var(--accent)}
@@ -454,6 +450,12 @@ html[data-kind][data-page] :is(a,button,summary):focus-visible{outline:2px solid
   html[data-kind][data-page] nav:not(.site-nav){padding-left:1rem;padding-right:1rem}
   html[data-kind][data-page] :is(.wrap,.container){padding-left:1rem;padding-right:1rem}
   html[data-kind][data-page] .chapter{padding-left:.9rem}
+  /* comparison grids in one column (these rules sat higher up, where the page rules outranked them) */
+  html[data-kind="guide"][data-page] :is(.cmp,.cards),html[data-kind="notes"][data-page] :is(.compare,.terms){grid-template-columns:minmax(0,1fr)}
+  /* a long word (a formula without spaces) breaks rather than run past the edge; the code boxes keep
+     their lines and scroll, as before */
+  html[data-kind][data-page] body{overflow-wrap:break-word}
+  html[data-kind][data-page] .code{overflow-wrap:normal}
 }
 
 
@@ -470,16 +472,19 @@ html[data-kind][data-page] .theme-switch svg{width:17px;height:17px;fill:none;st
 
 /* ==========================================================================
    Page transitions
-   Going from one page of this site to another fades the new page in and moves it up 8px, in
-   browsers that support cross-document view transitions. The others load the page as before.
-   The old page stays still underneath, so the screen never dips to the page colour.
+   Going from one page of this site to another, in browsers that support cross-document view
+   transitions: the old page fades out (100ms), then the new one fades in and moves up 8px
+   (120ms), so the two pages never show at the same time; in between the screen shows the page
+   colour for a moment. A part that only one of the two pages has (the 4.1 top bar, going to or
+   from another kind of page) goes and comes with its page; a 4.1 top bar on both pages stays
+   where it is. Other browsers load the page as before.
    Both pages have to opt in, and a page loads only its own sheet, so this block is the same in
    main.css, study-3.2.css and study-4.1.css: change it in all three.
    Under reduced motion neither page opts in, so nothing runs.
-   Changing the theme or the look on a page fades the same way, in 300ms and without the move:
-   theme.js runs the change as a view transition and marks it with html.vt-swap (under reduced
-   motion it changes at once). Clicks go through that fade to the page, so a second click
-   right after the first still lands.
+   Changing the theme or the look on a page fades the new look in over the old one, in 300ms
+   and without the move: theme.js runs the change as a view transition and marks it with
+   html.vt-swap (under reduced motion it changes at once). Clicks go through that fade to the
+   page, so a second click right after the first still lands.
    ========================================================================== */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -493,14 +498,31 @@ html[data-kind][data-page] .theme-switch svg{width:17px;height:17px;fill:none;st
         animation-duration: 200ms;
     }
 
+    /* the old page goes first, then the new one comes */
     ::view-transition-old(root) {
-        animation: none;
+        animation: page-out 100ms ease-in both;
         mix-blend-mode: normal;
     }
 
     ::view-transition-new(root) {
-        animation: page-in 200ms ease-out both;
+        animation: page-in 120ms ease-out 100ms both;
         mix-blend-mode: normal;
+    }
+
+    /* a part only one page has goes or comes with its page (rules of their own: a browser that
+       does not know :only-child here drops only these) */
+    ::view-transition-old(*):only-child {
+        animation: page-out 100ms ease-in both;
+    }
+
+    ::view-transition-new(*):only-child {
+        animation: page-in 120ms ease-out 100ms both;
+    }
+
+    @keyframes page-out {
+        to {
+            opacity: 0;
+        }
     }
 
     @keyframes page-in {
@@ -514,6 +536,10 @@ html[data-kind][data-page] .theme-switch svg{width:17px;height:17px;fill:none;st
     html.vt-swap::view-transition-old(*),
     html.vt-swap::view-transition-new(*) {
         animation-duration: 300ms;
+    }
+
+    html.vt-swap::view-transition-old(root) {
+        animation: none;
     }
 
     html.vt-swap::view-transition-new(root) {

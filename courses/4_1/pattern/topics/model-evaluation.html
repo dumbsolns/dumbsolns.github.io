@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deep Dive: Evaluating Learning Methods</title>
+<meta name="description" content="Evaluating learning methods for CSE 4113: validation and cross-validation, confusion matrices and metrics, ROC and precision-recall curves, significance tests.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dumb Solutions">
+<meta property="og:title" content="Deep Dive: Evaluating Learning Methods">
+<meta property="og:description" content="Evaluating learning methods for CSE 4113: validation and cross-validation, confusion matrices and metrics, ROC and precision-recall curves, significance tests.">
+<meta property="og:url" content="https://dumbsolns.github.io/courses/4_1/pattern/topics/model-evaluation.html">
 <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
 <link rel="stylesheet" href="../../../../assets/css/study-4.1.css">
 <script src="../../../../assets/js/theme.js" defer></script></head>
@@ -170,7 +176,7 @@ F1 (F-measure)         = 2·precision·recall / (precision + recall) = 2TP / (2T
 <div class="f">error_S(h) = r/n                         (best estimate of the true error)
 with approximately N% probability the true error lies in
 error_S(h) ± z_N · √( error_S(h)(1 − error_S(h)) / n )</div>
-<table style="min-width:420px"><tr><th>Confidence N%</th><th>50</th><th>68</th><th>80</th><th>90</th><th>95</th><th>98</th><th>99</th></tr><tr><td>z<sub>N</sub></td><td>0.67</td><td>1.00</td><td>1.28</td><td>1.64</td><td>1.96</td><td>2.33</td><td>2.58</td></tr></table>
+<div class="tw"><table style="min-width:420px"><tr><th>Confidence N%</th><th>50</th><th>68</th><th>80</th><th>90</th><th>95</th><th>98</th><th>99</th></tr><tr><td>z<sub>N</sub></td><td>0.67</td><td>1.00</td><td>1.28</td><td>1.64</td><td>1.96</td><td>2.33</td><td>2.58</td></tr></table></div>
 <p><b>Where it comes from:</b> (1) the number of errors on n independent instances follows a binomial distribution with parameters n and the true error p; (2) for n ≥ 30 and p not extreme, the normal distribution approximates the binomial well; (3) the N% interval is the set of bounds containing N% of the probability mass of that normal.</p>
 <p><b>Examples:</b> n = 100, r = 20: error 0.20, 95% interval 0.20 ± 1.96·√(0.2·0.8/100) = 0.20 ± 0.078 = [0.122, 0.278]. n = 400, r = 80: same error but ±0.039. The width shrinks like 1/√n: quadrupling the test set halves the interval. n = 50, r = 10: ±0.11, a wide [0.09, 0.31].</p>
 <h3>Bootstrap confidence bounds (empirical)</h3>

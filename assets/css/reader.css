@@ -280,22 +280,157 @@ body.reader .rd-side a[aria-current="true"] {
     text-decoration: underline;
 }
 
+/* The loading block (#load in reader.html). It is see-through, and an animation brings it in after
+   0.3 s, so a note that opens fast does not blink (hiding and showing it again starts the 0.3 s
+   anew). The picture shows once it has loaded (.has-art); until assets/img/loading.webp exists,
+   three turning pages stand in. */
+.rd-load {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 17px;
+    color: color-mix(in srgb, var(--text) 80%, transparent);
+    opacity: 0;
+    animation: rd-load-in 0.2s ease-out 0.3s forwards;
+}
+
+.rd-load[hidden],
+.rd-load-bar[hidden] {
+    display: none;
+}
+
+@keyframes rd-load-in {
+    to {
+        opacity: 1;
+    }
+}
+
+.rd-load-art {
+    display: none;
+}
+
+.rd-load.has-art .rd-load-art {
+    display: block;
+}
+
+.rd-load-art img {
+    display: block;
+    width: 128px;
+    height: 128px;
+    object-fit: contain;
+}
+
+.rd-load.has-art .rd-load-flip {
+    display: none;
+}
+
+.rd-load-flip {
+    position: relative;
+    width: 64px;
+    height: 78px;
+}
+
+.rd-load-flip i {
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--rd-hint);
+    border-radius: 6px;
+    background: var(--card);
+    transform-origin: left center;
+    animation: rd-flip 1.6s ease-in-out infinite;
+}
+
+.rd-load-flip i:nth-child(2) {
+    animation-delay: 0.25s;
+    opacity: 0.7;
+}
+
+.rd-load-flip i:nth-child(3) {
+    animation-delay: 0.5s;
+    opacity: 0.45;
+}
+
+/* three lines of text on each page */
+.rd-load-flip i::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 22px;
+    height: 2px;
+    background: var(--muted);
+    box-shadow: 0 10px 0 var(--muted), 0 20px 0 var(--muted);
+}
+
+@keyframes rd-flip {
+    0%,
+    20% {
+        transform: rotateY(0);
+    }
+    60%,
+    100% {
+        transform: rotateY(-160deg);
+        opacity: 0;
+    }
+}
+
+.rd-load-bar {
+    display: block;
+    width: min(260px, 70vw);
+    height: 6px;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--rd-hint) 25%, transparent);
+    overflow: hidden;
+}
+
+.rd-load-bar b {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: 99px;
+    background: var(--rd-hint);
+}
+
+/* Less motion: the pages stand still, and the block still waits 0.3 s but then shows at once */
+@media (prefers-reduced-motion: reduce) {
+    .rd-load {
+        animation-duration: 0s;
+    }
+
+    .rd-load-flip i {
+        animation: none;
+    }
+}
+
 .rd-backdrop {
     display: none;
 }
 
-/* Mobile: the sidebar becomes a bottom sheet ---------------------------- */
-@media (max-width: 720px) {
+/* Phones and small tablets (up to 900px): the toolbar in two rows, so the note dropdown has the room of
+   a row (in one row, between 721 and 900px, it cut long names early). Row 1: Library, Home, Download
+   and, above 720px, the theme switch (on phones it is in the Library sheet, see below); row 2: title,
+   page count, zoom. The empty ::after item, as wide as the bar, ends row 1: without it, from 600px up
+   the dropdown moved up into row 1 and left zoom alone on row 2. The rows are 3 + 3 = 6px apart. */
+@media (max-width: 900px) {
     .rd-bar {
         flex-wrap: wrap;
         padding: 6px 8px;
-        gap: 6px;
+        gap: 3px 6px;
     }
 
-    /* row 1: Library, Home, Download. row 2: title, page count, zoom */
+    .rd-bar::after {
+        content: "";
+        order: 3;
+        flex: 0 0 100%;
+    }
+
     .rd-bar > :nth-child(1) { order: 1; }
     .rd-bar > :nth-child(2) { order: 2; }
     .rd-bar > .rd-btn[id="download"] { order: 3; margin-left: auto; }
+    .rd-bar > [data-theme-switch] > .theme-switch { order: 3; }
 
     /* 16px: iPhones zoom the whole page when a form field has smaller text */
     .rd-pick {
@@ -311,7 +446,10 @@ body.reader .rd-side a[aria-current="true"] {
     .rd-zoom {
         order: 6;
     }
+}
 
+/* Mobile: the sidebar becomes a bottom sheet ---------------------------- */
+@media (max-width: 720px) {
     .rd-pages {
         padding: 6px;
         gap: 6px;
@@ -357,10 +495,11 @@ body.reader .rd-side a[aria-current="true"] {
     }
 }
 
-/* Very narrow phones (320px and below 346px): the dropdown is 38px high, so if row 2 wrapped the
+/* Phones under 400px (320, 360, 375, 390...): the dropdown is 38px high, so if row 2 wrapped the
    Zoom buttons onto a third row the toolbar would grow. A smaller basis keeps title, page count
-   and zoom on row 2. */
-@media (max-width: 345px) {
+   and zoom on row 2; the dropdown still takes the room they leave. (Below 346px only, 360px
+   phones got the third row.) */
+@media (max-width: 399px) {
     .rd-pick {
         flex-basis: 30%;
     }

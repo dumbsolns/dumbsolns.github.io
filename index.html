@@ -4,9 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Dumb Solutions</title>
+    <meta name="description" content="Class notes, course overviews and lab resources for CSE courses: PDF notes by semester, summaries and solved past papers written with Claude, and lab work." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dumb Solutions" />
+    <meta property="og:title" content="Dumb Solutions" />
+    <meta property="og:description" content="Class notes, course overviews and lab resources for CSE courses: PDF notes by semester, summaries and solved past papers written with Claude, and lab work." />
+    <meta property="og:url" content="https://dumbsolns.github.io/" />
     <script>(function(){try{var r=document.documentElement,t=localStorage.getItem("theme"),l=localStorage.getItem("look");if(t==="light"||t==="dark")r.setAttribute("data-theme",t);if(l==="modern")r.setAttribute("data-look","modern")}catch(e){}})()</script>
     <link rel="stylesheet" href="assets/css/main.css" />
     <script src="assets/js/theme.js" defer></script>
+    <script src="assets/js/zip.js" defer></script>
     <script src="assets/js/library.js" defer></script>
   </head>
 
@@ -22,7 +29,8 @@
            JavaScript, or when the list cannot be loaded. assets/js/library.js replaces it
            with semester chips and one card per note, built from assets/data/pdfs.json
            (the PDFs) and assets/data/extras.json (other pages, marked data-extra here).
-           Keep the plain list in step with those files. -->
+           Each note's "(download)" link gives its PDF (data-size: its bytes). tools/make-manifest.py
+           writes this list from those files: run it after changing them. -->
       <section class="home-card" id="notes" aria-labelledby="notes-h">
         <h2 id="notes-h">Class Notes</h2>
         <div class="home-intro">
@@ -32,26 +40,26 @@
           <!-- notes-list:start -->
           <h3 class="home-semester">Semester 4.1</h3>
           <ul>
-            <li><a href="reader.html?file=4_1/Pattern.pdf">Pattern Recognition and Machine Learning</a></li>
-            <li><a href="reader.html?file=4_1/Compiler.pdf">Formal Languages and Compilers</a></li>
-            <li><a href="reader.html?file=4_1/SoftComp.pdf">Soft Computing</a></li>
-            <li><a href="reader.html?file=4_1/DWM.pdf">Data Warehousing and Mining</a></li>
-            <li><a href="reader.html?file=4_1/IM.pdf">Industrial Management</a></li>
+            <li><a href="reader.html?file=4_1/Pattern.pdf">Pattern Recognition and Machine Learning</a> <span class="note-code">CSE 4113</span> <a class="note-dl-legacy" href="notes/4_1/Pattern.pdf" download="Pattern Recognition and Machine Learning (CSE 4113).pdf" data-size="24914590">(download)</a></li>
+            <li><a href="reader.html?file=4_1/Compiler.pdf">Formal Languages and Compilers</a> <span class="note-code">CSE 4129</span> <a class="note-dl-legacy" href="notes/4_1/Compiler.pdf" download="Formal Languages and Compilers (CSE 4129).pdf" data-size="23834172">(download)</a></li>
+            <li><a href="reader.html?file=4_1/SoftComp.pdf">Soft Computing</a> <span class="note-code">CSE 4137</span> <a class="note-dl-legacy" href="notes/4_1/SoftComp.pdf" download="Soft Computing (CSE 4137).pdf" data-size="24649247">(download)</a></li>
+            <li><a href="reader.html?file=4_1/DWM.pdf">Data Warehousing and Mining</a> <span class="note-code">CSE 4141</span> <a class="note-dl-legacy" href="notes/4_1/DWM.pdf" download="Data Warehousing and Mining (CSE 4141).pdf" data-size="19964966">(download)</a></li>
+            <li><a href="reader.html?file=4_1/IM.pdf">Industrial Management</a> <span class="note-code">IPE 4111</span> <a class="note-dl-legacy" href="notes/4_1/IM.pdf" download="Industrial Management (IPE 4111).pdf" data-size="23743286">(download)</a></li>
           </ul>
           <h3 class="home-semester">Semester 2.1</h3>
           <ul>
-            <li><a href="reader.html?file=2_1/ds.pdf">Data Structures</a></li>
-            <li><a href="reader.html?file=2_1/dld.pdf">Digital Logic Design</a></li>
-            <li><a href="reader.html?file=2_1/math_a.pdf">Mathematics - III (Lagrange Transform and Complex Variables)</a></li>
-            <li><a href="reader.html?file=2_1/math_b.pdf">Mathematics - III (Statistics)</a></li>
-            <li><a href="reader.html?file=2_1/eee.pdf">Electronic Devices and Circuits</a></li>
-            <li><a href="reader.html?file=2_1/hum.pdf">Society, Ethics and Technology</a></li>
-            <li><a href="archive/cse2103/index.html" data-extra data-code="CSE 2103">Data Structures Codes</a></li>
+            <li><a href="reader.html?file=2_1/ds.pdf">Data Structures</a> <span class="note-code">CSE 2103</span> <a class="note-dl-legacy" href="notes/2_1/ds.pdf" download="Data Structures (CSE 2103).pdf" data-size="20030419">(download)</a></li>
+            <li><a href="reader.html?file=2_1/dld.pdf">Digital Logic Design</a> <span class="note-code">CSE 2105</span> <a class="note-dl-legacy" href="notes/2_1/dld.pdf" download="Digital Logic Design (CSE 2105).pdf" data-size="24722520">(download)</a></li>
+            <li><a href="reader.html?file=2_1/math_a.pdf">Mathematics - III (Lagrange Transform and Complex Variables)</a> <span class="note-code">MATH 2101</span> <a class="note-dl-legacy" href="notes/2_1/math_a.pdf" download="Mathematics - III (Lagrange Transform and Complex Variables) (MATH 2101).pdf" data-size="14007801">(download)</a></li>
+            <li><a href="reader.html?file=2_1/math_b.pdf">Mathematics - III (Statistics)</a> <span class="note-code">MATH 2101</span> <a class="note-dl-legacy" href="notes/2_1/math_b.pdf" download="Mathematics - III (Statistics) (MATH 2101).pdf" data-size="12512090">(download)</a></li>
+            <li><a href="reader.html?file=2_1/eee.pdf">Electronic Devices and Circuits</a> <span class="note-code">EEE 2141</span> <a class="note-dl-legacy" href="notes/2_1/eee.pdf" download="Electronic Devices and Circuits (EEE 2141).pdf" data-size="21536649">(download)</a></li>
+            <li><a href="reader.html?file=2_1/hum.pdf">Society, Ethics and Technology</a> <span class="note-code">HUM 2109</span> <a class="note-dl-legacy" href="notes/2_1/hum.pdf" download="Society, Ethics and Technology (HUM 2109).pdf" data-size="15900759">(download)</a></li>
+            <li><a href="archive/cse2103/index.html" data-extra>Data Structures Codes</a> <span class="note-code">CSE 2103</span></li>
           </ul>
           <!-- notes-list:end -->
         </div>
         <p class="home-actions">
-          <a class="home-btn" href="reader.html">Library: read the notes in your browser</a>
+          <a class="home-btn" href="reader.html"><span class="lib-long">Library: read the notes in your browser</span><span class="lib-short">Open the library</span></a>
         </p>
       </section>
 

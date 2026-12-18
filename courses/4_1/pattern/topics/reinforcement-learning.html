@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deep Dive: Reinforcement Learning</title>
+<meta name="description" content="Reinforcement learning for CSE 4113: MDPs, returns, value functions and the Bellman equations, value iteration, Q-learning and DQN, built step by step.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dumb Solutions">
+<meta property="og:title" content="Deep Dive: Reinforcement Learning">
+<meta property="og:description" content="Reinforcement learning for CSE 4113: MDPs, returns, value functions and the Bellman equations, value iteration, Q-learning and DQN, built step by step.">
+<meta property="og:url" content="https://dumbsolns.github.io/courses/4_1/pattern/topics/reinforcement-learning.html">
 <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()</script>
 <link rel="stylesheet" href="../../../../assets/css/study-4.1.css">
 <script src="../../../../assets/js/theme.js" defer></script></head>
@@ -17,6 +23,7 @@
 <main>
 <p class="kicker">Pattern Recognition · Chapter 9</p>
 <h1>Reinforcement learning: deep dive</h1>
+<p class="dd"><a href="../extra/rl-guide.html">Alt guide: exam study guide and whiteboard &rarr;</a><span>The same chapter as a separate study guide, with its own look.</span></p>
 <p class="sub">From the agent–environment loop to Q-learning and DQN, with every formula built step by step and one example (the car MDP) carried through the whole page.</p>
 <p class="read"><b>Read:</b> Sutton &amp; Barto, <i>Reinforcement Learning: An Introduction</i> (2nd ed.): Ch. 1 "Introduction", Ch. 3 "Finite Markov Decision Processes" (§3.1 The Agent–Environment Interface, §3.3 Returns and Episodes, §3.5 Policies and Value Functions, §3.6 Optimal Policies and Optimal Value Functions), Ch. 4 §4.4 "Value Iteration", Ch. 2 §2.2 "Action-value Methods" (ε-greedy), Ch. 6 §6.1 "TD Prediction" and §6.5 "Q-learning: Off-policy TD Control". Deep RL: Mnih et al. (2015), "Human-level control through deep reinforcement learning", <i>Nature</i>; S&amp;B Ch. 16 §16.5. Bishop's PRML does not cover RL.</p>
 

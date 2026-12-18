@@ -1,13 +1,13 @@
 [
-  { "title": "Pattern Recognition and Machine Learning", "file": "4_1/Pattern.pdf", "course": "Pattern Recognition", "semester": "4.1" },
-  { "title": "Formal Languages and Compilers", "file": "4_1/Compiler.pdf", "course": "Formal Languages and Compilers", "semester": "4.1" },
-  { "title": "Soft Computing", "file": "4_1/SoftComp.pdf", "course": "Soft Computing", "semester": "4.1" },
-  { "title": "Data Warehousing and Mining", "file": "4_1/DWM.pdf", "course": "Data Warehousing and Mining", "semester": "4.1" },
-  { "title": "Industrial Management", "file": "4_1/IM.pdf", "course": "Industrial Management", "semester": "4.1" },
-  { "title": "Data Structures", "file": "2_1/ds.pdf", "course": "Data Structures", "semester": "2.1" },
-  { "title": "Digital Logic Design", "file": "2_1/dld.pdf", "course": "Digital Logic Design", "semester": "2.1" },
-  { "title": "Mathematics - III (Lagrange Transform and Complex Variables)", "file": "2_1/math_a.pdf", "course": "Mathematics III", "semester": "2.1" },
-  { "title": "Mathematics - III (Statistics)", "file": "2_1/math_b.pdf", "course": "Mathematics III", "semester": "2.1" },
-  { "title": "Electronic Devices and Circuits", "file": "2_1/eee.pdf", "course": "Electronic Devices and Circuits", "semester": "2.1" },
-  { "title": "Society, Ethics and Technology", "file": "2_1/hum.pdf", "course": "Society, Ethics and Technology", "semester": "2.1" }
+  { "title": "Pattern Recognition and Machine Learning", "file": "4_1/Pattern.pdf", "course": "Pattern Recognition", "code": "CSE 4113", "semester": "4.1", "size": 24914590 },
+  { "title": "Formal Languages and Compilers", "file": "4_1/Compiler.pdf", "course": "Formal Languages and Compilers", "code": "CSE 4129", "semester": "4.1", "size": 23834172 },
+  { "title": "Soft Computing", "file": "4_1/SoftComp.pdf", "course": "Soft Computing", "code": "CSE 4137", "semester": "4.1", "size": 24649247 },
+  { "title": "Data Warehousing and Mining", "file": "4_1/DWM.pdf", "course": "Data Warehousing and Mining", "code": "CSE 4141", "semester": "4.1", "size": 19964966 },
+  { "title": "Industrial Management", "file": "4_1/IM.pdf", "course": "Industrial Management", "code": "IPE 4111", "semester": "4.1", "size": 23743286 },
+  { "title": "Data Structures", "file": "2_1/ds.pdf", "course": "Data Structures", "code": "CSE 2103", "semester": "2.1", "size": 20030419 },
+  { "title": "Digital Logic Design", "file": "2_1/dld.pdf", "course": "Digital Logic Design", "code": "CSE 2105", "semester": "2.1", "size": 24722520 },
+  { "title": "Mathematics - III (Lagrange Transform and Complex Variables)", "file": "2_1/math_a.pdf", "course": "Mathematics III", "code": "MATH 2101", "semester": "2.1", "size": 14007801 },
+  { "title": "Mathematics - III (Statistics)", "file": "2_1/math_b.pdf", "course": "Mathematics III", "code": "MATH 2101", "semester": "2.1", "size": 12512090 },
+  { "title": "Electronic Devices and Circuits", "file": "2_1/eee.pdf", "course": "Electronic Devices and Circuits", "code": "EEE 2141", "semester": "2.1", "size": 21536649 },
+  { "title": "Society, Ethics and Technology", "file": "2_1/hum.pdf", "course": "Society, Ethics and Technology", "code": "HUM 2109", "semester": "2.1", "size": 15900759 }
 ]

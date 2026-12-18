@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reinforcement Learning — Exam Study Guide & Interactive Whiteboard</title>
+  <meta name="description" content="A study guide to reinforcement learning for CSE 4113: MDPs, the Bellman equations, Q-learning against SARSA, a solved 3-step Q-table and a stepper to try it." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dumb Solutions" />
+  <meta property="og:title" content="Reinforcement Learning — Exam Study Guide &amp; Interactive Whiteboard" />
+  <meta property="og:description" content="A study guide to reinforcement learning for CSE 4113: MDPs, the Bellman equations, Q-learning against SARSA, a solved 3-step Q-table and a stepper to try it." />
+  <meta property="og:url" content="https://dumbsolns.github.io/courses/4_1/pattern/extra/rl-guide.html" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -109,6 +115,15 @@
       animation: pulseHighlight 0.6s ease-in-out;
     }
 
+    /* Wide formulas scroll sideways in their own box instead of sticking out of it (on phones they widened the
+       page). Room for what reaches past the formula's edges (tall symbols: 8px above and below; glyph edges: 2px
+       at the sides); the negative margins, kept inside the formula's outer box by flow-root, leave everything
+       where it was. */
+    @media screen {
+      .katex-display { display: flow-root; }
+      .katex-display > .katex { overflow-x: auto; overflow-y: hidden; padding: 8px 2px; margin: -8px -2px; }
+    }
+
     /* Print optimizations */
     @media print {
       .no-print { display: none !important; }
@@ -121,7 +136,7 @@
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200">
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 no-print">
-    <a href="/" class="inline-block px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition">&larr; Home</a>
+    <a href="/" class="inline-block px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition">&larr; Home</a><a href="../summary.html" class="ml-2 inline-block px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition">&larr; Pattern</a>
   </div>
 
   <!-- Sticky Top Navigation Bar -->

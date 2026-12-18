@@ -722,6 +722,21 @@ body.home a.home-btn:focus-visible {
     text-decoration: none;
 }
 
+/* the Library button: on phones the long text takes two lines, so it says "Open the library" there */
+body.home .home-btn .lib-short {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    body.home .home-btn .lib-long {
+        display: none;
+    }
+
+    body.home .home-btn .lib-short {
+        display: inline;
+    }
+}
+
 /* class notes: the plain list (no JavaScript), then the chips and cards library.js builds */
 body.home .notes-picker ul:not(.cards) {
     padding-left: 22px;
@@ -768,6 +783,9 @@ body.home .cards {
     list-style: none;
 }
 
+/* the title link of a note's Legacy line (.note-line, below): these rules made it the Modern card
+   before the card got its two buttons (.note-box); the Legacy rules further down turn it into a
+   plain link, and these stay so that it looks as it did */
 body.home a.note-card:link,
 body.home a.note-card:visited {
     display: flex;
@@ -792,6 +810,175 @@ body.home .note-card strong {
 body.home .note-card span {
     color: var(--muted);
     font-size: 13px;
+}
+
+/* a note's card in the Modern look (library.js builds it): the title, the course code, then two
+   buttons, Open in library and Download (the original PDF, with its size). The Legacy look shows
+   the note's .note-line instead: the title as a link, the code and "(download)". The box wraps its
+   text again (its list item does not: see .note-code below). */
+body.home .note-box {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    height: 100%;
+    padding: 12px 14px;
+    border: 1px solid color-mix(in srgb, var(--hint) 55%, var(--line));
+    border-radius: 12px;
+    background: var(--bg);
+    white-space: normal;
+}
+
+body.home .note-box strong {
+    font-size: 16px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+body.home .note-box > span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+body.home .note-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+body.home .note-actions a:link,
+body.home .note-actions a:visited {
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 5px 12px;
+    border: 1px solid var(--hint);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+body.home .note-actions a:hover,
+body.home .note-actions a:focus-visible {
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: var(--text);
+    text-decoration: none;
+}
+
+body.home .note-line {
+    display: none;
+}
+
+body.home .dl-icon {
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+}
+
+/* "Download all notes" (under the card's intro) and "Download x.y notes" (under the semester
+   chips): the button, then small print that says how it downloads (one zip file on a computer,
+   one file after another on a phone), with the other way as a link. While a zip is being made
+   the button fills from the left (--dl-done, set by library.js) and the small print has Stop. */
+body.home .dl-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin: 0 0 14px;
+}
+
+body.home .dl-row[hidden] {
+    display: none;
+}
+
+body.home .dl-all {
+    margin: 10px 0 0;
+}
+
+body.home .dl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 5px 14px;
+    border: 1px solid var(--hint);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+body.home .dl-btn:hover,
+body.home .dl-btn:focus-visible {
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+body.home .dl-btn[aria-disabled="true"] {
+    cursor: default;
+}
+
+body.home .dl-btn[aria-disabled="true"]:not(.is-busy),
+body.home .dl-how button[aria-disabled="true"] {
+    opacity: 0.6;
+}
+
+body.home .dl-btn.is-busy {
+    background: linear-gradient(to right, color-mix(in srgb, var(--accent) 30%, transparent) var(--dl-done, 0%), transparent 0);
+    font-variant-numeric: tabular-nums;
+}
+
+body.home .dl-how {
+    color: var(--muted);
+    font-size: 12.5px;
+}
+
+body.home .dl-how button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+body.home .dl-how button[aria-disabled="true"] {
+    cursor: default;
+}
+
+/* a note's course code after its link, <span class="note-code">: seen in the plain list and in
+   the Legacy look; the Modern card shows the code under the title.
+   A code is never split, and a line breaks after its dot, never before it. */
+body.home .notes-picker li {
+    white-space: nowrap;
+}
+
+body.home .notes-picker li > a,
+body.home .note-line > a {
+    white-space: normal;
+}
+
+body.home .note-code {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+body.home .note-code::before {
+    content: "\00b7\0020";
+    white-space: normal;
+}
+
+body.home .cards .note-code {
+    display: none;
 }
 
 body.home a.note-card:hover,
@@ -1209,6 +1396,67 @@ html[data-look="legacy"] body.home .note-card span {
     display: none;
 }
 
+/* the course code after the link, as big as the titles (in the plain list: the list's size) */
+html[data-look="legacy"] body.home .note-code {
+    font-size: inherit;
+}
+
+html[data-look="legacy"] body.home .cards .note-code {
+    display: inline;
+    font-size: 23px;
+}
+
+/* the notes as lines (the title, the code, "(download)"), not as the Modern boxes */
+html[data-look="legacy"] body.home .note-box {
+    display: none;
+}
+
+html[data-look="legacy"] body.home .note-line {
+    display: inline;
+}
+
+/* "(download)" after each note, here and in the plain list */
+html[data-look="legacy"] body.home a.note-dl-legacy:link,
+html[data-look="legacy"] body.home a.note-dl-legacy:visited {
+    margin-left: 2px;
+    color: var(--link);
+    font-size: 16px;
+}
+
+html[data-look="legacy"] body.home a.note-dl-legacy:hover {
+    color: var(--link-hover);
+}
+
+/* the two download buttons as plain links, each with its small print under it */
+html[data-look="legacy"] body.home .dl-row {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+}
+
+html[data-look="legacy"] body.home .dl-btn {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--link);
+    font-size: 20px;
+    text-decoration: underline;
+}
+
+html[data-look="legacy"] body.home .dl-btn:hover {
+    color: var(--link-hover);
+}
+
+html[data-look="legacy"] body.home .dl-btn.is-busy {
+    text-decoration: none;
+}
+
+html[data-look="legacy"] body.home .dl-how button {
+    color: var(--link);
+}
+
 html[data-look="legacy"] body.home .notes-picker ul:not(.cards) {
     width: fit-content;
     margin: 0 auto;
@@ -1296,6 +1544,7 @@ html[data-look="legacy"] body.codes .q-none {
     html[data-look="legacy"] body.home .home-main a.home-btn:link,
     html[data-look="legacy"] body.home .home-main a.home-btn:visited,
     html[data-look="legacy"] body.home .note-card strong,
+    html[data-look="legacy"] body.home .cards .note-code,
     html[data-look="legacy"] body.codes .q,
     html[data-look="legacy"] body.codes .q-same a:link,
     html[data-look="legacy"] body.codes .q-same a:visited,
@@ -1339,6 +1588,11 @@ html[data-look="legacy"] body.book-list .toc a {
 
 html[data-look="legacy"] body.book-list .toc a:hover {
     border-color: var(--accent);
+}
+
+/* Legacy Book List: the footer line in the muted text colour (the fainter one was too faint to read in dark) */
+html[data-look="legacy"] body.book-list footer {
+    color: var(--muted);
 }
 
 /* Legacy md-index on phones: the title was wider than the screen; now as big as Book List's */
@@ -1722,16 +1976,19 @@ html[data-look="modern"] body.md-index .mdlist .alt a:focus-visible {
 
 /* ==========================================================================
    Page transitions
-   Going from one page of this site to another fades the new page in and moves it up 8px, in
-   browsers that support cross-document view transitions. The others load the page as before.
-   The old page stays still underneath, so the screen never dips to the page colour.
+   Going from one page of this site to another, in browsers that support cross-document view
+   transitions: the old page fades out (100ms), then the new one fades in and moves up 8px
+   (120ms), so the two pages never show at the same time; in between the screen shows the page
+   colour for a moment. A part that only one of the two pages has (the 4.1 top bar, going to or
+   from another kind of page) goes and comes with its page; a 4.1 top bar on both pages stays
+   where it is. Other browsers load the page as before.
    Both pages have to opt in, and a page loads only its own sheet, so this block is the same in
    main.css, study-3.2.css and study-4.1.css: change it in all three.
    Under reduced motion neither page opts in, so nothing runs.
-   Changing the theme or the look on a page fades the same way, in 300ms and without the move:
-   theme.js runs the change as a view transition and marks it with html.vt-swap (under reduced
-   motion it changes at once). Clicks go through that fade to the page, so a second click
-   right after the first still lands.
+   Changing the theme or the look on a page fades the new look in over the old one, in 300ms
+   and without the move: theme.js runs the change as a view transition and marks it with
+   html.vt-swap (under reduced motion it changes at once). Clicks go through that fade to the
+   page, so a second click right after the first still lands.
    ========================================================================== */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1745,14 +2002,31 @@ html[data-look="modern"] body.md-index .mdlist .alt a:focus-visible {
         animation-duration: 200ms;
     }
 
+    /* the old page goes first, then the new one comes */
     ::view-transition-old(root) {
-        animation: none;
+        animation: page-out 100ms ease-in both;
         mix-blend-mode: normal;
     }
 
     ::view-transition-new(root) {
-        animation: page-in 200ms ease-out both;
+        animation: page-in 120ms ease-out 100ms both;
         mix-blend-mode: normal;
+    }
+
+    /* a part only one page has goes or comes with its page (rules of their own: a browser that
+       does not know :only-child here drops only these) */
+    ::view-transition-old(*):only-child {
+        animation: page-out 100ms ease-in both;
+    }
+
+    ::view-transition-new(*):only-child {
+        animation: page-in 120ms ease-out 100ms both;
+    }
+
+    @keyframes page-out {
+        to {
+            opacity: 0;
+        }
     }
 
     @keyframes page-in {
@@ -1768,6 +2042,10 @@ html[data-look="modern"] body.md-index .mdlist .alt a:focus-visible {
         animation-duration: 300ms;
     }
 
+    html.vt-swap::view-transition-old(root) {
+        animation: none;
+    }
+
     html.vt-swap::view-transition-new(root) {
         animation: swap-in 300ms ease both;
     }
@@ -1781,4 +2059,65 @@ html[data-look="modern"] body.md-index .mdlist .alt a:focus-visible {
             opacity: 0;
         }
     }
+}
+
+/* ==========================================================================
+   404 page (404.html): body.home.not-found
+   GitHub Pages shows 404.html at any address that has no page, so its links start with /.
+   It reuses the home page blocks (bar, title, card, buttons), with the card centred.
+   The drawing (.nf-art) shows once assets/img/404.webp exists (404-still.png under reduced
+   motion); until then the page takes it out.
+   ========================================================================== */
+
+body.not-found .home-card {
+    text-align: center;
+}
+
+body.not-found .home-sub {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body.not-found .nf-art {
+    display: block;
+    width: 240px;
+    max-width: 100%;
+    margin: 12px auto 16px;
+}
+
+body.not-found .nf-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+body.not-found .home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+body.not-found .nf-path {
+    margin-top: 14px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+body.not-found .nf-path code {
+    font-size: 12.5px;
+}
+
+/* Legacy: the home page's Legacy rules outweigh the ones above; these weigh the same and come after them */
+html[data-look="legacy"] body.not-found .home-actions {
+    gap: 28px;
+}
+
+html[data-look="legacy"] body.not-found .nf-path {
+    margin-top: 23px;
+    font-size: 16px;
+}
+
+html[data-look="legacy"] body.not-found .nf-path code {
+    font-size: 15px;
 }

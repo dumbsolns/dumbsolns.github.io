@@ -22,6 +22,12 @@
    "vt-swap", so the stylesheets can tell it from going to another page. Elsewhere, and under
    reduced motion, the change is at once.
 
+   Top bar: the 4.1 course pages (html[data-layout]) start with a bar, div.top. On phones it is
+   one row: Home, More and the theme switch (study-4.1.css, up to 720px wide). topBar() below
+   adds the More button and html.bar-more, which turns that layout on, so without JavaScript the
+   bar stays as it was. More shows the rest of the bar in the same row, which then scrolls
+   sideways. The bar slides away while the page scrolls down and comes back when it scrolls up.
+
    Pages that build content later (the reader's Library sheet) call window.siteTheme.mount(element). */
 (function () {
   "use strict";
@@ -235,6 +241,69 @@
     }
   });
 
+  /* the 4.1 top bar on phones (see the top of this file) */
+  function topBar() {
+    var bar = root.hasAttribute("data-layout") ? document.querySelector(".top") : null;
+    if (!bar || !bar.firstElementChild || bar.querySelector(".top-more")) return;
+    var phone = window.matchMedia ? window.matchMedia("(max-width: 720px)") : null;
+    var more = document.createElement("button");
+    var word = document.createTextNode("");
+    var arrow = document.createElement("span");
+    more.type = "button";
+    more.className = "top-more";
+    arrow.setAttribute("aria-hidden", "true");
+    more.appendChild(word);
+    more.appendChild(arrow);
+    bar.insertBefore(more, bar.firstElementChild.nextSibling); /* after Home */
+
+    function isOpen() {
+      return bar.classList.contains("is-open");
+    }
+    function setOpen(open) {
+      bar.classList.toggle("is-open", open);
+      more.setAttribute("aria-expanded", String(open));
+      word.nodeValue = open ? "Less" : "More";
+      arrow.textContent = open ? "\u25C2" : "\u25B8";
+      if (!open) bar.scrollLeft = 0;
+    }
+    setOpen(false);
+    more.addEventListener("click", function () {
+      setOpen(!isOpen());
+    });
+    /* a section pill takes you there and closes the row */
+    bar.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest(".nav a")) setOpen(false);
+    });
+
+    /* the bar stays while it is in use: typing in its search box, or keyboard focus (a tapped
+       button keeps the focus in some phone browsers, but that does not count) */
+    function inUse() {
+      var a = document.activeElement;
+      if (!a || !bar.contains(a)) return false;
+      if (a.tagName === "INPUT") return true;
+      try {
+        return a.matches(":focus-visible");
+      } catch (e) {
+        return false;
+      }
+    }
+    var last = window.pageYOffset;
+    window.addEventListener("scroll", function () {
+      var y = window.pageYOffset, d = y - last;
+      if (Math.abs(d) < 6) return; /* small steps add up until they pass 6px */
+      last = y;
+      var away = !!(phone && phone.matches) && d > 0 && y > bar.offsetHeight && !inUse();
+      bar.classList.toggle("is-away", away);
+      if (away && isOpen()) setOpen(false);
+    }, { passive: true });
+    /* keyboard focus moving into a bar that has slid away brings it back */
+    bar.addEventListener("focusin", function () {
+      bar.classList.remove("is-away");
+    });
+    root.classList.add("bar-more");
+  }
+
   window.siteTheme = { mount: mount };
   mount();
+  topBar();
 })();

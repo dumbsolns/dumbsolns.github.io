@@ -6,6 +6,12 @@
     <title>
       Working Papers — Breakeven &amp; Payback / Supply Chain &amp; Organization
     </title>
+    <meta name="description" content="Working papers for IPE 4111: breakeven and payback with worked examples, supply chains and the bullwhip effect, organization design, motivation and leadership." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dumb Solutions" />
+    <meta property="og:title" content="Working Papers — Breakeven &amp; Payback / Supply Chain &amp; Organization" />
+    <meta property="og:description" content="Working papers for IPE 4111: breakeven and payback with worked examples, supply chains and the bullwhip effect, organization design, motivation and leadership." />
+    <meta property="og:url" content="https://dumbsolns.github.io/courses/4_1/ipe/extra/working-papers.html" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -657,10 +663,37 @@
       svg text {
         font-family: var(--mono);
       }
+
+      /* Home and the IPE course, top left */
+      .home-links {
+        position: absolute;
+        top: 14px;
+        left: 16px;
+        z-index: 5;
+        display: flex;
+        gap: 8px;
+      }
+      .home-links a {
+        color: var(--teal);
+        border: 1px solid var(--teal);
+        border-radius: 8px;
+        padding: 6px 13px;
+        font: 600 14px/1.3 var(--sans);
+        text-decoration: none;
+      }
+
+      /* the comparison table scrolls sideways in its own box when the column is narrower than the table */
+      .compare-wrap {
+        overflow-x: auto;
+        margin: 16px 0;
+      }
+      .compare-wrap > table.compare {
+        margin: 0;
+      }
     </style>
   </head>
   <body>
-    <a href="/" style="position:absolute;top:14px;left:16px;z-index:5;color:var(--teal);border:1px solid var(--teal);border-radius:8px;padding:6px 13px;font:600 14px/1.3 var(--sans);text-decoration:none">← Home</a>
+    <div class="home-links"><a href="/">← Home</a><a href="../summary.html">← IPE</a></div>
     <div class="cover">
       <div class="cover-kicker">
         <span>WORKING PAPERS — COURSE NOTES</span><span>VOL. II</span>
@@ -1666,7 +1699,7 @@
             and orders independently, amplifying small demand signals — an
             <i>information</i> problem, not a demand problem.
           </p>
-          <table class="compare">
+          <div class="compare-wrap"><table class="compare">
             <tr>
               <th>Cause</th>
               <th>Why it happens</th>
@@ -1707,7 +1740,7 @@
                 Allocate based on past sales; share capacity/inventory data.
               </td>
             </tr>
-          </table>
+          </table></div>
         </div>
 
         <div class="sheet" id="s-cases">

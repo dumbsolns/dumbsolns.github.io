@@ -1,0 +1,8 @@
+# Crawlers may read every page, except the light copies of the notes in notes-lite/ (the Library
+# shows them; searches should find the originals in notes/). sitemap.xml lists the pages linked
+# from the home page (tools/make-sitemap.py writes it).
+User-agent: *
+Disallow: /notes-lite/
+Allow: /
+
+Sitemap: https://dumbsolns.github.io/sitemap.xml
