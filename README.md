@@ -22,7 +22,7 @@ The site is plain HTML, CSS and JavaScript. GitHub Pages serves the files as the
 | `courses/<semester>/<course>/` | the Claude overview pages |
 | `archive/cse2103/` | the CSE 2103 (Data Structures Codes) pages, and their data in `questions.json` |
 | `assets/css/` | `main.css` (home page, Book List, markdown index, CSE 2103 and 404 pages), `reader.css`, `study-4.1.css`, `study-3.2.css` |
-| `assets/js/` | `theme.js` (the theme and look switches), `library.js` (the notes picker on the home page) |
+| `assets/js/` | `theme.js` (the theme and look switches, and the one-row top bar of the 4.1 pages on phones), `library.js` (the notes picker on the home page) |
 | `assets/data/` | `pdfs.json` (the notes), `extras.json` (other pages listed with the notes) |
 | `tools/` | the scripts described below |
 | `extra/`, `thesis/` | pages not linked from the home page: Book List, the markdown index, thesis notes and older pages |

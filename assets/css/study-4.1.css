@@ -511,6 +511,35 @@ html[data-course][data-page] .theme-switch button[aria-pressed="true"]{backgroun
 html[data-course][data-page] .theme-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 html[data-course][data-page] .theme-switch svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
+/* phones: the top bar in one row, Home, More and the theme switch. assets/js/theme.js adds the More button and
+   html.bar-more, so without JavaScript the bar stays as above. More shows the rest in the same row, which then
+   scrolls sideways under the theme switch, pinned at the right end: the other links, then the page's tools (search,
+   Expand all), then the section pills. The bar slides away while the page scrolls down (.is-away) and comes back
+   when it scrolls up. The bar's right padding moves into the switch's span, which has the bar's colour, so the
+   pinned switch covers the row up to the edge. Wider than 720px, and on paper: no More button, the bar as above. */
+html[data-layout] .top-more{display:none}
+@media screen and (max-width:720px){
+  html.bar-more[data-layout][data-page]{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 66px)}
+  html.bar-more[data-layout] .top{flex-wrap:nowrap;padding-right:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;scroll-padding-left:12px;scroll-padding-right:136px;transition:transform .22s ease}
+  html.bar-more[data-layout] .top::-webkit-scrollbar{display:none}
+  html.bar-more[data-layout] .top>*,html.bar-more[data-layout] .top .end>*{flex:0 0 auto}
+  html.bar-more[data-layout] .top :is(a,button,span){white-space:nowrap}
+  html.bar-more[data-layout] .top-more{display:inline-flex;align-items:center;gap:5px;min-height:31px;margin:0;padding:4px 12px;border:1px solid var(--hint);border-radius:999px;background:transparent;color:var(--accent);font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer}
+  html.bar-more[data-layout] .top-more[aria-expanded="true"]{background:var(--accent-2)}
+  html.bar-more[data-layout] .top:not(.is-open)>:is(.back:not(:first-child),.nav,.tools){display:none}
+  html.bar-more[data-layout] .top .end{display:contents}
+  html.bar-more[data-layout] .top:not(.is-open) .end>:not([data-theme-switch]){display:none}
+  html.bar-more[data-layout] .top :is(.tools,.end>:not([data-theme-switch])){order:1}
+  html.bar-more[data-layout] .top .nav{order:2;overflow:visible}
+  html.bar-more[data-layout] .top .tools{flex-wrap:nowrap}
+  html.bar-more[data-layout] .top .tools input{flex:0 0 190px;width:190px}
+  html.bar-more[data-layout] .top [data-theme-switch]{order:3;position:sticky;right:0;z-index:1;display:flex;align-items:center;align-self:stretch;margin-left:auto;padding-right:12px;background:var(--card)}
+  html.bar-more[data-layout] .top.is-open [data-theme-switch]{padding-left:16px;background:linear-gradient(to right,transparent,var(--card) 16px)}
+  html.bar-more[data-layout] .top.is-away{transform:translateY(calc(-100% - 2px))}
+}
+@media screen and (max-width:720px) and (hover:hover){html.bar-more[data-layout] .top-more:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}}
+@media screen and (max-width:720px) and (prefers-reduced-motion:reduce){html.bar-more[data-layout] .top{transition:none}}
+
 /* ==========================================================================
    Page transitions
    Going from one page of this site to another fades the new page in and moves it up 8px, in
