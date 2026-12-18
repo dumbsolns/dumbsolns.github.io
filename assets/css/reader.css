@@ -495,10 +495,11 @@ body.reader .rd-side a[aria-current="true"] {
     }
 }
 
-/* Very narrow phones (320px and below 346px): the dropdown is 38px high, so if row 2 wrapped the
+/* Phones under 400px (320, 360, 375, 390...): the dropdown is 38px high, so if row 2 wrapped the
    Zoom buttons onto a third row the toolbar would grow. A smaller basis keeps title, page count
-   and zoom on row 2. */
-@media (max-width: 345px) {
+   and zoom on row 2; the dropdown still takes the room they leave. (Below 346px only, 360px
+   phones got the third row.) */
+@media (max-width: 399px) {
     .rd-pick {
         flex-basis: 30%;
     }

@@ -98,6 +98,9 @@
       /* the address of a note in the reader: the sidebar links and the toolbar dropdown share it */
       const readerHref = (file) => "reader.html?file=" + encodeURIComponent(file).replace(/%2F/g, "/");
 
+      /* a note's name in the toolbar dropdown: its title and course code, as in the names of the downloaded files */
+      const pickName = (e) => (e.code ? e.title + " (" + e.code + ")" : e.title);
+
       /* open a note the way a click in the list does: new history entry, then the sheet closes on phones */
       function go(file) {
         history.pushState(null, "", readerHref(file));
@@ -148,7 +151,7 @@
             ul.appendChild(li);
             const opt = document.createElement("option");
             opt.value = e.file;
-            opt.textContent = e.title;
+            opt.textContent = pickName(e);
             group.appendChild(opt);
           }
           side.append(h, ul);
@@ -169,7 +172,7 @@
         if (current) {
           noNote.remove();
           pick.value = current.file;
-          pick.title = current.title; // the full name on hover, for when the box cuts it short
+          pick.title = pickName(current); // the full name on hover, for when the box cuts it short
         } else {
           if (!noNote.parentNode) pick.prepend(noNote);
           pick.value = "";

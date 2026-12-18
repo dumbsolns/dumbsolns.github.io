@@ -1590,6 +1590,11 @@ html[data-look="legacy"] body.book-list .toc a:hover {
     border-color: var(--accent);
 }
 
+/* Legacy Book List: the footer line in the muted text colour (the fainter one was too faint to read in dark) */
+html[data-look="legacy"] body.book-list footer {
+    color: var(--muted);
+}
+
 /* Legacy md-index on phones: the title was wider than the screen; now as big as Book List's */
 @media (max-width: 720px) {
     html[data-look="legacy"] body.md-index .headTitle {
