@@ -284,18 +284,28 @@ body.reader .rd-side a[aria-current="true"] {
     display: none;
 }
 
-/* Mobile: the sidebar becomes a bottom sheet ---------------------------- */
-@media (max-width: 720px) {
+/* Phones and small tablets (up to 900px): the toolbar in two rows, so the note dropdown has the room of
+   a row (in one row, between 721 and 900px, it cut long names early). Row 1: Library, Home, Download
+   and, above 720px, the theme switch (on phones it is in the Library sheet, see below); row 2: title,
+   page count, zoom. The empty ::after item, as wide as the bar, ends row 1: without it, from 600px up
+   the dropdown moved up into row 1 and left zoom alone on row 2. The rows are 3 + 3 = 6px apart. */
+@media (max-width: 900px) {
     .rd-bar {
         flex-wrap: wrap;
         padding: 6px 8px;
-        gap: 6px;
+        gap: 3px 6px;
     }
 
-    /* row 1: Library, Home, Download. row 2: title, page count, zoom */
+    .rd-bar::after {
+        content: "";
+        order: 3;
+        flex: 0 0 100%;
+    }
+
     .rd-bar > :nth-child(1) { order: 1; }
     .rd-bar > :nth-child(2) { order: 2; }
     .rd-bar > .rd-btn[id="download"] { order: 3; margin-left: auto; }
+    .rd-bar > [data-theme-switch] > .theme-switch { order: 3; }
 
     /* 16px: iPhones zoom the whole page when a form field has smaller text */
     .rd-pick {
@@ -311,7 +321,10 @@ body.reader .rd-side a[aria-current="true"] {
     .rd-zoom {
         order: 6;
     }
+}
 
+/* Mobile: the sidebar becomes a bottom sheet ---------------------------- */
+@media (max-width: 720px) {
     .rd-pages {
         padding: 6px;
         gap: 6px;

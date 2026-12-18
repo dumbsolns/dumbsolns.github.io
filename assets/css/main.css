@@ -722,6 +722,21 @@ body.home a.home-btn:focus-visible {
     text-decoration: none;
 }
 
+/* the Library button: on phones the long text takes two lines, so it says "Open the library" there */
+body.home .home-btn .lib-short {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    body.home .home-btn .lib-long {
+        display: none;
+    }
+
+    body.home .home-btn .lib-short {
+        display: inline;
+    }
+}
+
 /* class notes: the plain list (no JavaScript), then the chips and cards library.js builds */
 body.home .notes-picker ul:not(.cards) {
     padding-left: 22px;

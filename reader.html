@@ -255,7 +255,9 @@
           }
         }
         busy = false;
-        if (queue.length && g === gen) pump();
+        // again for pages queued meanwhile, also when a reset (zoom, a resize, another note) started a new round
+        // while this one waited for a page: nothing else would draw those pages until the next scroll
+        if (queue.length) pump();
       }
 
       function enqueue(el) {
