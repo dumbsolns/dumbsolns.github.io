@@ -29,13 +29,15 @@
       <h1 class="headTitle">Dumb Solutions</h1>
     </header>
 
-    <!-- The three sections: a row under the title on computers and tablets. On phones
+    <!-- The sections: a row under the title on computers and tablets. On phones
          assets/js/home-nav.js makes it a side drawer, opened by the menu button it adds at the
-         left of the top row. Without JavaScript phones get the row too. -->
+         left of the top row. Without JavaScript phones get the row too. Lab Projects shows only
+         while the sheet's Projects tab has a project with a link (tools/sheet-to-home.py). -->
     <nav class="home-nav" id="home-nav" aria-label="Sections">
       <a href="#notes">Class Notes</a>
       <a href="#courses">Claude Overviews</a>
       <a href="#labs">Lab Resources</a>
+      <a href="#projects">Lab Projects</a>
     </nav>
 
     <main class="home-main">
@@ -292,6 +294,64 @@
             </li>
           </ul>
           <!-- labs-list:end -->
+        </div>
+      </section>
+
+      <section class="home-card" id="projects" aria-labelledby="projects-h">
+        <h2 id="projects-h">Lab Projects</h2>
+        <div class="home-intro">
+          <p class="home-sub">The projects I worked on for the labs</p>
+        </div>
+
+        <!-- The projects come from the sheet's Projects tab: tools/sheet-to-home.py writes them between
+             the markers, and hides this card and its section link while no project has a link;
+             assets/js/sheet.js redraws them when the sheet differs. Edit the sheet, not this. -->
+        <div class="projects-list" id="projects-list">
+          <!-- projects-list:start -->
+          <h3 class="home-semester" data-semester="3.2">Semester 3.2</h3>
+          <ul class="home-grid">
+            <li class="home-item">
+              <h4 class="home-name"><a href="https://github.com/NazimRaianKhan/PoriskarBD">PoriskarBD</a></h4>
+              <p class="home-code"><span class="project-lab">Software Development Lab 5</span> &middot; <span class="project-code">CSE 3200</span></p>
+            </li>
+            <li class="home-item">
+              <h4 class="home-name"><a href="https://github.com/ARDhruvo/LibraAust">LibraAust</a></h4>
+              <p class="home-code"><span class="project-lab">Information System Design and Software Engineering Lab</span> &middot; <span class="project-code">CSE 3224</span></p>
+            </li>
+          </ul>
+          <h3 class="home-semester" data-semester="3.1">Semester 3.1</h3>
+          <ul class="home-grid">
+            <li class="home-item">
+              <h4 class="home-name"><a href="https://github.com/NazimRaianKhan/LibraAust">LibraAust</a></h4>
+              <p class="home-code"><span class="project-lab">Software Development Lab 4</span> &middot; <span class="project-code">CSE 3100</span></p>
+            </li>
+            <li class="home-item">
+              <h4 class="home-name"><a href="https://github.com/ARDhruvo/LibraAust-DB">LibraAust</a></h4>
+              <p class="home-code"><span class="project-lab">Database Lab</span> &middot; <span class="project-code">CSE 3104</span></p>
+            </li>
+          </ul>
+          <h3 class="home-semester" data-semester="2.2">Semester 2.2</h3>
+          <ul class="home-grid">
+            <li class="home-item">
+              <h4 class="home-name"><a href="https://github.com/ARDhruvo/Partigiano">Partigano</a></h4>
+              <p class="home-code"><span class="project-lab">Software Development Lab 3</span> &middot; <span class="project-code">CSE 2200</span></p>
+            </li>
+          </ul>
+          <h3 class="home-semester" data-semester="2.1">Semester 2.1</h3>
+          <ul class="home-grid">
+            <li class="home-item">
+              <h4 class="home-name"><a href="https://github.com/NazimRaianKhan/Hotel-Khujo">Hotel Khujo</a></h4>
+              <p class="home-code"><span class="project-lab">Software Development Lab 2</span> &middot; <span class="project-code">CSE 2100</span></p>
+            </li>
+          </ul>
+          <h3 class="home-semester" data-semester="1.2">Semester 1.2</h3>
+          <ul class="home-grid">
+            <li class="home-item">
+              <h4 class="home-name"><a href="https://github.com/NazimRaianKhan/Serpentine-Odyssey-Ladder-Of-Shadows">Serpentine-Odyssey-Ladder-Of-Shadows</a></h4>
+              <p class="home-code"><span class="project-lab">Software Development Lab 1</span> &middot; <span class="project-code">CSE 1200</span></p>
+            </li>
+          </ul>
+          <!-- projects-list:end -->
         </div>
       </section>
     </main>

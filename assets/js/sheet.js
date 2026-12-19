@@ -2,32 +2,39 @@
    The sheet's public tabs are read through their "Publish to web" CSV links (LINKS below). Nothing
    is sent to the sheet from here.
 
-   Lab Resources, from the LabTable tab. index.html ships the list inside #labs-list, written there
-   by tools/sheet-to-home.py from the same tab: it is what visitors see first, and all they see
-   without JavaScript, offline, or when Google can't be reached. Then this script:
+   Two lists follow a tab: Lab Resources (#labs-list, the LabTable tab) and Projects
+   (#projects-list, the Projects tab). index.html ships each list, written there by
+   tools/sheet-to-home.py from the same tab: it is what visitors see first, and all they see
+   without JavaScript, offline, or when Google can't be reached. Then, for each list, this script:
    1. reads the list on the page, the same way it reads the sheet, so the two can be compared;
-   2. shows the copy of the sheet this browser kept on an earlier visit, if the page still ships
+   2. shows the copy of the tab this browser kept on an earlier visit, if the page still ships
       the list it shipped then (so the kept copy is the newer one) and the two differ;
-   3. reads the sheet, and redraws the list only if it differs from what is on screen; then it
-      keeps that copy (localStorage "sheet:labs").
-   A list that is the same is never redrawn: no flash, no jump. If the sheet can't be read, or has
-   no usable row (a header renamed, say), what is on screen stays. #labs-list gets
-   data-sheet="done" once the sheet has been read or given up, and data-source="kept" or "sheet"
+   3. reads the tab, and redraws the list only if it differs from what is on screen; then it
+      keeps that copy (localStorage "sheet:labs", "sheet:projects").
+   A list that is the same is never redrawn: no flash, no jump. If the tab can't be read, or has
+   no usable row (a header renamed, say), what is on screen stays. The list's box gets
+   data-sheet="done" once the tab has been read or given up, and data-source="kept" or "sheet"
    when it was redrawn from one of them.
 
-   The LabTable tab has one row per lab. Its columns are found by their header names (case, spaces
-   and punctuation don't matter): Semester, Lab Code, Lab Name, Github Link, and the pairs
-   Button 1 / Link 1, Button 2 / Link 2, ... (as many as you like). The labs keep the sheet's order,
-   grouped under "Semester x.y" headings in the order the semesters first appear. A row without a
-   name is skipped, a lab with no link at all is hidden, and a button needs both its words and its
-   link. A link is used only if it is https:// with a plain host name (letters, digits, dots and
-   dashes), like https://github.com/... Everything goes into the page with textContent, never as
-   HTML. tools/sheet-to-home.py follows the same rules, character for character (the same spaces,
-   the same link pattern, the same way of reading quotes), so the list it writes is never redrawn. */
+   The tabs have one row per lab or project. Their columns are found by their header names (case,
+   spaces and punctuation don't matter). A link is used only if it is https:// with a plain host
+   name (letters, digits, dots and dashes), like https://github.com/... Both lists keep the tab's
+   order, grouped under "Semester x.y" headings in the order the semesters first appear.
+   Everything goes into the page with textContent, never as HTML. tools/sheet-to-home.py follows
+   the same rules, character for character (the same spaces, the same link pattern, the same way
+   of reading quotes), so the lists it writes are never redrawn.
+
+   LabTable: Semester, Lab Code, Lab Name, Github Link, and the pairs Button 1 / Link 1,
+   Button 2 / Link 2, ... (as many as you like). A row without a name is skipped, a lab with no
+   link at all is hidden, and a button needs both its words and its link.
+
+   Projects: Semester, Lab Code, Lab Name, Project Title, Github Link. A project shows once it has
+   a title and a link. While none has, the Projects card and its section link stay hidden. */
 (function () {
   "use strict";
   var LINKS = {
-    labs: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSkJVDhwGteIaU4FnQwbQabz1LDUjvGKgk9vFfA_XwfAvSS2PGVIqQFJx4U3nlWgKfiXrkaDPJg8PXe/pub?gid=0&single=true&output=csv"
+    labs: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSkJVDhwGteIaU4FnQwbQabz1LDUjvGKgk9vFfA_XwfAvSS2PGVIqQFJx4U3nlWgKfiXrkaDPJg8PXe/pub?gid=0&single=true&output=csv",
+    projects: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSkJVDhwGteIaU4FnQwbQabz1LDUjvGKgk9vFfA_XwfAvSS2PGVIqQFJx4U3nlWgKfiXrkaDPJg8PXe/pub?gid=1763361364&single=true&output=csv"
   };
   var WAIT = 15000; /* ms before a slow sheet is given up */
   var BOM = String.fromCharCode(0xfeff);
@@ -35,9 +42,9 @@
      same ones: control characters, and the spaces of \s */
   var SPACES = /[\x00-\x20\x7f\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+/g;
   var LINK = /^https:\/\/[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*(:[0-9]+)?([\/?#][^\x00-\x20\x7f"<>]*)?$/;
+  var DOT = " \u00b7 "; /* between a project's lab and its code */
 
-  var box = document.getElementById("labs-list");
-  if (!box || !window.fetch || !window.JSON) return;
+  if (!window.fetch || !window.JSON) return;
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -60,24 +67,24 @@
     return LINK.test(s) ? s : "";
   }
 
-  /* the labs in the order the page shows them: grouped by semester, the semesters in the order they
-     first appear, each semester's labs in the sheet's order */
-  function grouped(labs) {
+  /* the items in the order the page shows them: grouped by semester, the semesters in the order
+     they first appear, each semester's items in the tab's order */
+  function grouped(items) {
     var groups = [], at = {};
-    labs.forEach(function (lab) {
-      var k = "s" + lab.semester;
+    items.forEach(function (item) {
+      var k = "s" + item.semester;
       if (!Object.prototype.hasOwnProperty.call(at, k)) {
         at[k] = groups.length;
-        groups.push({ semester: lab.semester, labs: [] });
+        groups.push({ semester: item.semester, items: [] });
       }
-      groups[at[k]].labs.push(lab);
+      groups[at[k]].items.push(item);
     });
     return groups;
   }
 
   function flat(groups) {
     var out = [];
-    groups.forEach(function (g) { out = out.concat(g.labs); });
+    groups.forEach(function (g) { out = out.concat(g.items); });
     return out;
   }
 
@@ -120,13 +127,18 @@
     return rows;
   }
 
-  /* the LabTable rows -> [{semester, code, name, repo, buttons: [{label, link}]}] in the page's order,
+  /* a tab's header row -> where a column is (-1 if it isn't there) */
+  function columns(rows) {
+    var head = rows[0].map(norm);
+    return { head: head, at: function (name) { return head.indexOf(name); } };
+  }
+
+  /* LabTable rows -> [{semester, code, name, repo, buttons: [{label, link}]}] in the page's order,
      or null */
   function readLabs(rows) {
     if (!rows.length) return null;
-    var head = rows[0].map(norm);
-    var at = function (name) { return head.indexOf(name); };
-    var cName = at("labname"), cSem = at("semester"), cCode = at("labcode"), cRepo = at("githublink");
+    var cols = columns(rows), head = cols.head;
+    var cName = cols.at("labname"), cSem = cols.at("semester"), cCode = cols.at("labcode"), cRepo = cols.at("githublink");
     if (cName < 0) return null;
     var pairs = [];
     head.forEach(function (h, i) {
@@ -148,9 +160,26 @@
     return labs.length ? flat(grouped(labs)) : null;
   }
 
-  /* the list on the page -> the same shape as readLabs */
-  function labsFromPage() {
-    var labs = [], semester = "";
+  /* Projects rows -> [{semester, code, lab, title, link}] in the page's order (none yet: []), or
+     null when there is no Project Title column */
+  function readProjects(rows) {
+    if (!rows.length) return null;
+    var cols = columns(rows);
+    var cTitle = cols.at("projecttitle"), cSem = cols.at("semester"), cCode = cols.at("labcode"),
+        cLab = cols.at("labname"), cLink = cols.at("githublink");
+    if (cTitle < 0) return null;
+    var projects = [];
+    rows.slice(1).forEach(function (r) {
+      var get = function (i) { return i >= 0 ? clean(r[i]) : ""; };
+      var p = { semester: get(cSem), code: get(cCode), lab: get(cLab), title: get(cTitle), link: https(get(cLink)) };
+      if (p.title && p.link) projects.push(p);
+    });
+    return flat(grouped(projects));
+  }
+
+  /* a list on the page -> its items: the semester headings and the cards under them */
+  function fromPage(box, item) {
+    var items = [], semester = "";
     Array.prototype.forEach.call(box.children, function (node) {
       if (node.matches("h3.home-semester")) {
         semester = clean(node.getAttribute("data-semester"));
@@ -158,26 +187,43 @@
       }
       if (!node.matches("ul.home-grid")) return;
       Array.prototype.forEach.call(node.children, function (li) {
-        var name = li.querySelector(".home-name"), code = li.querySelector(".home-code");
-        if (!name) return;
-        var a = name.querySelector("a");
-        labs.push({
-          semester: semester,
-          code: code ? clean(code.textContent) : "",
-          name: clean(name.textContent),
-          repo: a ? a.getAttribute("href") : "",
-          buttons: Array.prototype.map.call(li.querySelectorAll(".home-links a"), function (b) {
-            return { label: clean(b.textContent), link: b.getAttribute("href") };
-          })
-        });
+        var one = item(li, semester);
+        if (one) items.push(one);
       });
       semester = "";
     });
-    return labs;
+    return items;
   }
 
-  /* a kept copy, checked again like the sheet (it comes from storage), or null */
-  function checked(list) {
+  function text(node, sel) {
+    var n = node.querySelector(sel);
+    return n ? clean(n.textContent) : "";
+  }
+
+  function labFromPage(li, semester) {
+    var name = li.querySelector(".home-name");
+    if (!name) return null;
+    var a = name.querySelector("a");
+    return {
+      semester: semester,
+      code: text(li, ".home-code"),
+      name: clean(name.textContent),
+      repo: a ? a.getAttribute("href") : "",
+      buttons: Array.prototype.map.call(li.querySelectorAll(".home-links a"), function (b) {
+        return { label: clean(b.textContent), link: b.getAttribute("href") };
+      })
+    };
+  }
+
+  function projectFromPage(li, semester) {
+    var a = li.querySelector(".home-name a");
+    if (!a) return null;
+    return { semester: semester, code: text(li, ".project-code"), lab: text(li, ".project-lab"),
+             title: clean(a.textContent), link: a.getAttribute("href") };
+  }
+
+  /* kept copies, checked again like the tab (they come from storage), or null */
+  function checkedLabs(list) {
     if (!Array.isArray(list)) return null;
     var labs = [];
     list.forEach(function (lab) {
@@ -192,79 +238,130 @@
     return labs.length ? flat(grouped(labs)) : null;
   }
 
-  function draw(labs) {
+  function checkedProjects(list) {
+    if (!Array.isArray(list)) return null;
+    var projects = [];
+    list.forEach(function (p) {
+      if (!p || typeof p !== "object") return;
+      var one = { semester: clean(p.semester), code: clean(p.code), lab: clean(p.lab), title: clean(p.title), link: https(p.link) };
+      if (one.title && one.link) projects.push(one);
+    });
+    return flat(grouped(projects));
+  }
+
+  /* the semester headings and a grid of cards for each, in place of what the box held */
+  function draw(box, items, card) {
     var frag = document.createDocumentFragment();
-    grouped(labs).forEach(function (g) {
+    grouped(items).forEach(function (g) {
       if (g.semester) {
         var h = el("h3", "home-semester", "Semester " + g.semester);
         h.setAttribute("data-semester", g.semester);
         frag.appendChild(h);
       }
       var ul = el("ul", "home-grid");
-      g.labs.forEach(function (lab) {
-        var li = el("li", "home-item"), name = el("h4", "home-name");
-        if (lab.repo) {
-          var a = el("a", null, lab.name);
-          a.setAttribute("href", lab.repo);
-          name.appendChild(a);
-        } else name.textContent = lab.name;
-        li.appendChild(name);
-        if (lab.code) li.appendChild(el("p", "home-code", lab.code));
-        if (lab.buttons.length) {
-          var p = el("p", "home-links");
-          lab.buttons.forEach(function (b) {
-            var btn = el("a", "home-btn", b.label);
-            btn.setAttribute("href", b.link);
-            p.appendChild(btn);
-          });
-          li.appendChild(p);
-        }
-        ul.appendChild(li);
-      });
+      g.items.forEach(function (item) { ul.appendChild(card(item)); });
       frag.appendChild(ul);
     });
     box.textContent = "";
     box.appendChild(frag);
   }
 
-  var KEY = "sheet:labs";
-  var shipped = JSON.stringify(labsFromPage());
-  var shown = shipped;
-
-  function show(labs, source) {
-    var sig = JSON.stringify(labs);
-    if (sig === shown) return;
-    draw(labs);
-    shown = sig;
-    box.setAttribute("data-source", source);
+  function labCard(lab) {
+    var li = el("li", "home-item"), name = el("h4", "home-name");
+    if (lab.repo) {
+      var a = el("a", null, lab.name);
+      a.setAttribute("href", lab.repo);
+      name.appendChild(a);
+    } else name.textContent = lab.name;
+    li.appendChild(name);
+    if (lab.code) li.appendChild(el("p", "home-code", lab.code));
+    if (lab.buttons.length) {
+      var p = el("p", "home-links");
+      lab.buttons.forEach(function (b) {
+        var btn = el("a", "home-btn", b.label);
+        btn.setAttribute("href", b.link);
+        p.appendChild(btn);
+      });
+      li.appendChild(p);
+    }
+    return li;
   }
 
-  try {
-    var kept = JSON.parse(localStorage.getItem(KEY) || "null");
-    var keptLabs = kept && kept.shipped === shipped ? checked(kept.labs) : null;
-    if (keptLabs) show(keptLabs, "kept");
-  } catch (e) { /* no storage, or a broken copy: the page's list stays */ }
+  function projectCard(project) {
+    var li = el("li", "home-item"), name = el("h4", "home-name"), a = el("a", null, project.title);
+    a.setAttribute("href", project.link);
+    name.appendChild(a);
+    li.appendChild(name);
+    if (project.lab || project.code) {
+      var p = el("p", "home-code");
+      if (project.lab) p.appendChild(el("span", "project-lab", project.lab));
+      if (project.lab && project.code) p.appendChild(document.createTextNode(DOT));
+      if (project.code) p.appendChild(el("span", "project-code", project.code));
+      li.appendChild(p);
+    }
+    return li;
+  }
 
-  var stop = window.AbortController ? new AbortController() : null;
-  var timer = stop ? setTimeout(function () { stop.abort(); }, WAIT) : 0;
-  fetch(LINKS.labs, { credentials: "omit", signal: stop ? stop.signal : undefined })
-    .then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.text();
-    })
-    .then(function (text) {
-      var labs = readLabs(parseCSV(text));
-      if (!labs) throw new Error("no usable row in the sheet");
-      show(labs, "sheet");
-      try {
-        localStorage.setItem(KEY, JSON.stringify({ shipped: shipped, labs: labs }));
-      } catch (e) { /* no storage: nothing is kept */ }
-    })
-    .catch(function (e) {
-      if (window.console) console.warn("sheet.js: the lab list stays as it is (" + (e && e.message) + ")");
-    })
-    .then(function () {
-      clearTimeout(timer);
-      box.setAttribute("data-sheet", "done");
-    });
+  /* the Projects card and its section link show only while there is a project */
+  function projectsShown(any) {
+    var card = document.getElementById("projects"), link = document.querySelector('#home-nav a[href="#projects"]');
+    var was = card ? !card.hidden : false;
+    if (card) card.hidden = !any;
+    if (link) link.hidden = !any;
+    if (any && !was && card && location.hash === "#projects") card.scrollIntoView();
+  }
+
+  /* one list that follows a tab */
+  function follow(list) {
+    var box = document.getElementById(list.box);
+    if (!box) return;
+    var shipped = JSON.stringify(fromPage(box, list.fromPage));
+    var shown = shipped;
+
+    function show(items, source) {
+      var sig = JSON.stringify(items);
+      if (sig === shown) return;
+      draw(box, items, list.card);
+      if (list.drawn) list.drawn(items);
+      shown = sig;
+      box.setAttribute("data-source", source);
+    }
+
+    try {
+      var kept = JSON.parse(localStorage.getItem(list.key) || "null");
+      var keptItems = kept && kept.shipped === shipped ? list.checked(kept[list.name]) : null;
+      if (keptItems) show(keptItems, "kept");
+    } catch (e) { /* no storage, or a broken copy: the page's list stays */ }
+
+    var stop = window.AbortController ? new AbortController() : null;
+    var timer = stop ? setTimeout(function () { stop.abort(); }, WAIT) : 0;
+    fetch(list.link, { credentials: "omit", signal: stop ? stop.signal : undefined })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      })
+      .then(function (text) {
+        var items = list.read(parseCSV(text));
+        if (!items) throw new Error("no usable row in the sheet");
+        show(items, "sheet");
+        try {
+          var copy = { shipped: shipped };
+          copy[list.name] = items;
+          localStorage.setItem(list.key, JSON.stringify(copy));
+        } catch (e) { /* no storage: nothing is kept */ }
+      })
+      .catch(function (e) {
+        if (window.console) console.warn("sheet.js: the " + list.what + " stays as it is (" + (e && e.message) + ")");
+      })
+      .then(function () {
+        clearTimeout(timer);
+        box.setAttribute("data-sheet", "done");
+      });
+  }
+
+  follow({ name: "labs", what: "lab list", box: "labs-list", key: "sheet:labs", link: LINKS.labs,
+           read: readLabs, fromPage: labFromPage, checked: checkedLabs, card: labCard });
+  follow({ name: "projects", what: "project list", box: "projects-list", key: "sheet:projects", link: LINKS.projects,
+           read: readProjects, fromPage: projectFromPage, checked: checkedProjects, card: projectCard,
+           drawn: function (items) { projectsShown(items.length > 0); } });
 })();

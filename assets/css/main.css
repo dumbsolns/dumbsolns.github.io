@@ -593,7 +593,7 @@ body.home .headTitle {
     line-height: 1.15;
 }
 
-/* the three section links (index.html, nav.home-nav): a row of pills under the title. On phones
+/* the section links (index.html, nav.home-nav): a row of pills under the title. On phones
    assets/js/home-nav.js makes them a side drawer (html.has-drawer, below) and adds its parts:
    the menu button in the top row, the drawer's head (Sections, close) and the backdrop. They
    show only there. Without JavaScript phones keep the row. The Legacy look has its own rules. */
@@ -615,6 +615,13 @@ body.home .home-nav a:visited {
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
+}
+
+/* Lab Projects (the link and the card) while the sheet has no project with a link: the drawer's
+   links and the cards set their own display, so the hidden attribute needs this */
+body.home .home-nav a[hidden],
+body.home .home-card[hidden] {
+    display: none !important;
 }
 
 body.home .home-nav a:hover,
@@ -800,7 +807,8 @@ body.home .home-semester {
 
 body.home .home-intro + .home-semester,
 body.home .notes-picker > .home-semester:first-child,
-body.home .labs-list > .home-semester:first-child {
+body.home .labs-list > .home-semester:first-child,
+body.home .projects-list > .home-semester:first-child {
     margin-top: 0;
 }
 
@@ -1490,6 +1498,10 @@ html[data-look="legacy"] body.home #labs .home-item {
     grid-template-columns: 1fr 2fr 1fr;
 }
 
+html[data-look="legacy"] body.home #projects .home-item {
+    grid-template-columns: 1fr 1fr;
+}
+
 html[data-look="legacy"] body.home #labs .home-code {
     order: -1;
 }
@@ -1745,6 +1757,7 @@ html[data-look="legacy"] body.codes .q-none {
 @media (max-width: 640px) {
     html[data-look="legacy"] body.home .home-item,
     html[data-look="legacy"] body.home #labs .home-item,
+    html[data-look="legacy"] body.home #projects .home-item,
     html[data-look="legacy"] body.codes .q {
         grid-template-columns: minmax(0, 1fr);
         gap: 2px;
