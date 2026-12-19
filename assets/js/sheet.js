@@ -1,6 +1,6 @@
 /* sheet.js: the parts of the home page that come from the Google Sheet (issue #18).
-   The sheet's public tabs are read through their "Publish to web" CSV links (LINKS below). Nothing
-   is sent to the sheet from here.
+   The sheet's public tabs are read through their "Publish to web" CSV links (LINKS below). The
+   only thing sent is a visitor's message, from the message box (at the end).
 
    Two lists follow a tab: Lab Resources (#labs-list, the LabTable tab) and Projects
    (#projects-list, the Projects tab). index.html ships each list, written there by
@@ -36,13 +36,20 @@
    in the sheet, or "No announcements right now". It follows its tab like the lists, but
    index.html ships the bar hidden and empty: this script shows it, at once from the copy this
    browser kept ("sheet:announcements"), or on a first visit with a placeholder until the tab
-   answers (if the tab can't be read then, the bar goes). So there is no bar without JavaScript. */
+   answers (if the tab can't be read then, the bar goes). So there is no bar without JavaScript.
+
+   The message box (#messages, the last card) sends a message to the sheet's script (LINKS.script,
+   its web app's /exec link), which writes it into the Messages tab: JSON in a plain-text POST
+   (a "simple" request: no preflight, no cookies), {"kind": "message", "name", "contact",
+   "message", "trap": the hidden field bots fill in, "waited": ms on the page}. The script answers
+   {"ok": true} or {"ok": false, "error": "..."} (empty, too-long, too-soon, limit, busy, ...). */
 (function () {
   "use strict";
   var LINKS = {
     labs: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSkJVDhwGteIaU4FnQwbQabz1LDUjvGKgk9vFfA_XwfAvSS2PGVIqQFJx4U3nlWgKfiXrkaDPJg8PXe/pub?gid=0&single=true&output=csv",
     projects: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSkJVDhwGteIaU4FnQwbQabz1LDUjvGKgk9vFfA_XwfAvSS2PGVIqQFJx4U3nlWgKfiXrkaDPJg8PXe/pub?gid=1763361364&single=true&output=csv",
-    announcements: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSkJVDhwGteIaU4FnQwbQabz1LDUjvGKgk9vFfA_XwfAvSS2PGVIqQFJx4U3nlWgKfiXrkaDPJg8PXe/pub?gid=1576096278&single=true&output=csv"
+    announcements: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSkJVDhwGteIaU4FnQwbQabz1LDUjvGKgk9vFfA_XwfAvSS2PGVIqQFJx4U3nlWgKfiXrkaDPJg8PXe/pub?gid=1576096278&single=true&output=csv",
+    script: "https://script.google.com/macros/s/AKfycbwO6aEmixTBLI1A4vxq9tDSVj_lGUFcQWuOfNmdnbIc8U8L6TSBmlOUEVq218aHsj2l/exec"
   };
   var WAIT = 15000; /* ms before a slow sheet is given up */
   var BOM = String.fromCharCode(0xfeff);
@@ -54,6 +61,20 @@
   var LAST = 5; /* the announcements in the bar: the last rows of the tab that have words */
   var NONE = "No announcements right now";
   var DATE_SHAPE = "\u2007\u2007\u2007\u2007\u2007\u2007\u2007\u2007\u2007\u2007"; /* the placeholder's date: a date's width */
+  var SEND_WAIT = 30000; /* ms before a message that got no answer is given up */
+  var SEND_AFTER = 3100; /* ms the page must have been open before a message goes (the script wants 3000) */
+  /* what the message box says; the script's answers with words of their own are SAID */
+  var SAY = {
+    sending: "Sending\u2026",
+    sent: "Sent, thank you!",
+    empty: "Please write a message first.",
+    "too-long": "That is too long: please make it shorter.",
+    "too-soon": "Please wait a few seconds, then send it again.",
+    limit: "Too many messages today: please try again tomorrow. Your message is still here.",
+    busy: "Busy for a moment: please try again. Your message is still here.",
+    failed: "It could not be sent: please try again later. Your message is still here."
+  };
+  var SAID = { empty: 1, "too-long": 1, "too-soon": 1, limit: 1, busy: 1 };
 
   if (!window.fetch || !window.JSON) return;
 
@@ -420,6 +441,85 @@
     if (any && !was && card && location.hash === "#projects") card.scrollIntoView();
   }
 
+  /* the message box (#messages): index.html ships its form disabled; on, it sends what the
+     visitor wrote to the sheet's script and says how that went. Nothing is sent before the page
+     has been open SEND_AFTER ms (the script takes no message quicker than 3 s: the wait shows as
+     "Sending"). The words stay in the box until the script says it has them */
+  function messageBox() {
+    var form = document.getElementById("message-form"), fields = document.getElementById("message-fields");
+    if (!form || !fields || !LINKS.script) return;
+    var name = document.getElementById("message-name"), contact = document.getElementById("message-contact");
+    var text = document.getElementById("message-text"), trap = document.getElementById("message-website");
+    var send = form.querySelector(".message-send"), status = document.getElementById("message-status");
+    var count = document.getElementById("message-count");
+    if (!name || !contact || !text || !trap || !send || !status || !count) return;
+    var max = text.maxLength > 0 ? text.maxLength : 2000, sending = false, start = Date.now();
+
+    function onPage() { /* ms since the page began to load */
+      return window.performance && performance.now ? performance.now() : Date.now() - start;
+    }
+    function say(what, error) {
+      status.textContent = SAY[what];
+      status.className = "message-status" + (error ? " is-error" : what === "sent" ? " is-sent" : "");
+    }
+    function counted() {
+      count.textContent = text.value.length + " / " + max;
+    }
+    function post() {
+      var stop = window.AbortController ? new AbortController() : null;
+      var timer = stop ? setTimeout(function () { stop.abort(); }, SEND_WAIT) : 0;
+      var body = JSON.stringify({ kind: "message", name: name.value, contact: contact.value, message: text.value,
+                                  trap: trap.value, waited: Math.round(onPage()) });
+      fetch(LINKS.script, { method: "POST", body: body, credentials: "omit",
+                            headers: { "Content-Type": "text/plain;charset=utf-8" },
+                            signal: stop ? stop.signal : undefined })
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.text();
+        })
+        .then(function (answer) {
+          var a = JSON.parse(answer);
+          if (!a || a.ok !== true) throw new Error((a && typeof a.error === "string" && a.error) || "no answer");
+          text.value = "";
+          counted();
+          say("sent");
+        })
+        .catch(function (e) {
+          var why = e && e.message;
+          if (window.console) console.warn("sheet.js: the message was not sent (" + why + ")");
+          say(SAID[why] === 1 ? why : "failed", true);
+        })
+        .then(function () {
+          clearTimeout(timer);
+          sending = false;
+          send.removeAttribute("aria-disabled");
+          form.removeAttribute("aria-busy");
+        });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (sending) return;
+      if (!text.value.trim()) {
+        say("empty", true);
+        text.setAttribute("aria-invalid", "true");
+        text.focus();
+        return;
+      }
+      sending = true;
+      send.setAttribute("aria-disabled", "true");
+      form.setAttribute("aria-busy", "true");
+      say("sending");
+      setTimeout(post, Math.max(0, SEND_AFTER - onPage()));
+    });
+    text.addEventListener("input", function () {
+      counted();
+      if (text.value.trim()) text.removeAttribute("aria-invalid");
+    });
+    counted();
+    fields.disabled = false;
+  }
+
   /* one list (or the announcement bar) that follows a tab */
   function follow(list) {
     var box = document.getElementById(list.box);
@@ -480,4 +580,5 @@
            link: LINKS.announcements, read: readAnnouncements, onPage: announcementsFromPage,
            checked: checkedAnnouncements, draw: drawAnnouncements, waiting: announcementsWaiting,
            unanswered: announcementsUnanswered });
+  messageBox();
 })();

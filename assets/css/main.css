@@ -1309,6 +1309,148 @@ body.home a.note-card:focus-visible strong {
     }
 }
 
+/* the message box (index.html, #messages, the last card): Name and Contact side by side, then the
+   message, then Send and what became of it. sheet.js turns the form on; without JavaScript it
+   stays disabled (dimmed) under a line that says why. Fields are 16px: iPhones zoom into smaller
+   ones. The field for bots (.message-trap) is out of sight and out of reach */
+body.home .message-form {
+    max-width: 760px;
+}
+
+body.home .message-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+body.home .message-fields:disabled {
+    opacity: 0.55;
+}
+
+body.home .message-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+body.home .message-wide {
+    grid-column: 1 / -1;
+}
+
+body.home .message-field label {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+body.home .message-opt,
+body.home .message-hint,
+body.home .message-count {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: normal;
+}
+
+body.home .message-field input,
+body.home .message-field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--hint);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+body.home .message-field textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+body.home .message-field input:focus-visible,
+body.home .message-field textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+body.home .message-count {
+    align-self: flex-end;
+    font-variant-numeric: tabular-nums;
+}
+
+body.home .message-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+body.home .message-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+}
+
+body.home .message-send {
+    min-height: 36px;
+    padding: 5px 22px;
+    border: 1px solid var(--hint);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+body.home .message-send:hover,
+body.home .message-send:focus-visible {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+body.home .message-send[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+body.home .message-status {
+    color: var(--text);
+    font-size: 14px;
+}
+
+body.home .message-status.is-sent {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+body.home .message-status.is-error {
+    font-weight: 600;
+}
+
+body.home .message-nojs {
+    margin-bottom: 14px;
+    color: var(--text);
+    font-weight: 600;
+}
+
+@media (max-width: 560px) {
+    body.home .message-fields {
+        grid-template-columns: 1fr;
+    }
+}
+
 body.home .visually-hidden {
     position: absolute;
     width: 1px;
@@ -1875,6 +2017,70 @@ html[data-look="legacy"] body.home .notes-picker ul:not(.cards) {
     margin: 0 auto;
     font-size: 23px;
     text-align: left;
+}
+
+/* the message box: one centred column, plain like the rest of the old page; Send is a link-like
+   button, as the download buttons are here */
+html[data-look="legacy"] body.home .message-form {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+html[data-look="legacy"] body.home .message-fields {
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+html[data-look="legacy"] body.home .message-field label {
+    font-size: 20px;
+    font-weight: normal;
+}
+
+html[data-look="legacy"] body.home .message-opt,
+html[data-look="legacy"] body.home .message-hint,
+html[data-look="legacy"] body.home .message-count {
+    font-size: 16px;
+}
+
+html[data-look="legacy"] body.home .message-field input,
+html[data-look="legacy"] body.home .message-field textarea {
+    border-radius: 0;
+    background: transparent;
+    font-size: 18px;
+}
+
+html[data-look="legacy"] body.home .message-actions {
+    flex-direction: column;
+    gap: 6px;
+}
+
+html[data-look="legacy"] body.home .message-send {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    color: var(--link);
+    font-size: 23px;
+    font-weight: normal;
+    text-decoration: underline;
+}
+
+html[data-look="legacy"] body.home .message-send:hover,
+html[data-look="legacy"] body.home .message-send:focus-visible {
+    background: none;
+    color: var(--link-hover);
+}
+
+html[data-look="legacy"] body.home .message-status {
+    font-size: 20px;
+    text-align: center;
+}
+
+html[data-look="legacy"] body.home .message-nojs {
+    font-size: 20px;
+    font-weight: normal;
+    text-align: center;
 }
 
 /* CSE 2103 question lists: the old three-column table */

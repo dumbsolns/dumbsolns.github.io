@@ -48,6 +48,7 @@
       <a href="#courses">Claude Overviews</a>
       <a href="#labs">Lab Resources</a>
       <a href="#projects">Lab Projects</a>
+      <a href="#messages">Messages</a>
     </nav>
 
     <main class="home-main">
@@ -363,6 +364,46 @@
           </ul>
           <!-- projects-list:end -->
         </div>
+      </section>
+
+      <!-- The message box. A visitor's message goes to the sheet's Messages tab, through the sheet's
+           script: assets/js/sheet.js sends it (the script emails you once 5 are waiting). The form
+           ships disabled and sheet.js turns it on; without JavaScript a line says that sending needs
+           it. The field "Leave this empty" is out of sight: bots fill it in, and the script then
+           keeps nothing. -->
+      <section class="home-card" id="messages" aria-labelledby="messages-h">
+        <h2 id="messages-h">Messages</h2>
+        <div class="home-intro">
+          <p class="home-sub">A question, a request, a mistake in the notes, or just a thank you: send it here.</p>
+          <p class="home-sub">Only I read these. Leave a contact if you would like an answer.</p>
+        </div>
+        <form class="message-form" id="message-form" aria-labelledby="messages-h" novalidate>
+          <noscript><p class="message-nojs">Sending a message needs JavaScript, which is off in this browser.</p></noscript>
+          <fieldset class="message-fields" id="message-fields" disabled>
+            <p class="message-field">
+              <label for="message-name">Name <span class="message-opt">(optional)</span></label>
+              <input type="text" id="message-name" name="name" maxlength="100" autocomplete="name" />
+            </p>
+            <p class="message-field">
+              <label for="message-contact">Contact <span class="message-opt">(optional)</span></label>
+              <input type="text" id="message-contact" name="contact" maxlength="200" autocomplete="email" aria-describedby="message-contact-hint" />
+              <span class="message-hint" id="message-contact-hint">An email, a phone number, anything</span>
+            </p>
+            <p class="message-field message-wide">
+              <label for="message-text">Message</label>
+              <textarea id="message-text" name="message" rows="6" maxlength="2000" required aria-describedby="message-count"></textarea>
+              <span class="message-count" id="message-count">Up to 2000 characters</span>
+            </p>
+            <p class="message-trap" aria-hidden="true">
+              <label for="message-website">Leave this empty</label>
+              <input type="text" id="message-website" name="website" tabindex="-1" autocomplete="off" />
+            </p>
+            <p class="message-actions message-wide">
+              <button type="submit" class="message-send">Send</button>
+              <span class="message-status" id="message-status" role="status"></span>
+            </p>
+          </fieldset>
+        </form>
       </section>
     </main>
   </body>
