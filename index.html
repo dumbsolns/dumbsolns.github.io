@@ -19,6 +19,7 @@
     <script src="assets/js/zip.js" defer></script>
     <script src="assets/js/library.js" defer></script>
     <script src="assets/js/home-nav.js" defer></script>
+    <script src="assets/js/sheet.js" defer></script>
   </head>
 
   <body class="home">
@@ -187,71 +188,111 @@
           </p>
         </div>
 
-        <ul class="home-grid">
-          <li class="home-item">
-            <h3 class="home-name"><a href="https://github.com/ARDhruvo/AI-Lab">Introduction to Artificial Intelligence</a></h3>
-            <p class="home-code">CSE 3208</p>
-            <p class="home-links">
-              <a class="home-btn" href="https://github.com/ARDhruvo/AI-Lab/tree/main/Assignments">Assignments</a>
-              <a class="home-btn" href="https://github.com/ARDhruvo/AI-Lab/tree/main/Term_Assignment">Term Assignment</a>
-            </p>
-          </li>
-          <li class="home-item">
-            <h3 class="home-name"><a href="https://github.com/ARDhruvo/OS-Lab">Operating Systems</a></h3>
-            <p class="home-code">CSE 3214</p>
-            <p class="home-links">
-              <a class="home-btn" href="https://github.com/ARDhruvo/OS-Lab/tree/main/Online_Templates">Online Templates</a>
-              <a class="home-btn" href="https://github.com/ARDhruvo/OS-Lab/tree/main/Final%20Assignment">Final Assignment</a>
-            </p>
-          </li>
-          <li class="home-item">
-            <h3 class="home-name"><a href="https://github.com/ARDhruvo/Database-Lab">Database</a></h3>
-            <p class="home-code">CSE 3104</p>
-            <p class="home-links">
-              <a class="home-btn" href="https://github.com/ARDhruvo/Database-Lab/tree/main/Assignments">Assignments</a>
-            </p>
-          </li>
-          <li class="home-item">
-            <h3 class="home-name"><a href="https://github.com/ARDhruvo/Microprocessor-and-Microcontroller-Lab">Microprocessors and Microcontrollers</a></h3>
-            <p class="home-code">CSE 3118</p>
-            <p class="home-links">
-              <a class="home-btn" href="https://github.com/ARDhruvo/Microprocessor-and-Microcontroller-Lab/tree/main/Assignments">Assignments</a>
-            </p>
-          </li>
-          <li class="home-item">
-            <h3 class="home-name"><a href="https://github.com/ARDhruvo/Numerical-Methiods-Lab">Numerical Methods</a></h3>
-            <p class="home-code">CSE 2202</p>
-            <p class="home-links">
-              <a class="home-btn" href="https://github.com/ARDhruvo/Numerical-Methiods-Lab/tree/main/Lab%20Codes">Lab Classes</a>
-              <a class="home-btn" href="https://github.com/ARDhruvo/Numerical-Methiods-Lab/tree/main/Online">Onlines</a>
-            </p>
-          </li>
-          <li class="home-item">
-            <h3 class="home-name"><a href="https://github.com/ARDhruvo/Algorithms-Lab">Algorithms</a></h3>
-            <p class="home-code">CSE 2208</p>
-            <p class="home-links">
-              <a class="home-btn" href="https://github.com/ARDhruvo/CSE-2208-Lab-Codes/tree/main/Labs">Lab Classes</a>
-              <a class="home-btn" href="https://github.com/ARDhruvo/CSE-2208-Lab-Codes/tree/main/Onlines">Onlines</a>
-              <a class="home-btn" href="https://github.com/ARDhruvo/CSE-2208-Lab-Codes/tree/main/Offlines">Offlines</a>
-            </p>
-          </li>
-          <li class="home-item">
-            <h3 class="home-name"><a href="https://github.com/ARDhruvo/8086-Assembly-Lab">Assembly Language Programming</a></h3>
-            <p class="home-code">CSE 2214</p>
-            <p class="home-links">
-              <a class="home-btn" href="https://github.com/ARDhruvo/8086-Assembly-Lab/tree/main/Assignments">Assignments</a>
-              <a class="home-btn" href="https://github.com/ARDhruvo/8086-Assembly-Lab/tree/main/Onlines">Onlines</a>
-            </p>
-          </li>
-          <li class="home-item">
-            <h3 class="home-name">Data Structures</h3>
-            <p class="home-code">CSE 2104</p>
-            <p class="home-links">
-              <a class="home-btn" href="https://github.com/ARDhruvo/Class-Codes--CSE-2104-">Lab Classes</a>
-              <a class="home-btn" href="https://github.com/ARDhruvo/Offline-Assignments--CSE-2104-">Offlines</a>
-            </p>
-          </li>
-        </ul>
+        <!-- The labs come from the sheet's LabTable tab: tools/sheet-to-home.py writes them between the
+             markers, and assets/js/sheet.js redraws them when the sheet differs. Edit the sheet, not this. -->
+        <div class="labs-list" id="labs-list">
+          <!-- labs-list:start -->
+          <h3 class="home-semester" data-semester="4.1">Semester 4.1</h3>
+          <ul class="home-grid">
+            <li class="home-item">
+              <h4 class="home-name"><a href="https://github.com/ARDhruvo/Pattern-Recognition-and-Machine-Learning-Lab">Pattern Recognition and Machine Learning</a></h4>
+              <p class="home-code">CSE 4114</p>
+              <p class="home-links">
+                <a class="home-btn" href="https://github.com/ARDhruvo/Pattern-Recognition-and-Machine-Learning-Lab/tree/main/Assignments">Assignments</a>
+              </p>
+            </li>
+            <li class="home-item">
+              <h4 class="home-name"><a href="https://github.com/ARDhruvo/Compiler-Lab">Compiler</a></h4>
+              <p class="home-code">CSE 4130</p>
+              <p class="home-links">
+                <a class="home-btn" href="https://github.com/ARDhruvo/Compiler-Lab/tree/main/Assignment">Assignments</a>
+              </p>
+            </li>
+            <li class="home-item">
+              <h4 class="home-name">Data Warehousing and Mining</h4>
+              <p class="home-code">CSE 4142</p>
+              <p class="home-links">
+                <a class="home-btn" href="https://github.com/ARDhruvo/WEKA-JAVA-Template">Template</a>
+              </p>
+            </li>
+          </ul>
+          <h3 class="home-semester" data-semester="3.2">Semester 3.2</h3>
+          <ul class="home-grid">
+            <li class="home-item">
+              <h4 class="home-name"><a href="https://github.com/ARDhruvo/AI-Lab">Introduction to Artificial Intelligence</a></h4>
+              <p class="home-code">CSE 3208</p>
+              <p class="home-links">
+                <a class="home-btn" href="https://github.com/ARDhruvo/AI-Lab/tree/main/Assignments">Assignments</a>
+                <a class="home-btn" href="https://github.com/ARDhruvo/AI-Lab/tree/main/Term_Assignment">Term Assignment</a>
+              </p>
+            </li>
+            <li class="home-item">
+              <h4 class="home-name"><a href="https://github.com/ARDhruvo/OS-Lab">Operating Systems</a></h4>
+              <p class="home-code">CSE 3214</p>
+              <p class="home-links">
+                <a class="home-btn" href="https://github.com/ARDhruvo/OS-Lab/tree/main/Final%20Assignment">Final Assignment</a>
+                <a class="home-btn" href="https://github.com/ARDhruvo/OS-Lab/tree/main/Online_Templates">Online Templates</a>
+              </p>
+            </li>
+          </ul>
+          <h3 class="home-semester" data-semester="3.1">Semester 3.1</h3>
+          <ul class="home-grid">
+            <li class="home-item">
+              <h4 class="home-name"><a href="https://github.com/ARDhruvo/Database-Lab">Database</a></h4>
+              <p class="home-code">CSE 3104</p>
+              <p class="home-links">
+                <a class="home-btn" href="https://github.com/ARDhruvo/Database-Lab/tree/main/Assignments">Assignments</a>
+              </p>
+            </li>
+            <li class="home-item">
+              <h4 class="home-name"><a href="https://github.com/ARDhruvo/Microprocessor-and-Microcontroller-Lab">Microprocessors and Microcontrollers</a></h4>
+              <p class="home-code">CSE 3118</p>
+              <p class="home-links">
+                <a class="home-btn" href="https://github.com/ARDhruvo/Microprocessor-and-Microcontroller-Lab/tree/main/Assignments">Assignments</a>
+              </p>
+            </li>
+          </ul>
+          <h3 class="home-semester" data-semester="2.2">Semester 2.2</h3>
+          <ul class="home-grid">
+            <li class="home-item">
+              <h4 class="home-name"><a href="https://github.com/ARDhruvo/Numerical-Methiods-Lab">Numerical Methods</a></h4>
+              <p class="home-code">CSE 2202</p>
+              <p class="home-links">
+                <a class="home-btn" href="https://github.com/ARDhruvo/Numerical-Methiods-Lab/tree/main/Lab%20Codes">Lab Codes</a>
+                <a class="home-btn" href="https://github.com/ARDhruvo/Numerical-Methiods-Lab/tree/main/Online">Onlines</a>
+              </p>
+            </li>
+            <li class="home-item">
+              <h4 class="home-name"><a href="https://github.com/ARDhruvo/Algorithms-Lab">Algorithms</a></h4>
+              <p class="home-code">CSE 2208</p>
+              <p class="home-links">
+                <a class="home-btn" href="https://github.com/ARDhruvo/Algorithms-Lab/tree/main/Onlines">Onlines</a>
+                <a class="home-btn" href="https://github.com/ARDhruvo/Algorithms-Lab/tree/main/Offlines">Offlines</a>
+                <a class="home-btn" href="https://github.com/ARDhruvo/Algorithms-Lab/tree/main/Labs">Lab Codes</a>
+              </p>
+            </li>
+            <li class="home-item">
+              <h4 class="home-name"><a href="https://github.com/ARDhruvo/8086-Assembly-Lab">Assembly Programming Language</a></h4>
+              <p class="home-code">CSE 2214</p>
+              <p class="home-links">
+                <a class="home-btn" href="https://github.com/ARDhruvo/8086-Assembly-Lab/tree/main/Assignments">Assignments</a>
+                <a class="home-btn" href="https://github.com/ARDhruvo/8086-Assembly-Lab/tree/main/Onlines">Onlines</a>
+              </p>
+            </li>
+          </ul>
+          <h3 class="home-semester" data-semester="2.1">Semester 2.1</h3>
+          <ul class="home-grid">
+            <li class="home-item">
+              <h4 class="home-name">Data Structures</h4>
+              <p class="home-code">CSE 2104</p>
+              <p class="home-links">
+                <a class="home-btn" href="https://github.com/ARDhruvo/Data-Structures-Lab">Lab Codes</a>
+                <a class="home-btn" href="https://github.com/ARDhruvo/Data-Structures-Lab-Offline-Assignments">Offlines</a>
+              </p>
+            </li>
+          </ul>
+          <!-- labs-list:end -->
+        </div>
       </section>
     </main>
   </body>

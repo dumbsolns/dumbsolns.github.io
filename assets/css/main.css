@@ -799,7 +799,8 @@ body.home .home-semester {
 }
 
 body.home .home-intro + .home-semester,
-body.home .notes-picker > .home-semester:first-child {
+body.home .notes-picker > .home-semester:first-child,
+body.home .labs-list > .home-semester:first-child {
     margin-top: 0;
 }
 
