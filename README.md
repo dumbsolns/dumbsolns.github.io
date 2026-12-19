@@ -3,7 +3,7 @@
 Class notes, course overviews and lab resources for CSE courses, published as a static website:
 **https://dumbsolns.github.io/**
 
-The home page has three parts:
+The home page has three parts, with links to them in a row under its title (on phones, in a side menu that opens from the button at the top left):
 
 - **Class Notes**: the class notes as PDFs, by semester. They open in the site's own PDF reader, the Library (`reader.html`). Each one can also be downloaded (the original PDF), and so can a semester's notes or all of them: as one zip file on a computer, one file after another on a phone or tablet.
 - **Claude Overviews**: course pages written with Claude: summaries, solve sheets and topic pages for semester 4.1, full guides and short notes for semester 3.2.
@@ -23,9 +23,9 @@ The site is plain HTML, CSS and JavaScript. GitHub Pages serves the files as the
 | `courses/<semester>/<course>/` | the Claude overview pages |
 | `archive/cse2103/` | the CSE 2103 (Data Structures Codes) pages, and their data in `questions.json` |
 | `assets/css/` | `main.css` (home page, Book List, markdown index, CSE 2103 and 404 pages), `reader.css`, `study-4.1.css`, `study-3.2.css` |
-| `assets/js/` | `theme.js` (the theme and look switches, and the one-row top bar of the 4.1 pages on phones), `library.js` (the notes picker on the home page, with its Download buttons), `zip.js` (makes the zip file of "Download all notes" and "Download x.y notes" in the browser) |
+| `assets/js/` | `theme.js` (the theme and look switches, and the one-row top bar of the 4.1 pages on phones), `library.js` (the notes picker on the home page, with its Download buttons), `zip.js` (makes the zip file of "Download all notes" and "Download x.y notes" in the browser), `home-nav.js` (the home page's section links: a side drawer on phones) |
 | `assets/data/` | `pdfs.json` (the notes, with their sizes), `extras.json` (other pages listed with the notes) |
-| `assets/img/` | the drawings: the Library's loading picture and the 404 page's picture (see Drawings below) |
+| `assets/img/` | the drawings, once they exist: the Library's loading picture and the 404 page's picture (see Drawings below) |
 | `tools/` | the scripts described below |
 | `extra/`, `thesis/` | pages not linked from the home page: Book List, the markdown index, thesis notes and older pages |
 | `pages/`, `CSE2103/` | redirect pages: old addresses that send visitors on to the new ones |
@@ -56,6 +56,16 @@ The CSE 2103 pages are built from `archive/cse2103/questions.json`, so edit that
 - Fill in its questions in `questions.json` (copy an existing question), then run `python3 tools/build-cse2103.py`.
 - `python3 tools/build-cse2103.py --check` only reports what would change.
 
+## Adding a page
+
+Copy a page like the new one, one that visitors can reach from the home page (the others lack some of the lines below), and put the copy in a folder just as deep, so its paths to `assets/` still work. In its `<head>`, rewrite these for the new page and leave the rest as it is:
+
+- `<title>` and `og:title`: its title;
+- `<meta name="description">` and `og:description`: a sentence or two about it, shown in search results and on the card a chat shows for a link to it;
+- `og:url`: its full address, starting with `https://dumbsolns.github.io/`.
+
+Then link it from a page visitors can reach, and run `python3 tools/make-sitemap.py` (see Search engines). A new part of the home page also needs its link in the row under the title (the `<nav class="home-nav">` in `index.html`), which phones show as the side menu.
+
 ## Theme and look
 
 Every page except four has a System / Light / Dark switch: the two in `thesis/`, and the IPE working papers and the Pattern RL guide (in `courses/4_1/ipe/extra/` and `courses/4_1/pattern/extra/`), which keep their own look. The home page, the CSE 2103 pages, Book List, the markdown index and the 404 page also have a Legacy / Modern switch: Legacy is the site's original look, Modern the newer one with cards. Visitors' choices are kept in their browser.
@@ -67,6 +77,8 @@ A new page gets the switches from three things, all to copy from an existing pag
 - for a page with both looks, `data-look="legacy"` on `<html>` (`main.css` holds the two looks).
 
 The top of `assets/js/theme.js` explains the details.
+
+Changing the theme or the look fades the new look in over the old one (0.3 s), and going from one page to another fades the old page out and then the new one in. Both come from the block headed "Page transitions" in `main.css`, `study-3.2.css` and `study-4.1.css`. It has to stay the same in all three: a page loads only its own stylesheet, and the fade between two pages only runs when both ask for it. Browsers without support, and devices set to reduce motion, skip the fades; the four pages named above, which keep their own look, have neither.
 
 ## Drawings
 
