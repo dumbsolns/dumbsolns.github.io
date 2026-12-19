@@ -29,12 +29,20 @@
    link at all is hidden, and a button needs both its words and its link.
 
    Projects: Semester, Lab Code, Lab Name, Project Title, Github Link. A project shows once it has
-   a title and a link. While none has, the Projects card and its section link stay hidden. */
+   a title and a link. While none has, the Projects card and its section link stay hidden.
+
+   Announcement Board: Date, Announcement. The bar under the title (#announcements) shows the
+   last 5 rows that have words, the newest (the lowest row) first, each with its date as written
+   in the sheet, or "No announcements right now". It follows its tab like the lists, but
+   index.html ships the bar hidden and empty: this script shows it, at once from the copy this
+   browser kept ("sheet:announcements"), or on a first visit with a placeholder until the tab
+   answers (if the tab can't be read then, the bar goes). So there is no bar without JavaScript. */
 (function () {
   "use strict";
   var LINKS = {
     labs: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSkJVDhwGteIaU4FnQwbQabz1LDUjvGKgk9vFfA_XwfAvSS2PGVIqQFJx4U3nlWgKfiXrkaDPJg8PXe/pub?gid=0&single=true&output=csv",
-    projects: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSkJVDhwGteIaU4FnQwbQabz1LDUjvGKgk9vFfA_XwfAvSS2PGVIqQFJx4U3nlWgKfiXrkaDPJg8PXe/pub?gid=1763361364&single=true&output=csv"
+    projects: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSkJVDhwGteIaU4FnQwbQabz1LDUjvGKgk9vFfA_XwfAvSS2PGVIqQFJx4U3nlWgKfiXrkaDPJg8PXe/pub?gid=1763361364&single=true&output=csv",
+    announcements: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSkJVDhwGteIaU4FnQwbQabz1LDUjvGKgk9vFfA_XwfAvSS2PGVIqQFJx4U3nlWgKfiXrkaDPJg8PXe/pub?gid=1576096278&single=true&output=csv"
   };
   var WAIT = 15000; /* ms before a slow sheet is given up */
   var BOM = String.fromCharCode(0xfeff);
@@ -43,6 +51,9 @@
   var SPACES = /[\x00-\x20\x7f\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+/g;
   var LINK = /^https:\/\/[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*(:[0-9]+)?([\/?#][^\x00-\x20\x7f"<>]*)?$/;
   var DOT = " \u00b7 "; /* between a project's lab and its code */
+  var LAST = 5; /* the announcements in the bar: the last rows of the tab that have words */
+  var NONE = "No announcements right now";
+  var DATE_SHAPE = "\u2007\u2007\u2007\u2007\u2007\u2007\u2007\u2007\u2007\u2007"; /* the placeholder's date: a date's width */
 
   if (!window.fetch || !window.JSON) return;
 
@@ -177,6 +188,21 @@
     return flat(grouped(projects));
   }
 
+  /* Announcement Board rows -> the last LAST announcements with words, the newest (the lowest
+     row) first: [{date, text}] (none yet: []), or null when there is no Announcement column */
+  function readAnnouncements(rows) {
+    if (!rows.length) return null;
+    var cols = columns(rows), cText = cols.at("announcement"), cDate = cols.at("date");
+    if (cText < 0) return null;
+    var out = [];
+    rows.slice(1).forEach(function (r) {
+      var get = function (i) { return i >= 0 ? clean(r[i]) : ""; };
+      var a = { date: get(cDate), text: get(cText) };
+      if (a.text) out.push(a);
+    });
+    return out.slice(-LAST).reverse();
+  }
+
   /* a list on the page -> its items: the semester headings and the cards under them */
   function fromPage(box, item) {
     var items = [], semester = "";
@@ -222,6 +248,12 @@
              title: clean(a.textContent), link: a.getAttribute("href") };
   }
 
+  /* the bar as index.html ships it: hidden and empty, nothing shown yet (so whatever the tab or
+     the kept copy has, even no announcement, is drawn) */
+  function announcementsFromPage() {
+    return null;
+  }
+
   /* kept copies, checked again like the tab (they come from storage), or null */
   function checkedLabs(list) {
     if (!Array.isArray(list)) return null;
@@ -247,6 +279,17 @@
       if (one.title && one.link) projects.push(one);
     });
     return flat(grouped(projects));
+  }
+
+  function checkedAnnouncements(list) {
+    if (!Array.isArray(list)) return null;
+    var out = [];
+    list.forEach(function (a) {
+      if (!a || typeof a !== "object") return;
+      var one = { date: clean(a.date), text: clean(a.text) };
+      if (one.text) out.push(one);
+    });
+    return out.slice(0, LAST);
   }
 
   /* the semester headings and a grid of cards for each, in place of what the box held */
@@ -302,6 +345,72 @@
     return li;
   }
 
+  /* change() changes the bar. When the bar is above the part of the page in view (the visitor
+     scrolled past it, or opened a section link), that part stays where it was: Chrome and
+     Firefox keep it there themselves (scroll anchoring: then nothing is left to move), Safari
+     doesn't. Measured on <main>, the first thing under the bar that is always in the page (on
+     phones the section links are a drawer). Not while the page is still loading: then the
+     browser is still taking the visitor to the section link itself. The home page doesn't
+     scroll smoothly, so the correction is instant. */
+  function steady(change) {
+    var main = document.readyState === "complete" ? document.querySelector("main") : null;
+    var before = main ? main.getBoundingClientRect().top : 0;
+    change();
+    var moved = main ? main.getBoundingClientRect().top - before : 0;
+    if (before < 0 && moved) window.scrollBy(0, moved);
+  }
+
+  /* the bar's announcements, in place of what it held: the date (if any), then the words; or
+     the line that says there is none. The list takes the keyboard (to scroll it) only while it
+     has announcements */
+  function drawAnnouncements(box, items) {
+    var bar = document.getElementById("announcements");
+    steady(function () {
+      var frag = document.createDocumentFragment();
+      items.forEach(function (a) {
+        var li = el("li", "announce-item");
+        if (a.date) li.appendChild(el("span", "announce-date", a.date));
+        li.appendChild(el("span", "announce-text", a.text));
+        frag.appendChild(li);
+      });
+      if (!items.length) frag.appendChild(el("li", "announce-item announce-none", NONE));
+      box.textContent = "";
+      box.appendChild(frag);
+      box.removeAttribute("aria-busy");
+      if (items.length) box.setAttribute("tabindex", "0");
+      else box.removeAttribute("tabindex");
+      if (bar) bar.hidden = false;
+    });
+  }
+
+  /* a first visit (no kept copy): the bar with a placeholder until the tab answers, two
+     announcements' shapes (hidden from screen readers; the list says it is busy) */
+  function announcementsWaiting(box) {
+    var bar = document.getElementById("announcements");
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 2; i++) {
+      var li = el("li", "announce-item announce-skeleton");
+      li.setAttribute("aria-hidden", "true");
+      li.appendChild(el("span", "announce-date", DATE_SHAPE));
+      li.appendChild(el("span", "announce-text", "Loading"));
+      frag.appendChild(li);
+    }
+    box.textContent = "";
+    box.appendChild(frag);
+    box.setAttribute("aria-busy", "true");
+    if (bar) bar.hidden = false;
+  }
+
+  /* the tab couldn't be read and nothing but the placeholder was shown: no bar */
+  function announcementsUnanswered(box) {
+    var bar = document.getElementById("announcements");
+    steady(function () {
+      box.textContent = "";
+      box.removeAttribute("aria-busy");
+      if (bar) bar.hidden = true;
+    });
+  }
+
   /* the Projects card and its section link show only while there is a project */
   function projectsShown(any) {
     var card = document.getElementById("projects"), link = document.querySelector('#home-nav a[href="#projects"]');
@@ -311,17 +420,18 @@
     if (any && !was && card && location.hash === "#projects") card.scrollIntoView();
   }
 
-  /* one list that follows a tab */
+  /* one list (or the announcement bar) that follows a tab */
   function follow(list) {
     var box = document.getElementById(list.box);
     if (!box) return;
-    var shipped = JSON.stringify(fromPage(box, list.fromPage));
+    var shipped = JSON.stringify(list.onPage ? list.onPage(box) : fromPage(box, list.fromPage));
     var shown = shipped;
 
     function show(items, source) {
       var sig = JSON.stringify(items);
       if (sig === shown) return;
-      draw(box, items, list.card);
+      if (list.draw) list.draw(box, items);
+      else draw(box, items, list.card);
       if (list.drawn) list.drawn(items);
       shown = sig;
       box.setAttribute("data-source", source);
@@ -332,6 +442,7 @@
       var keptItems = kept && kept.shipped === shipped ? list.checked(kept[list.name]) : null;
       if (keptItems) show(keptItems, "kept");
     } catch (e) { /* no storage, or a broken copy: the page's list stays */ }
+    if (!keptItems && list.waiting) list.waiting(box);
 
     var stop = window.AbortController ? new AbortController() : null;
     var timer = stop ? setTimeout(function () { stop.abort(); }, WAIT) : 0;
@@ -352,6 +463,7 @@
       })
       .catch(function (e) {
         if (window.console) console.warn("sheet.js: the " + list.what + " stays as it is (" + (e && e.message) + ")");
+        if (shown === shipped && list.unanswered) list.unanswered(box);
       })
       .then(function () {
         clearTimeout(timer);
@@ -364,4 +476,8 @@
   follow({ name: "projects", what: "project list", box: "projects-list", key: "sheet:projects", link: LINKS.projects,
            read: readProjects, fromPage: projectFromPage, checked: checkedProjects, card: projectCard,
            drawn: function (items) { projectsShown(items.length > 0); } });
+  follow({ name: "announcements", what: "announcement bar", box: "announcements-list", key: "sheet:announcements",
+           link: LINKS.announcements, read: readAnnouncements, onPage: announcementsFromPage,
+           checked: checkedAnnouncements, draw: drawAnnouncements, waiting: announcementsWaiting,
+           unanswered: announcementsUnanswered });
 })();

@@ -617,10 +617,12 @@ body.home .home-nav a:visited {
     text-decoration: none;
 }
 
-/* Lab Projects (the link and the card) while the sheet has no project with a link: the drawer's
-   links and the cards set their own display, so the hidden attribute needs this */
+/* Lab Projects (the link and the card) while the sheet has no project with a link, and the
+   announcement bar until sheet.js shows it: the drawer's links, the cards and the bar set their
+   own display, so the hidden attribute needs this */
 body.home .home-nav a[hidden],
-body.home .home-card[hidden] {
+body.home .home-card[hidden],
+body.home .home-announce[hidden] {
     display: none !important;
 }
 
@@ -757,6 +759,133 @@ body.home .home-nav-back {
     html.has-drawer body.home .home-nav-back,
     html.has-drawer body.home .home-nav-back.is-open {
         transition: none;
+    }
+}
+
+/* the announcement bar (index.html, section.home-announce, between the title and the section
+   links): the sheet's last announcements, newest first, side by side, or "No announcements right
+   now". When they don't fit, the list scrolls sideways; it never moves by itself. sheet.js fills
+   it and shows it (until then it is hidden: see [hidden] above). On a first visit it holds a
+   placeholder until the tab answers, as high as one line of announcements */
+body.home .home-announce {
+    display: flex;
+    align-items: baseline; /* the label on the line of the (first) announcement */
+    gap: 14px;
+    max-width: 1040px;
+    margin: -14px auto 32px; /* 20px under the title, 18px above the section links (their -14px) */
+    padding: 8px 8px 2px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+}
+
+body.home .announce-label {
+    flex: none;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 17px;
+    text-transform: uppercase;
+}
+
+/* 6px under the announcements, then the scrollbar (a thin one, in the page's colours) */
+body.home .announce-list {
+    display: flex;
+    flex: 1 1 auto;
+    gap: 8px;
+    min-width: 0;
+    padding: 0 0 6px;
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x proximity;
+    scrollbar-color: var(--line) transparent;
+    scrollbar-width: thin;
+}
+
+body.home .announce-list:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* one announcement: the date, then the words, which wrap under it (line heights in whole
+   pixels, so the cards under the bar stay on whole pixels too) */
+body.home .announce-item {
+    flex: none;
+    max-width: min(46ch, 85%);
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: var(--bg);
+    font-size: 14px;
+    line-height: 20px;
+    scroll-snap-align: start;
+}
+
+body.home .announce-date {
+    margin-right: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+body.home .announce-text {
+    color: var(--text);
+}
+
+/* no announcement: one quiet line */
+body.home .announce-none {
+    max-width: none;
+    padding-right: 0;
+    padding-left: 0;
+    background: none;
+    color: var(--muted);
+}
+
+/* the placeholder: two announcements' shapes, the size of real ones (their words are hidden) */
+body.home .announce-skeleton {
+    user-select: none;
+}
+
+body.home .announce-skeleton .announce-date,
+body.home .announce-skeleton .announce-text {
+    border-radius: 6px;
+    background: var(--line);
+    color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    body.home .announce-skeleton {
+        animation: announce-wait 1.4s ease-in-out infinite;
+    }
+}
+
+@keyframes announce-wait {
+    50% {
+        opacity: 0.45;
+    }
+}
+
+/* phones: the section links are a drawer (out of the page), so the cards come next */
+@media (max-width: 720px) {
+    html.has-drawer body.home .home-announce {
+        margin-bottom: 24px;
+    }
+}
+
+/* small phones: the label above the announcements; one shape in the placeholder (two would
+   not fit side by side, and the list would get a scrollbar that "No announcements" hasn't) */
+@media (max-width: 560px) {
+    body.home .home-announce {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        margin-top: -6px; /* the title's padding is 24px here: 18px under it */
+        padding: 10px 8px 4px 14px;
+    }
+
+    body.home .announce-skeleton + .announce-skeleton {
+        display: none;
     }
 }
 
@@ -1425,6 +1554,65 @@ html[data-look="legacy"] body.home .home-nav a:hover {
         border: 0;
         font-size: 26px;
     }
+}
+
+/* the announcement bar: plain words like the rest of the old page, the label above them */
+html[data-look="legacy"] body.home .home-announce {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    max-width: 1100px;
+    margin: -14px auto 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    text-align: center;
+}
+
+html[data-look="legacy"] body.home .announce-label {
+    color: var(--text);
+    font-size: 22px;
+    letter-spacing: 0;
+    line-height: 28px;
+    text-transform: none;
+}
+
+html[data-look="legacy"] body.home .announce-list {
+    gap: 0;
+}
+
+html[data-look="legacy"] body.home .announce-item {
+    padding: 2px 18px;
+    border-radius: 0;
+    background: none;
+    font-size: 18px;
+    line-height: 25px;
+    text-align: left;
+}
+
+html[data-look="legacy"] body.home .announce-item + .announce-item {
+    border-left: 1px solid var(--line);
+}
+
+/* the announcements centred while they fit; when they don't, the list starts at its left edge
+   (with justify-content: center the first one would be cut off) */
+html[data-look="legacy"] body.home .announce-item:first-child {
+    margin-left: auto;
+}
+
+html[data-look="legacy"] body.home .announce-item:last-child {
+    margin-right: auto;
+}
+
+html[data-look="legacy"] body.home .announce-date {
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+html[data-look="legacy"] body.home .announce-none {
+    padding: 2px 0;
 }
 
 html[data-look="legacy"] body.home .home-main {

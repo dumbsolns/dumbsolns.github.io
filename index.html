@@ -29,6 +29,16 @@
       <h1 class="headTitle">Dumb Solutions</h1>
     </header>
 
+    <!-- Announcements: the last 5 rows of the sheet's Announcement Board tab, newest first (or
+         "No announcements right now"). assets/js/sheet.js fills this bar and shows it: on later
+         visits at once, from the copy the browser kept; on a first visit with a placeholder until
+         the tab answers. Without JavaScript there is no bar. index.html ships none: edit the
+         sheet, not this. -->
+    <section class="home-announce" id="announcements" aria-labelledby="announcements-h" hidden>
+      <h2 class="announce-label" id="announcements-h">Announcements</h2>
+      <ul class="announce-list" id="announcements-list" aria-labelledby="announcements-h"></ul>
+    </section>
+
     <!-- The sections: a row under the title on computers and tablets. On phones
          assets/js/home-nav.js makes it a side drawer, opened by the menu button it adds at the
          left of the top row. Without JavaScript phones get the row too. Lab Projects shows only
@@ -333,7 +343,7 @@
           <h3 class="home-semester" data-semester="2.2">Semester 2.2</h3>
           <ul class="home-grid">
             <li class="home-item">
-              <h4 class="home-name"><a href="https://github.com/ARDhruvo/Partigiano">Partigano</a></h4>
+              <h4 class="home-name"><a href="https://github.com/ARDhruvo/Partigiano">Partigiano</a></h4>
               <p class="home-code"><span class="project-lab">Software Development Lab 3</span> &middot; <span class="project-code">CSE 2200</span></p>
             </li>
           </ul>
