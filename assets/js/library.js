@@ -31,6 +31,14 @@
    because the zip would be made in the phone's memory. The guess is in isPhone(); the small
    print under each button offers the other way, for that click only.
 
+   Each card shows how many times its note was downloaded ("12 downloads": in the Modern look after
+   the course code, in the Legacy look after "(download)"), once sheet.js has read the counts from
+   the sheet's Counter tab: window.siteCounts, then the "sheet:counts" event (nothing while a note
+   has none). sheet.js also counts the downloads, on the site itself: a click on a note's Download
+   or "(download)" it sees for itself; the notes of "Download x.y notes" and "Download all notes"
+   this script hands it as one "sheet:downloads" event, once the zip file is saved or the downloads
+   have started (those started before Stop), and its own hidden links are marked data-no-count.
+
    Everything is put in the page with textContent, never as HTML. */
 (function () {
   "use strict";
@@ -193,6 +201,26 @@
     return a;
   }
 
+  /* "12 downloads" for a note, from the counts sheet.js read (window.siteCounts), or "" (none yet,
+     or no counts) */
+  function countText(file) {
+    var c = window.siteCounts, n = 0;
+    try {
+      n = c && typeof c.downloads === "function" ? c.downloads(noteHref(file)) : 0;
+    } catch (err) {
+      n = 0;
+    }
+    if (typeof n !== "number" || !isFinite(n) || n < 1) return "";
+    n = Math.floor(n);
+    return n.toLocaleString("en-US") + "\u00a0" + (n === 1 ? "download" : "downloads");
+  }
+
+  function countNode(file) {
+    var node = el("span", "note-count", countText(file));
+    node.setAttribute("data-file", file);
+    return node;
+  }
+
   function card(item) {
     var e = item.e;
     var code = codeOf(e);
@@ -206,7 +234,15 @@
     var title = el("strong", null, e.title);
     title.id = id;
     box.appendChild(title);
-    if (code) box.appendChild(el("span", null, code));
+    if (item.kind === "pdf" && code) {
+      var sub = el("span", null, code);
+      sub.appendChild(countNode(e.file));
+      box.appendChild(sub);
+    } else if (item.kind === "pdf") {
+      box.appendChild(countNode(e.file));
+    } else if (code) {
+      box.appendChild(el("span", null, code));
+    }
     var actions = el("div", "note-actions");
     var open = el("a", "note-open", item.kind === "extra" ? "Open the code list" : "Open in library");
     open.href = href;
@@ -238,6 +274,7 @@
       var dll = downloadLink(e, "note-dl-legacy", "(download)");
       dll.setAttribute("aria-label", "Download " + e.title + (sizeOf(e) ? ", " + mb(sizeOf(e)) : ""));
       line.appendChild(dll);
+      line.appendChild(countNode(e.file));
     }
     li.appendChild(line);
     return li;
@@ -295,6 +332,7 @@
     a.href = href;
     a.setAttribute("download", name);
     a.hidden = true;
+    a.setAttribute("data-no-count", ""); /* counted with the rest of its download (end) */
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -374,7 +412,8 @@
     var list = notesOf(key);
     if (job || !list.length) return;
     after[key] = "";
-    job = { key: key, way: way, list: list, size: total(list), got: 0, at: 0, stopped: false, ctl: null };
+    job = { key: key, way: way, list: list, size: total(list), got: 0, at: 0, stopped: false, ctl: null,
+            saved: [] };
     live(way === "zip" ? "Getting " + list.length + " notes for one zip file" : "Starting " + list.length + " downloads");
     paintAll();
     var run = way === "zip" ? zip(job) : oneByOne(job);
@@ -387,7 +426,21 @@
     });
   }
 
+  /* the notes a download of several has saved or started, to sheet.js: it counts them (on the site
+     itself) in one go */
+  function counted(j) {
+    if (!j || !j.saved.length) return;
+    try {
+      document.dispatchEvent(new CustomEvent("sheet:downloads", { detail: j.saved.map(function (href) {
+        return new URL(href, document.baseURI).href;
+      }) }));
+    } catch (err) {
+      /* an old browser: not counted */
+    }
+  }
+
   function end(key, message) {
+    counted(job);
     job = null;
     after[key] = message;
     live(message);
@@ -418,6 +471,7 @@
       if (j.stopped) throw new Error("stopped");
       var href = URL.createObjectURL(blob);
       save(href, zipName(j.key));
+      j.saved = files.map(function (f) { return f.url; });
       /* the browser reads the file from memory while it saves it: let it go a minute later */
       setTimeout(function () { URL.revokeObjectURL(href); }, 60000);
       return "Done: " + zipName(j.key) + ", " + mb(blob.size) + ".";
@@ -442,6 +496,7 @@
         j.at = i;
         paintAll();
         save(noteHref(j.list[i].e.file), saveName(j.list[i].e));
+        j.saved.push(noteHref(j.list[i].e.file));
         i += 1;
         setTimeout(next, i === j.list.length ? 0 : GAP);
       })();
@@ -517,6 +572,13 @@
     host.classList.add("is-ready");
     shown = key;
   }
+
+  /* new counts from sheet.js: the cards on screen take them */
+  document.addEventListener("sheet:counts", function () {
+    Array.prototype.forEach.call(host.querySelectorAll(".note-count[data-file]"), function (node) {
+      node.textContent = countText(node.getAttribute("data-file"));
+    });
+  });
 
   var page = { list: [], extras: [] };
   try {

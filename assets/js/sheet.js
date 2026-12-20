@@ -1,9 +1,10 @@
 /* sheet.js: the parts of the site that use the Google Sheet (issue #18): on the home page, the
-   lists, the announcement bar and the message box; on the course pages and in the reader, "Report
-   a problem". theme.js loads this file on every page that has theme.js (the home page has its own
-   <script> for it). The sheet's public tabs are read through their "Publish to web" CSV links
-   (LINKS below), on the home page only. The only things sent are a visitor's message (the message
-   box) and a report (Report a problem), both at the end of this file.
+   lists, the announcement bar, the message box and the counts; on the course pages and in the
+   reader, "Report a problem"; on every page, the counter. theme.js loads this file on every page
+   that has theme.js (the home page has its own <script> for it). The sheet's public tabs are read
+   through their "Publish to web" CSV links (LINKS below), on the home page only. The only things
+   sent are a visitor's message (the message box), a report (Report a problem), and, on the site
+   itself, visits and downloads (the counter), all at the end of this file.
 
    Two lists follow a tab: Lab Resources (#labs-list, the LabTable tab) and Projects
    (#projects-list, the Projects tab). index.html ships each list, written there by
@@ -55,13 +56,36 @@
    is sent like a message, as {"kind": "report", "page": the page's address on the site (in the
    reader, the open note and the page in view), "text", "contact", "trap", "waited"}; the script
    writes it into the Reports tab and emails it at once. Without JavaScript there is no line and
-   no button: sending needs it. */
+   no button: sending needs it.
+
+   The counter: only on the site itself (HOST; not from the disk, a local server or a test server),
+   visits and downloads go to the script, which writes one row each into the Events tab (its
+   Counter tab adds them up). A visit: once per page per visit (sessionStorage "sheet:visit:" + the
+   page: seen again in the same tab, a page is not counted again), once the page has loaded and is
+   shown. The page is its address on the site without the query and the hash (folder/ is
+   folder/index.html; the reader is reader.html whatever note it shows; the 404 page is 404.html
+   whatever address it is at). A download: a click on any link that downloads a PDF from notes/ (a
+   note's Download and "(download)" on the home page, Download in the reader). library.js hands
+   over the notes of "Download x.y notes" and "Download all notes" as one "sheet:downloads" event
+   (once the zip file is saved, or the downloads have started: those started before Stop), and
+   marks its own hidden links data-no-count, so they are not counted twice. They go as {"kind":
+   "events", "events": [{"kind": "visit", "item": "index.html"}, {"kind": "download", "item":
+   "notes/2_1/ds.pdf", "semester": "2.1"}]} (the semester from the note's folder), at most
+   EVENTS_MAX to a request, in the background: no cookies, no answer waited for or shown, and
+   leaving the page does not stop it (keepalive). Nothing about the visitor is in them.
+   The counts, on the home page: the Counter tab's "Visit" (row 2: the home page's visits) goes over
+   the words under the title (#home-visits), and each note's downloads (the list
+   under the cells "Note" and "Downloads") on its card: library.js draws those, from
+   window.siteCounts and the "sheet:counts" event. The counts read last are kept (localStorage
+   "sheet:counter") and shown at once on the next visit, then the tab's. A count of 0 shows
+   nothing. */
 (function () {
   "use strict";
   var LINKS = {
     labs: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSkJVDhwGteIaU4FnQwbQabz1LDUjvGKgk9vFfA_XwfAvSS2PGVIqQFJx4U3nlWgKfiXrkaDPJg8PXe/pub?gid=0&single=true&output=csv",
     projects: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSkJVDhwGteIaU4FnQwbQabz1LDUjvGKgk9vFfA_XwfAvSS2PGVIqQFJx4U3nlWgKfiXrkaDPJg8PXe/pub?gid=1763361364&single=true&output=csv",
     announcements: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSkJVDhwGteIaU4FnQwbQabz1LDUjvGKgk9vFfA_XwfAvSS2PGVIqQFJx4U3nlWgKfiXrkaDPJg8PXe/pub?gid=1576096278&single=true&output=csv",
+    counter: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSkJVDhwGteIaU4FnQwbQabz1LDUjvGKgk9vFfA_XwfAvSS2PGVIqQFJx4U3nlWgKfiXrkaDPJg8PXe/pub?gid=691658138&single=true&output=csv",
     script: "https://script.google.com/macros/s/AKfycbwO6aEmixTBLI1A4vxq9tDSVj_lGUFcQWuOfNmdnbIc8U8L6TSBmlOUEVq218aHsj2l/exec"
   };
   var WAIT = 15000; /* ms before a slow sheet is given up */
@@ -100,6 +124,10 @@
     failed: "It could not be sent: please try again later. What you wrote is still here."
   };
   var PAGE_MAX = 300; /* the script's limit for a report's page */
+  var HOST = "dumbsolns.github.io"; /* the counter counts only here */
+  var ITEM = /^[A-Za-z0-9][A-Za-z0-9._~\/%-]*$/; /* a page or a note, as the script takes it */
+  var ITEM_MAX = 300; /* the script's limit for a page or a note */
+  var EVENTS_MAX = 50; /* the script's limit for the events of one request */
   /* this file's address is ROOT + "assets/js/sheet.js": ROOT is the site's root, on GitHub Pages,
      a local server or the disk */
   var SELF = document.currentScript;
@@ -108,6 +136,7 @@
     return m ? m[1] : "";
   })();
   var START = Date.now();
+  var LIVE = location.hostname === HOST;
 
   if (!window.fetch || !window.JSON) return;
 
@@ -725,6 +754,176 @@
     document.documentElement.classList.add("has-report");
   }
 
+  /* ---- the counter, and the counts (see the top of this file) ---- */
+
+  /* a page or a file of this site as the script takes it (an "item"): its path from the root (a
+     folder is its index.html), without the query and the hash, in letters, digits and ._~/%-, at
+     most ITEM_MAX characters; or "" (not this site, or too long) */
+  function itemOf(href) {
+    if (!ROOT || typeof href !== "string" || href.indexOf(ROOT) !== 0) return "";
+    var path = href.slice(ROOT.length).split(/[?#]/)[0];
+    if (!path || path.charAt(path.length - 1) === "/") path += "index.html";
+    path = encoded(path, /[^A-Za-z0-9._~\/%-]/g);
+    return path.length <= ITEM_MAX && ITEM.test(path) ? path : "";
+  }
+
+  /* the download of a note: a PDF under notes/ (its semester from its folder: notes/4_1/ is 4.1),
+     or null */
+  function noteEvent(href) {
+    var item = itemOf(href), sem = /^notes\/([0-9])_([0-9])\//.exec(item);
+    if (!/^notes\/.+\.pdf$/i.test(item)) return null;
+    return sem ? { kind: "download", item: item, semester: sem[1] + "." + sem[2] } : { kind: "download", item: item };
+  }
+
+  /* events to the script: JSON in plain-text POSTs (no preflight, no cookies), EVENTS_MAX to a
+     request, in the background: no answer is waited for or shown, and leaving the page does not
+     stop it (keepalive). Only on the site itself. */
+  function countEvents(events) {
+    if (!LIVE || !LINKS.script) return;
+    for (var i = 0; i < events.length; i += EVENTS_MAX) {
+      try {
+        fetch(LINKS.script, { method: "POST", credentials: "omit", keepalive: true,
+                              headers: { "Content-Type": "text/plain;charset=utf-8" },
+                              body: JSON.stringify({ kind: "events", events: events.slice(i, i + EVENTS_MAX) }) })
+          .catch(function () { /* not counted: nothing to tell the visitor */ });
+      } catch (e) { /* not counted */ }
+    }
+  }
+
+  /* this page's visit: once per visit (the same tab), and only once the page is shown (a browser
+     may load a page ahead, unseen: "prerendering") */
+  function visit() {
+    if (document.prerendering) {
+      document.addEventListener("prerenderingchange", visit, { once: true });
+      return;
+    }
+    var item = document.body.classList.contains("not-found") ? "404.html" : itemOf(location.href);
+    if (!item) return;
+    try {
+      if (sessionStorage.getItem("sheet:visit:" + item)) return;
+      sessionStorage.setItem("sheet:visit:" + item, "1");
+    } catch (e) { /* no storage: each load counts */ }
+    countEvents([{ kind: "visit", item: item }]);
+  }
+
+  /* the counter, on the site itself: the visit once the page has loaded; a click on a link that
+     downloads a note (library.js's own links, marked data-no-count, come as one "sheet:downloads"
+     event instead) */
+  function counter() {
+    if (!LIVE || !LINKS.script || !ROOT) return;
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[download][href]") : null;
+      if (!a || e.defaultPrevented || a.hasAttribute("data-no-count")) return;
+      var ev = noteEvent(a.href);
+      if (ev) countEvents([ev]);
+    });
+    document.addEventListener("sheet:downloads", function (e) {
+      var list = Array.isArray(e.detail) ? e.detail : [];
+      countEvents(list.map(noteEvent).filter(function (ev) { return ev; }));
+    });
+    function soon() { setTimeout(visit, 0); }
+    if (document.readyState === "complete") soon();
+    else window.addEventListener("load", soon);
+  }
+
+  /* a number in the Counter tab: a whole number (Google may write 1,234), or -1 */
+  function whole(s) {
+    s = clean(s).replace(/,/g, "");
+    return /^[0-9]{1,12}$/.test(s) ? parseInt(s, 10) : -1;
+  }
+
+  /* the Counter tab -> { visits: the home page's visits (row 2, under "Visit"), notes: [[note,
+     downloads], ...] (the list under the cells "Note" and "Downloads", each note as the counter
+     sent it: notes/4_1/IM.pdf) }; or null when it has neither */
+  function readCounter(rows) {
+    if (!rows.length) return null;
+    var head = rows[0].map(norm), at = head.indexOf("visit") >= 0 ? head.indexOf("visit") : head.indexOf("visits");
+    var visits = at >= 0 && rows.length > 1 ? whole(rows[1][at]) : -1, notes = null;
+    for (var r = 1; r < rows.length && !notes; r++) {
+      for (var c = 0; c + 1 < rows[r].length && !notes; c++) {
+        if (norm(rows[r][c]) !== "note" || norm(rows[r][c + 1]) !== "downloads") continue;
+        notes = [];
+        for (var i = r + 1; i < rows.length && clean(rows[i][c]); i++) {
+          var item = clean(rows[i][c]), n = whole(rows[i][c + 1]);
+          if (item.length <= ITEM_MAX && ITEM.test(item) && n > 0) notes.push([item, n]);
+        }
+      }
+    }
+    return visits < 0 && !notes ? null : { visits: Math.max(visits, 0), notes: notes || [] };
+  }
+
+  /* the copy of the counts kept on an earlier visit, if it is usable (whole numbers, as read) */
+  function checkedCounts(c) {
+    if (!c || typeof c.visits !== "number" || !(c.visits >= 0) || c.visits % 1 || !Array.isArray(c.notes)) return null;
+    return { visits: c.visits, notes: c.notes.filter(function (p) {
+      return Array.isArray(p) && typeof p[0] === "string" && p[0].length <= ITEM_MAX && ITEM.test(p[0]) &&
+        typeof p[1] === "number" && p[1] >= 1 && p[1] % 1 === 0;
+    }) };
+  }
+
+  /* the counts on the home page: the visits over the words under the title; each
+     note's downloads through library.js (window.siteCounts, then "sheet:counts") */
+  function showCounts(c) {
+    var map = Object.create(null);
+    c.notes.forEach(function (p) { map[p[0]] = p[1]; });
+    window.siteCounts = {
+      visits: c.visits,
+      downloads: function (href) {
+        var item = "";
+        try {
+          item = itemOf(new URL(href, document.baseURI).href);
+        } catch (e) { /* not an address */ }
+        return item && map[item] ? map[item] : 0;
+      }
+    };
+    var n = document.getElementById("home-visits-n");
+    if (n) n.textContent = c.visits > 0 ? c.visits.toLocaleString("en-US") + (c.visits === 1 ? " visit" : " visits") +
+      " to this page so far. " : "";
+    try {
+      document.dispatchEvent(new CustomEvent("sheet:counts"));
+    } catch (e) { /* library.js reads window.siteCounts whenever it draws the cards */ }
+  }
+
+  /* the home page's counts: at once the copy kept on an earlier visit, then the Counter tab; a
+     tab that can't be read leaves what is shown */
+  function counts() {
+    var line = document.getElementById("home-visits");
+    if (!LINKS.counter || (!line && !document.getElementById("notes-picker"))) return;
+    var shown = "";
+    function show(c) {
+      var sig = JSON.stringify(c);
+      if (sig === shown) return;
+      shown = sig;
+      showCounts(c);
+    }
+    try {
+      var kept = checkedCounts(JSON.parse(localStorage.getItem("sheet:counter") || "null"));
+      if (kept) show(kept);
+    } catch (e) { /* no storage, or a broken copy */ }
+    var stop = window.AbortController ? new AbortController() : null;
+    var timer = stop ? setTimeout(function () { stop.abort(); }, WAIT) : 0;
+    fetch(LINKS.counter, { credentials: "omit", signal: stop ? stop.signal : undefined })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      })
+      .then(function (text) {
+        var c = readCounter(parseCSV(text));
+        if (!c) throw new Error("no counts in the sheet");
+        show(c);
+        try {
+          localStorage.setItem("sheet:counter", JSON.stringify(c));
+        } catch (e) { /* no storage: nothing is kept */ }
+      })
+      .catch(function (e) {
+        if (window.console) console.warn("sheet.js: the counts stay as they are (" + (e && e.message) + ")");
+      })
+      .then(function () {
+        clearTimeout(timer);
+        if (line) line.setAttribute("data-sheet", "done");
+      });
+  }
+
   /* one list (or the announcement bar) that follows a tab */
   function follow(list) {
     var box = document.getElementById(list.box);
@@ -787,4 +986,6 @@
            unanswered: announcementsUnanswered });
   messageBox();
   reportForm();
+  counts();
+  counter();
 })();

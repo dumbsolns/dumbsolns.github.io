@@ -593,6 +593,25 @@ body.home .headTitle {
     line-height: 1.15;
 }
 
+/* under the title: the home page's visits (sheet.js puts them in, from the sheet's Counter tab)
+   and what the counter counts. It goes into the title's space: 12px under the title, and the
+   title's 34px under it, so the announcement bar and the section links keep their distance */
+body.home .home-visits {
+    max-width: 1040px;
+    margin: -22px auto 34px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 18px;
+    text-align: center;
+    text-wrap: balance; /* rows of even length where the words wrap (browsers without it: as usual) */
+}
+
+/* the visits on a line of their own, its room kept until they come: nothing moves then */
+body.home .home-visits > span {
+    display: block;
+    min-height: 18px;
+}
+
 /* the section links (index.html, nav.home-nav): a row of pills under the title. On phones
    assets/js/home-nav.js makes them a side drawer (html.has-drawer, below) and adds its parts:
    the menu button in the top row, the drawer's head (Sections, close) and the backdrop. They
@@ -1137,6 +1156,16 @@ body.home .note-box > span {
     font-size: 13px;
 }
 
+/* a note's downloads after its code ("12 downloads": library.js, from the sheet's Counter tab),
+   after a dot; nothing while there are none */
+body.home .note-box > span > .note-count:not(:empty)::before {
+    content: "\00a0\00b7\0020";
+}
+
+body.home .note-box > .note-count:empty {
+    display: none;
+}
+
 body.home .note-actions {
     display: flex;
     flex-wrap: wrap;
@@ -1480,6 +1509,10 @@ body.home .visually-hidden {
     body.home .headTitle {
         padding-bottom: 24px;
     }
+
+    body.home .home-visits {
+        margin: -14px auto 24px;
+    }
 }
 
 /* ==========================================================================
@@ -1644,6 +1677,17 @@ body.codes .q-none {
 html[data-look="legacy"] body.home .headTitle {
     padding: 70px 0;
     font-size: clamp(38px, 10vw, 69px);
+}
+
+/* the line under the title: 10px under it, the title's 70px under the line */
+html[data-look="legacy"] body.home .home-visits {
+    margin: -60px auto 70px;
+    font-size: 16px;
+    line-height: 22px;
+}
+
+html[data-look="legacy"] body.home .home-visits > span {
+    min-height: 22px;
 }
 
 /* the section links: plain links, like the rest of the old page (in the phone drawer too) */
@@ -1980,6 +2024,17 @@ html[data-look="legacy"] body.home a.note-dl-legacy:visited {
 
 html[data-look="legacy"] body.home a.note-dl-legacy:hover {
     color: var(--link-hover);
+}
+
+/* a note's downloads after "(download)", after a dot (a line may break after the dot) */
+html[data-look="legacy"] body.home .note-line .note-count {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+html[data-look="legacy"] body.home .note-line .note-count:not(:empty)::before {
+    content: "\00a0\00b7\0020";
+    white-space: normal;
 }
 
 /* the two download buttons as plain links, each with its small print under it */
