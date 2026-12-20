@@ -519,7 +519,8 @@ body.reader .rd-side a[aria-current="true"] {
     display: none;
 }
 
-.rd-side .rd-theme + h2 {
+.rd-side .rd-theme + h2,
+.rd-side .rd-report-row + h2 {
     margin-top: 4px;
 }
 
@@ -541,5 +542,60 @@ body.reader .rd-side a[aria-current="true"] {
         letter-spacing: 0.06em;
         text-transform: uppercase;
         color: var(--rd-hover);
+    }
+}
+
+/* Report a problem: on wide screens the button is in the toolbar, after Download; on phones, where
+   the toolbar has no room left, it is at the top of the Library sheet, under the theme switch.
+   sheet.js has its form, and marks html.has-report once it is ready: until then the buttons keep
+   their place but don't show, so nothing moves when they do. */
+.rd-report-row {
+    display: none;
+}
+
+html:not(.has-report) .rd-report,
+html:not(.has-report) .rd-report-row {
+    visibility: hidden;
+}
+
+@media (max-width: 900px) {
+    .rd-bar > .rd-report {
+        order: 3;
+    }
+}
+
+@media (max-width: 720px) {
+    .rd-bar > .rd-report {
+        display: none;
+    }
+
+    /* as wide as the theme row above it; body.reader because of `body.reader * { margin: 0 }` (see .rd-pick) */
+    body.reader .rd-report-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 38px;
+        margin: 10px 0;
+        padding: 6px 14px;
+        border: 1px solid var(--rd-hint);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text);
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    body.reader .rd-report-row:hover,
+    body.reader .rd-report-row:focus-visible {
+        border-color: var(--rd-hover);
+        color: var(--rd-hover);
+    }
+
+    body.reader .rd-report-row:focus-visible {
+        outline: 2px solid var(--rd-hover);
+        outline-offset: 2px;
     }
 }

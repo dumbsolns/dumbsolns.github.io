@@ -1,6 +1,9 @@
-/* sheet.js: the parts of the home page that come from the Google Sheet (issue #18).
-   The sheet's public tabs are read through their "Publish to web" CSV links (LINKS below). The
-   only thing sent is a visitor's message, from the message box (at the end).
+/* sheet.js: the parts of the site that use the Google Sheet (issue #18): on the home page, the
+   lists, the announcement bar and the message box; on the course pages and in the reader, "Report
+   a problem". theme.js loads this file on every page that has theme.js (the home page has its own
+   <script> for it). The sheet's public tabs are read through their "Publish to web" CSV links
+   (LINKS below), on the home page only. The only things sent are a visitor's message (the message
+   box) and a report (Report a problem), both at the end of this file.
 
    Two lists follow a tab: Lab Resources (#labs-list, the LabTable tab) and Projects
    (#projects-list, the Projects tab). index.html ships each list, written there by
@@ -42,7 +45,17 @@
    its web app's /exec link), which writes it into the Messages tab: JSON in a plain-text POST
    (a "simple" request: no preflight, no cookies), {"kind": "message", "name", "contact",
    "message", "trap": the hidden field bots fill in, "waited": ms on the page}. The script answers
-   {"ok": true} or {"ok": false, "error": "..."} (empty, too-long, too-soon, limit, busy, ...). */
+   {"ok": true} or {"ok": false, "error": "..."} (empty, too-long, too-soon, limit, busy, ...).
+
+   Report a problem: on a course page (its address under courses/), a line at the bottom of the
+   page ("Found a mistake on this page? Report a problem"); in the reader, its Report buttons
+   (reader.html has them: in the toolbar, and in the Library sheet on phones). They open the same
+   small form, a dialog built here and styled by assets/css/report.css, which this file loads on
+   those pages only: what's wrong (required, up to 1000 characters) and a contact (optional). It
+   is sent like a message, as {"kind": "report", "page": the page's address on the site (in the
+   reader, the open note and the page in view), "text", "contact", "trap", "waited"}; the script
+   writes it into the Reports tab and emails it at once. Without JavaScript there is no line and
+   no button: sending needs it. */
 (function () {
   "use strict";
   var LINKS = {
@@ -75,6 +88,26 @@
     failed: "It could not be sent: please try again later. Your message is still here."
   };
   var SAID = { empty: 1, "too-long": 1, "too-soon": 1, limit: 1, busy: 1 };
+  /* what the report form says */
+  var SAY_REPORT = {
+    sending: "Sending\u2026",
+    sent: "Sent, thank you!",
+    empty: "Please say what is wrong first.",
+    "too-long": "That is too long: please make it shorter.",
+    "too-soon": "Please wait a few seconds, then send it again.",
+    limit: "Too many reports today: please try again tomorrow. What you wrote is still here.",
+    busy: "Busy for a moment: please try again. What you wrote is still here.",
+    failed: "It could not be sent: please try again later. What you wrote is still here."
+  };
+  var PAGE_MAX = 300; /* the script's limit for a report's page */
+  /* this file's address is ROOT + "assets/js/sheet.js": ROOT is the site's root, on GitHub Pages,
+     a local server or the disk */
+  var SELF = document.currentScript;
+  var ROOT = (function () {
+    var m = SELF && SELF.src ? /^(.*\/)assets\/js\/sheet\.js([?#].*)?$/.exec(SELF.src) : null;
+    return m ? m[1] : "";
+  })();
+  var START = Date.now();
 
   if (!window.fetch || !window.JSON) return;
 
@@ -441,10 +474,95 @@
     if (any && !was && card && location.hash === "#projects") card.scrollIntoView();
   }
 
-  /* the message box (#messages): index.html ships its form disabled; on, it sends what the
-     visitor wrote to the sheet's script and says how that went. Nothing is sent before the page
-     has been open SEND_AFTER ms (the script takes no message quicker than 3 s: the wait shows as
-     "Sending"). The words stay in the box until the script says it has them */
+  /* ms since the page began to load */
+  function onPage() {
+    return window.performance && performance.now ? performance.now() : Date.now() - START;
+  }
+
+  /* one request to the sheet's script (LINKS.script, its web app's /exec link): data as JSON in a
+     plain-text POST (a "simple" request: no preflight, no cookies). done(null) once the script has
+     it; otherwise done(code): a code of SAID, or "failed" (no answer in SEND_WAIT, an HTTP error,
+     or an answer other than {"ok": true}) */
+  function toScript(data, done) {
+    var stop = window.AbortController ? new AbortController() : null;
+    var timer = stop ? setTimeout(function () { stop.abort(); }, SEND_WAIT) : 0;
+    fetch(LINKS.script, { method: "POST", body: JSON.stringify(data), credentials: "omit",
+                          headers: { "Content-Type": "text/plain;charset=utf-8" },
+                          signal: stop ? stop.signal : undefined })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      })
+      .then(function (answer) {
+        var a = JSON.parse(answer);
+        if (!a || a.ok !== true) throw new Error((a && typeof a.error === "string" && a.error) || "no answer");
+        return null;
+      })
+      .catch(function (e) {
+        var why = e && e.message;
+        if (window.console) console.warn("sheet.js: the " + data.kind + " was not sent (" + why + ")");
+        return SAID[why] === 1 ? why : "failed";
+      })
+      .then(function (code) {
+        clearTimeout(timer);
+        done(code);
+      });
+  }
+
+  /* a form that sends to the script (the message box, the report form). f: form; text, its field
+     (required: empty, or only spaces, sends nothing); send, its button; status; count, its counter
+     up to max; words, what it says (SAY, SAY_REPORT); data(waited), what it sends. Nothing goes
+     before the page has been open SEND_AFTER ms (the script takes nothing quicker than 3 s: the
+     wait shows as "Sending"). While it goes, the form is busy and Send is off: a second click or
+     Enter sends nothing. Once the script has it, the text is cleared; if not, it stays, and the
+     form says why. */
+  function sender(f) {
+    var sending = false;
+    function say(what, error) {
+      f.status.textContent = f.words[what];
+      f.status.classList.toggle("is-error", !!error);
+      f.status.classList.toggle("is-sent", !error && what === "sent");
+    }
+    function counted() {
+      f.count.textContent = f.text.value.length + " / " + f.max;
+    }
+    f.form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (sending) return;
+      if (!f.text.value.trim()) {
+        say("empty", true);
+        f.text.setAttribute("aria-invalid", "true");
+        f.text.focus();
+        return;
+      }
+      sending = true;
+      f.send.setAttribute("aria-disabled", "true");
+      f.form.setAttribute("aria-busy", "true");
+      say("sending");
+      setTimeout(function () {
+        toScript(f.data(Math.round(onPage())), function (code) {
+          if (code) say(code, true);
+          else {
+            f.text.value = "";
+            counted();
+            say("sent");
+          }
+          sending = false;
+          f.send.removeAttribute("aria-disabled");
+          f.form.removeAttribute("aria-busy");
+        });
+      }, Math.max(0, SEND_AFTER - onPage()));
+    });
+    f.text.addEventListener("input", function () {
+      counted();
+      if (f.text.value.trim()) f.text.removeAttribute("aria-invalid");
+    });
+    counted();
+    return { busy: function () { return sending; } };
+  }
+
+  /* the message box (#messages): index.html ships its form disabled; this turns it on, and sender()
+     sends what the visitor wrote */
   function messageBox() {
     var form = document.getElementById("message-form"), fields = document.getElementById("message-fields");
     if (!form || !fields || !LINKS.script) return;
@@ -453,71 +571,158 @@
     var send = form.querySelector(".message-send"), status = document.getElementById("message-status");
     var count = document.getElementById("message-count");
     if (!name || !contact || !text || !trap || !send || !status || !count) return;
-    var max = text.maxLength > 0 ? text.maxLength : 2000, sending = false, start = Date.now();
-
-    function onPage() { /* ms since the page began to load */
-      return window.performance && performance.now ? performance.now() : Date.now() - start;
-    }
-    function say(what, error) {
-      status.textContent = SAY[what];
-      status.className = "message-status" + (error ? " is-error" : what === "sent" ? " is-sent" : "");
-    }
-    function counted() {
-      count.textContent = text.value.length + " / " + max;
-    }
-    function post() {
-      var stop = window.AbortController ? new AbortController() : null;
-      var timer = stop ? setTimeout(function () { stop.abort(); }, SEND_WAIT) : 0;
-      var body = JSON.stringify({ kind: "message", name: name.value, contact: contact.value, message: text.value,
-                                  trap: trap.value, waited: Math.round(onPage()) });
-      fetch(LINKS.script, { method: "POST", body: body, credentials: "omit",
-                            headers: { "Content-Type": "text/plain;charset=utf-8" },
-                            signal: stop ? stop.signal : undefined })
-        .then(function (r) {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.text();
-        })
-        .then(function (answer) {
-          var a = JSON.parse(answer);
-          if (!a || a.ok !== true) throw new Error((a && typeof a.error === "string" && a.error) || "no answer");
-          text.value = "";
-          counted();
-          say("sent");
-        })
-        .catch(function (e) {
-          var why = e && e.message;
-          if (window.console) console.warn("sheet.js: the message was not sent (" + why + ")");
-          say(SAID[why] === 1 ? why : "failed", true);
-        })
-        .then(function () {
-          clearTimeout(timer);
-          sending = false;
-          send.removeAttribute("aria-disabled");
-          form.removeAttribute("aria-busy");
-        });
-    }
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (sending) return;
-      if (!text.value.trim()) {
-        say("empty", true);
-        text.setAttribute("aria-invalid", "true");
-        text.focus();
-        return;
-      }
-      sending = true;
-      send.setAttribute("aria-disabled", "true");
-      form.setAttribute("aria-busy", "true");
-      say("sending");
-      setTimeout(post, Math.max(0, SEND_AFTER - onPage()));
-    });
-    text.addEventListener("input", function () {
-      counted();
-      if (text.value.trim()) text.removeAttribute("aria-invalid");
-    });
-    counted();
+    sender({ form: form, text: text, send: send, status: status, count: count, words: SAY,
+             max: text.maxLength > 0 ? text.maxLength : 2000,
+             data: function (waited) {
+               return { kind: "message", name: name.value, contact: contact.value, message: text.value,
+                        trap: trap.value, waited: waited };
+             } });
     fields.disabled = false;
+  }
+
+  /* a part of an address with the characters outside `keep` %-encoded */
+  function encoded(s, keep) {
+    return s.replace(keep, function (c) {
+      return encodeURIComponent(c).replace(/[!'()*]/g, function (x) {
+        return "%" + x.charCodeAt(0).toString(16).toUpperCase();
+      });
+    });
+  }
+
+  /* the page's address on the site, as the script takes it: the path (the root is index.html), the
+     query and the hash, in letters, digits and ._~/%- (=&+ too in the query), at most PAGE_MAX
+     characters (a hash, then a query, that would not fit is left out) */
+  function sitePath() {
+    var href = location.href.split("#")[0];
+    var rel = ROOT && href.indexOf(ROOT) === 0 ? href.slice(ROOT.length)
+      : location.pathname.replace(/^\/+/, "") + location.search;
+    var q = rel.indexOf("?"), path = q < 0 ? rel : rel.slice(0, q), query = q < 0 ? "" : rel.slice(q + 1);
+    if (!path || path.charAt(path.length - 1) === "/") path += "index.html";
+    path = encoded(path, /[^A-Za-z0-9._~\/%-]/g);
+    query = query ? "?" + encoded(query, /[^A-Za-z0-9._~\/%=&+-]/g) : "";
+    var hash = location.hash.length > 1 ? "#" + encoded(location.hash.slice(1), /[^A-Za-z0-9._~%-]/g) : "";
+    if ((path + query + hash).length <= PAGE_MAX) return path + query + hash;
+    if ((path + query).length <= PAGE_MAX) return path + query;
+    return path.slice(0, PAGE_MAX);
+  }
+
+  /* in the reader: the open note (its dropdown, #pick: its file, encoded like the reader's own links)
+     and the page in view (#info, "12 / 40"); the reader opens the note from the address (its page
+     number is there to be read) */
+  function inReader() {
+    var pick = document.getElementById("pick"), info = document.getElementById("info");
+    var opt = pick && !pick.disabled && pick.selectedIndex >= 0 ? pick.options[pick.selectedIndex] : null;
+    var file = opt ? opt.value : "", n = info ? /^(\d+) \/ \d+$/.exec(info.textContent) : null;
+    if (!file) return { page: "reader.html", about: ["In the ", "PDF Library"] };
+    var page = "reader.html?file=" + encoded(file, /[^A-Za-z0-9._~\/-]/g) + (n ? "&page=" + n[1] : "");
+    return { page: page.length <= PAGE_MAX ? page : "reader.html",
+             about: ["In this note: ", opt.textContent + (n ? ", page " + n[1] : "")] };
+  }
+
+  /* a page with a look of its own (no --text: the two extra pages): "dark" or "light", from the
+     colour behind it; on the site's own pages, null (the form takes their colours) */
+  function ownTone() {
+    if (getComputedStyle(document.documentElement).getPropertyValue("--text").trim()) return null;
+    for (var e = document.body; e; e = e.parentElement) {
+      var m = /^rgba?\(([\d.]+), *([\d.]+), *([\d.]+)(?:, *([\d.]+))?\)$/.exec(getComputedStyle(e).backgroundColor);
+      if (m && (m[4] === undefined || +m[4] > 0)) return 0.299 * m[1] + 0.587 * m[2] + 0.114 * m[3] < 128 ? "dark" : "light";
+    }
+    return "light";
+  }
+
+  /* the report form's fixed markup (nothing in it comes from the sheet or the visitor) */
+  var REPORT_FORM =
+    '<form class="report-form" novalidate>' +
+    '<h2 id="report-h">Report a problem</h2>' +
+    '<p class="report-about"></p>' +
+    '<p class="report-intro">A mistake, a broken link, something missing? Say what it is, and where if you can.</p>' +
+    '<p class="report-field"><label for="report-text">What\'s wrong?</label>' +
+    '<textarea id="report-text" name="text" rows="5" maxlength="1000" required aria-describedby="report-count"></textarea>' +
+    '<span class="report-count" id="report-count"></span></p>' +
+    '<p class="report-field"><label for="report-contact">Contact <span class="report-opt">(optional)</span></label>' +
+    '<input type="text" id="report-contact" name="contact" maxlength="200" autocomplete="email" aria-describedby="report-contact-hint">' +
+    '<span class="report-hint" id="report-contact-hint">If you would like an answer: an email, a phone number, anything</span></p>' +
+    '<p class="report-trap" aria-hidden="true"><label for="report-website">Leave this empty</label>' +
+    '<input type="text" id="report-website" name="website" tabindex="-1" autocomplete="off"></p>' +
+    '<p class="report-actions"><button type="submit" class="report-send">Send</button>' +
+    '<button type="button" class="report-close">Close</button>' +
+    '<span class="report-status" id="report-status" role="status"></span></p>' +
+    '</form>';
+
+  /* Report a problem (see the top of this file): only on the course pages and in the reader (not on the
+     404 page, which GitHub Pages also shows at a missing address under courses/), and only where a
+     modal dialog works; the line and the form come once report.css has loaded */
+  function reportForm() {
+    var where = sitePath(), reader = /^reader\.html([?#]|$)/.test(where), course = /^courses\//.test(where);
+    if (!(reader || course) || document.body.classList.contains("not-found")) return;
+    if (!LINKS.script || !ROOT || typeof HTMLDialogElement !== "function") return;
+    var css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = ROOT + "assets/css/report.css";
+    css.onload = function () { reportBuild(reader); };
+    document.head.appendChild(css);
+  }
+
+  function reportBuild(reader) {
+    if (document.getElementById("report")) return;
+    var dialog = document.createElement("dialog");
+    dialog.id = "report";
+    dialog.setAttribute("aria-labelledby", "report-h");
+    dialog.innerHTML = REPORT_FORM;
+    document.body.appendChild(dialog);
+    var form = dialog.querySelector("form"), text = dialog.querySelector("#report-text");
+    var contact = dialog.querySelector("#report-contact"), trap = dialog.querySelector("#report-website");
+    var about = dialog.querySelector(".report-about"), status = dialog.querySelector("#report-status");
+    var page = "", opener = null;
+    var form1 = sender({ form: form, text: text, send: dialog.querySelector(".report-send"), status: status,
+                         count: dialog.querySelector("#report-count"), words: SAY_REPORT, max: 1000,
+                         data: function (waited) {
+                           return { kind: "report", page: page, text: text.value, contact: contact.value,
+                                    trap: trap.value, waited: waited };
+                         } });
+    dialog.querySelector(".report-close").addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("close", function () {
+      if (opener && opener.focus) opener.focus();
+      /* the reader's button in its Library sheet: the sheet has closed, so back to the Library button */
+      var lib = reader ? document.getElementById("toggle") : null;
+      if (lib && document.activeElement !== opener) lib.focus();
+    });
+    /* any [data-report-open] opens it: the line below, the reader's buttons */
+    document.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("[data-report-open]") : null;
+      if (!b || dialog.open) return;
+      var r = reader ? inReader() : { page: sitePath(), about: ["On this page: ", document.title || sitePath()] };
+      page = r.page;
+      about.textContent = r.about[0];
+      about.appendChild(el("b", null, r.about[1]));
+      var tone = ownTone();
+      if (tone) dialog.setAttribute("data-own", tone);
+      else dialog.removeAttribute("data-own");
+      if (!form1.busy()) {
+        status.textContent = "";
+        status.classList.remove("is-sent", "is-error");
+      }
+      opener = b;
+      dialog.showModal();
+      text.focus();
+    });
+    if (!reader) {
+      /* the line: at the end of the page's <main>; on a page without one (the 3.2 pages), above its
+         last footer, wherever that is (some are inside the page's wrapper) */
+      var line = el("div", null, "Found a mistake on this page? "), open = el("button", null, "Report a problem");
+      line.id = "report-line";
+      open.type = "button";
+      open.setAttribute("data-report-open", "");
+      open.setAttribute("aria-haspopup", "dialog");
+      line.appendChild(open);
+      if (ownTone()) line.setAttribute("data-own", ""); /* see report.css */
+      var main = document.querySelector("main"), feet = document.getElementsByTagName("footer");
+      var foot = feet.length ? feet[feet.length - 1] : null;
+      if (main) main.appendChild(line);
+      else if (foot) foot.parentNode.insertBefore(line, foot);
+      else document.body.appendChild(line);
+    }
+    document.documentElement.classList.add("has-report");
   }
 
   /* one list (or the announcement bar) that follows a tab */
@@ -581,4 +786,5 @@
            checked: checkedAnnouncements, draw: drawAnnouncements, waiting: announcementsWaiting,
            unanswered: announcementsUnanswered });
   messageBox();
+  reportForm();
 })();
