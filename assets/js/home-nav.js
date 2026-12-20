@@ -1,5 +1,6 @@
-/* home-nav.js: the home page's three section links (Class Notes, Claude Overviews, Lab
-   Resources), the <nav id="home-nav"> under the title in index.html.
+/* home-nav.js: the home page's section links (Class Notes, Claude Overviews, Lab Resources,
+   and Lab Projects while the sheet has a project), the <nav id="home-nav"> under the title in
+   index.html.
 
    On computers and tablets (wider than 720px) main.css shows them as a row under the title,
    and nothing here changes that. On phones this script makes them a side drawer:

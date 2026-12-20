@@ -28,10 +28,16 @@
    bar stays as it was. More shows the rest of the bar in the same row, which then scrolls
    sideways. The bar slides away while the page scrolls down and comes back when it scrolls up.
 
-   Pages that build content later (the reader's Library sheet) call window.siteTheme.mount(element). */
+   Pages that build content later (the reader's Library sheet) call window.siteTheme.mount(element).
+
+   sheet.js (next to this file: the parts of the site that use the Google Sheet, such as "Report a
+   problem" on the course pages and in the reader) is loaded from here on every page that has this
+   file, so no page needs a line of its own for it. The home page has its own <script> for it, so
+   it is not loaded twice. */
 (function () {
   "use strict";
 
+  var SELF = document.currentScript; /* this file's <script>: sheet.js is loaded from next to it */
   var KEY = "theme";
   var LOOK_KEY = "look";
   var root = document.documentElement;
@@ -303,7 +309,16 @@
     root.classList.add("bar-more");
   }
 
+  /* sheet.js, from next to this file (see the top of this file) */
+  function sheet() {
+    if (!SELF || !SELF.src || document.querySelector('script[src*="sheet.js"]')) return;
+    var s = document.createElement("script");
+    s.src = SELF.src.replace(/theme\.js([?#].*)?$/, "sheet.js");
+    document.head.appendChild(s);
+  }
+
   window.siteTheme = { mount: mount };
   mount();
   topBar();
+  sheet();
 })();

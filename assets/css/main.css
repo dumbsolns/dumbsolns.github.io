@@ -593,7 +593,26 @@ body.home .headTitle {
     line-height: 1.15;
 }
 
-/* the three section links (index.html, nav.home-nav): a row of pills under the title. On phones
+/* under the title: the home page's visits (sheet.js puts them in, from the sheet's Counter tab)
+   and what the counter counts. It goes into the title's space: 12px under the title, and the
+   title's 34px under it, so the announcement bar and the section links keep their distance */
+body.home .home-visits {
+    max-width: 1040px;
+    margin: -22px auto 34px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 18px;
+    text-align: center;
+    text-wrap: balance; /* rows of even length where the words wrap (browsers without it: as usual) */
+}
+
+/* the visits on a line of their own, its room kept until they come: nothing moves then */
+body.home .home-visits > span {
+    display: block;
+    min-height: 18px;
+}
+
+/* the section links (index.html, nav.home-nav): a row of pills under the title. On phones
    assets/js/home-nav.js makes them a side drawer (html.has-drawer, below) and adds its parts:
    the menu button in the top row, the drawer's head (Sections, close) and the backdrop. They
    show only there. Without JavaScript phones keep the row. The Legacy look has its own rules. */
@@ -615,6 +634,15 @@ body.home .home-nav a:visited {
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
+}
+
+/* Lab Projects (the link and the card) while the sheet has no project with a link, and the
+   announcement bar until sheet.js shows it: the drawer's links, the cards and the bar set their
+   own display, so the hidden attribute needs this */
+body.home .home-nav a[hidden],
+body.home .home-card[hidden],
+body.home .home-announce[hidden] {
+    display: none !important;
 }
 
 body.home .home-nav a:hover,
@@ -753,6 +781,133 @@ body.home .home-nav-back {
     }
 }
 
+/* the announcement bar (index.html, section.home-announce, between the title and the section
+   links): the sheet's last announcements, newest first, side by side, or "No announcements right
+   now". When they don't fit, the list scrolls sideways; it never moves by itself. sheet.js fills
+   it and shows it (until then it is hidden: see [hidden] above). On a first visit it holds a
+   placeholder until the tab answers, as high as one line of announcements */
+body.home .home-announce {
+    display: flex;
+    align-items: baseline; /* the label on the line of the (first) announcement */
+    gap: 14px;
+    max-width: 1040px;
+    margin: -14px auto 32px; /* 20px under the title, 18px above the section links (their -14px) */
+    padding: 8px 8px 2px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+}
+
+body.home .announce-label {
+    flex: none;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 17px;
+    text-transform: uppercase;
+}
+
+/* 6px under the announcements, then the scrollbar (a thin one, in the page's colours) */
+body.home .announce-list {
+    display: flex;
+    flex: 1 1 auto;
+    gap: 8px;
+    min-width: 0;
+    padding: 0 0 6px;
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x proximity;
+    scrollbar-color: var(--line) transparent;
+    scrollbar-width: thin;
+}
+
+body.home .announce-list:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* one announcement: the date, then the words, which wrap under it (line heights in whole
+   pixels, so the cards under the bar stay on whole pixels too) */
+body.home .announce-item {
+    flex: none;
+    max-width: min(46ch, 85%);
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: var(--bg);
+    font-size: 14px;
+    line-height: 20px;
+    scroll-snap-align: start;
+}
+
+body.home .announce-date {
+    margin-right: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+body.home .announce-text {
+    color: var(--text);
+}
+
+/* no announcement: one quiet line */
+body.home .announce-none {
+    max-width: none;
+    padding-right: 0;
+    padding-left: 0;
+    background: none;
+    color: var(--muted);
+}
+
+/* the placeholder: two announcements' shapes, the size of real ones (their words are hidden) */
+body.home .announce-skeleton {
+    user-select: none;
+}
+
+body.home .announce-skeleton .announce-date,
+body.home .announce-skeleton .announce-text {
+    border-radius: 6px;
+    background: var(--line);
+    color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    body.home .announce-skeleton {
+        animation: announce-wait 1.4s ease-in-out infinite;
+    }
+}
+
+@keyframes announce-wait {
+    50% {
+        opacity: 0.45;
+    }
+}
+
+/* phones: the section links are a drawer (out of the page), so the cards come next */
+@media (max-width: 720px) {
+    html.has-drawer body.home .home-announce {
+        margin-bottom: 24px;
+    }
+}
+
+/* small phones: the label above the announcements; one shape in the placeholder (two would
+   not fit side by side, and the list would get a scrollbar that "No announcements" hasn't) */
+@media (max-width: 560px) {
+    body.home .home-announce {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        margin-top: -6px; /* the title's padding is 24px here: 18px under it */
+        padding: 10px 8px 4px 14px;
+    }
+
+    body.home .announce-skeleton + .announce-skeleton {
+        display: none;
+    }
+}
+
 /* sections, stacked */
 body.home .home-main {
     display: grid;
@@ -799,7 +954,9 @@ body.home .home-semester {
 }
 
 body.home .home-intro + .home-semester,
-body.home .notes-picker > .home-semester:first-child {
+body.home .notes-picker > .home-semester:first-child,
+body.home .labs-list > .home-semester:first-child,
+body.home .projects-list > .home-semester:first-child {
     margin-top: 0;
 }
 
@@ -999,6 +1156,16 @@ body.home .note-box > span {
     font-size: 13px;
 }
 
+/* a note's downloads after its code ("12 downloads": library.js, from the sheet's Counter tab),
+   after a dot; nothing while there are none */
+body.home .note-box > span > .note-count:not(:empty)::before {
+    content: "\00a0\00b7\0020";
+}
+
+body.home .note-box > .note-count:empty {
+    display: none;
+}
+
 body.home .note-actions {
     display: flex;
     flex-wrap: wrap;
@@ -1171,6 +1338,148 @@ body.home a.note-card:focus-visible strong {
     }
 }
 
+/* the message box (index.html, #messages, the last card): Name and Contact side by side, then the
+   message, then Send and what became of it. sheet.js turns the form on; without JavaScript it
+   stays disabled (dimmed) under a line that says why. Fields are 16px: iPhones zoom into smaller
+   ones. The field for bots (.message-trap) is out of sight and out of reach */
+body.home .message-form {
+    max-width: 760px;
+}
+
+body.home .message-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+body.home .message-fields:disabled {
+    opacity: 0.55;
+}
+
+body.home .message-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+body.home .message-wide {
+    grid-column: 1 / -1;
+}
+
+body.home .message-field label {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+body.home .message-opt,
+body.home .message-hint,
+body.home .message-count {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: normal;
+}
+
+body.home .message-field input,
+body.home .message-field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--hint);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+body.home .message-field textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+body.home .message-field input:focus-visible,
+body.home .message-field textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+body.home .message-count {
+    align-self: flex-end;
+    font-variant-numeric: tabular-nums;
+}
+
+body.home .message-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+body.home .message-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+}
+
+body.home .message-send {
+    min-height: 36px;
+    padding: 5px 22px;
+    border: 1px solid var(--hint);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+body.home .message-send:hover,
+body.home .message-send:focus-visible {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+body.home .message-send[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+body.home .message-status {
+    color: var(--text);
+    font-size: 14px;
+}
+
+body.home .message-status.is-sent {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+body.home .message-status.is-error {
+    font-weight: 600;
+}
+
+body.home .message-nojs {
+    margin-bottom: 14px;
+    color: var(--text);
+    font-weight: 600;
+}
+
+@media (max-width: 560px) {
+    body.home .message-fields {
+        grid-template-columns: 1fr;
+    }
+}
+
 body.home .visually-hidden {
     position: absolute;
     width: 1px;
@@ -1199,6 +1508,10 @@ body.home .visually-hidden {
 
     body.home .headTitle {
         padding-bottom: 24px;
+    }
+
+    body.home .home-visits {
+        margin: -14px auto 24px;
     }
 }
 
@@ -1366,6 +1679,17 @@ html[data-look="legacy"] body.home .headTitle {
     font-size: clamp(38px, 10vw, 69px);
 }
 
+/* the line under the title: 10px under it, the title's 70px under the line */
+html[data-look="legacy"] body.home .home-visits {
+    margin: -60px auto 70px;
+    font-size: 16px;
+    line-height: 22px;
+}
+
+html[data-look="legacy"] body.home .home-visits > span {
+    min-height: 22px;
+}
+
 /* the section links: plain links, like the rest of the old page (in the phone drawer too) */
 html[data-look="legacy"] body.home .home-nav {
     gap: 10px 28px;
@@ -1416,6 +1740,65 @@ html[data-look="legacy"] body.home .home-nav a:hover {
         border: 0;
         font-size: 26px;
     }
+}
+
+/* the announcement bar: plain words like the rest of the old page, the label above them */
+html[data-look="legacy"] body.home .home-announce {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    max-width: 1100px;
+    margin: -14px auto 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    text-align: center;
+}
+
+html[data-look="legacy"] body.home .announce-label {
+    color: var(--text);
+    font-size: 22px;
+    letter-spacing: 0;
+    line-height: 28px;
+    text-transform: none;
+}
+
+html[data-look="legacy"] body.home .announce-list {
+    gap: 0;
+}
+
+html[data-look="legacy"] body.home .announce-item {
+    padding: 2px 18px;
+    border-radius: 0;
+    background: none;
+    font-size: 18px;
+    line-height: 25px;
+    text-align: left;
+}
+
+html[data-look="legacy"] body.home .announce-item + .announce-item {
+    border-left: 1px solid var(--line);
+}
+
+/* the announcements centred while they fit; when they don't, the list starts at its left edge
+   (with justify-content: center the first one would be cut off) */
+html[data-look="legacy"] body.home .announce-item:first-child {
+    margin-left: auto;
+}
+
+html[data-look="legacy"] body.home .announce-item:last-child {
+    margin-right: auto;
+}
+
+html[data-look="legacy"] body.home .announce-date {
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+html[data-look="legacy"] body.home .announce-none {
+    padding: 2px 0;
 }
 
 html[data-look="legacy"] body.home .home-main {
@@ -1487,6 +1870,10 @@ html[data-look="legacy"] body.home .home-item {
 
 html[data-look="legacy"] body.home #labs .home-item {
     grid-template-columns: 1fr 2fr 1fr;
+}
+
+html[data-look="legacy"] body.home #projects .home-item {
+    grid-template-columns: 1fr 1fr;
 }
 
 html[data-look="legacy"] body.home #labs .home-code {
@@ -1639,6 +2026,17 @@ html[data-look="legacy"] body.home a.note-dl-legacy:hover {
     color: var(--link-hover);
 }
 
+/* a note's downloads after "(download)", after a dot (a line may break after the dot) */
+html[data-look="legacy"] body.home .note-line .note-count {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+html[data-look="legacy"] body.home .note-line .note-count:not(:empty)::before {
+    content: "\00a0\00b7\0020";
+    white-space: normal;
+}
+
 /* the two download buttons as plain links, each with its small print under it */
 html[data-look="legacy"] body.home .dl-row {
     flex-direction: column;
@@ -1674,6 +2072,70 @@ html[data-look="legacy"] body.home .notes-picker ul:not(.cards) {
     margin: 0 auto;
     font-size: 23px;
     text-align: left;
+}
+
+/* the message box: one centred column, plain like the rest of the old page; Send is a link-like
+   button, as the download buttons are here */
+html[data-look="legacy"] body.home .message-form {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+html[data-look="legacy"] body.home .message-fields {
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+html[data-look="legacy"] body.home .message-field label {
+    font-size: 20px;
+    font-weight: normal;
+}
+
+html[data-look="legacy"] body.home .message-opt,
+html[data-look="legacy"] body.home .message-hint,
+html[data-look="legacy"] body.home .message-count {
+    font-size: 16px;
+}
+
+html[data-look="legacy"] body.home .message-field input,
+html[data-look="legacy"] body.home .message-field textarea {
+    border-radius: 0;
+    background: transparent;
+    font-size: 18px;
+}
+
+html[data-look="legacy"] body.home .message-actions {
+    flex-direction: column;
+    gap: 6px;
+}
+
+html[data-look="legacy"] body.home .message-send {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    color: var(--link);
+    font-size: 23px;
+    font-weight: normal;
+    text-decoration: underline;
+}
+
+html[data-look="legacy"] body.home .message-send:hover,
+html[data-look="legacy"] body.home .message-send:focus-visible {
+    background: none;
+    color: var(--link-hover);
+}
+
+html[data-look="legacy"] body.home .message-status {
+    font-size: 20px;
+    text-align: center;
+}
+
+html[data-look="legacy"] body.home .message-nojs {
+    font-size: 20px;
+    font-weight: normal;
+    text-align: center;
 }
 
 /* CSE 2103 question lists: the old three-column table */
@@ -1744,6 +2206,7 @@ html[data-look="legacy"] body.codes .q-none {
 @media (max-width: 640px) {
     html[data-look="legacy"] body.home .home-item,
     html[data-look="legacy"] body.home #labs .home-item,
+    html[data-look="legacy"] body.home #projects .home-item,
     html[data-look="legacy"] body.codes .q {
         grid-template-columns: minmax(0, 1fr);
         gap: 2px;

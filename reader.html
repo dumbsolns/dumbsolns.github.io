@@ -37,6 +37,8 @@
         <button class="rd-btn" id="zin" type="button" aria-label="Zoom in" disabled>+</button>
       </span>
       <a class="rd-btn" id="download" href="#" aria-disabled="true">Download</a>
+      <button class="rd-btn rd-report" id="report-open" type="button" data-report-open aria-haspopup="dialog"
+              aria-label="Report a problem with this note">Report</button>
       <span data-theme-switch></span>
     </header>
 
@@ -124,7 +126,15 @@
         const themeHost = document.createElement("span");
         themeHost.setAttribute("data-theme-switch", "");
         themeRow.append(themeLabel, themeHost);
-        side.append(themeRow);
+        // Report a problem, under it on phones (the toolbar has no room left there); sheet.js opens the form
+        const reportRow = document.createElement("button");
+        reportRow.type = "button";
+        reportRow.className = "rd-report-row";
+        reportRow.setAttribute("data-report-open", "");
+        reportRow.setAttribute("aria-haspopup", "dialog");
+        reportRow.textContent = "Report a problem with this note";
+        reportRow.addEventListener("click", () => setSide(false));
+        side.append(themeRow, reportRow);
         if (window.siteTheme) window.siteTheme.mount(themeRow);
         for (const [sem, items] of groups) {
           const h = document.createElement("h2");
